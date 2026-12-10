@@ -316,49 +316,155 @@ html.js .enter-down {
   animation: enter-down 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
-/* The hero's two buttons: a flat solid primary and a matching outline secondary. Same height, same radius,
-   no gloss or glow, so they read as ordinary product buttons. */
+/* ── Buttons, one family site-wide ──
+   Primary: one brand blue with white text in both themes (#1f6fd0, white on it 4.95:1 AA), a 1px darker edge,
+   a faint top highlight and a small drop shadow so it sits on the page like a product button. Hover darkens,
+   press drops it 1px. Secondary: a neutral outline on a quiet surface. Hero, navbar and .btn-* share this;
+   they differ only in size. */
+:root {
+  --btn-primary-bg: #1f6fd0;
+  --btn-primary-bg-hover: #1a62bd;
+  --btn-primary-bg-active: #1756a8;
+  --btn-primary-edge: #1959b0;
+  --btn-radius: 0.5rem;
+}
 .hero-cta,
-.hero-cta-secondary {
+.hero-cta-secondary,
+.nav-cta,
+.nav-signin,
+.btn-primary,
+.btn-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 3rem;
-  padding: 0 1.5rem;
-  border-radius: 0.625rem;
+  gap: 0.5rem;
+  border-radius: var(--btn-radius);
   cursor: pointer;
   font-family: var(--font-body);
-  font-size: 1rem;
   font-weight: 600;
+  letter-spacing: -0.005em;
   line-height: 1;
   white-space: nowrap;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
   transition:
     background-color 0.15s ease,
     border-color 0.15s ease,
-    color 0.15s ease;
+    color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.08s ease;
 }
-.hero-cta {
-  border: 1px solid #6fb2ff;
-  color: #04122a;
-  background: #6fb2ff;
+.hero-cta,
+.nav-cta,
+.btn-primary {
+  border: 1px solid var(--btn-primary-edge);
+  background: var(--btn-primary-bg);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 1px 2px rgba(2, 8, 20, 0.3),
+    0 2px 6px -2px rgba(31, 111, 208, 0.45);
 }
-.hero-cta:hover {
-  border-color: #8cc2ff;
-  background: #8cc2ff;
+.hero-cta:hover,
+.nav-cta:hover,
+.btn-primary:hover {
+  border-color: var(--btn-primary-bg-active);
+  background: var(--btn-primary-bg-hover);
+  color: #ffffff;
 }
-.hero-cta-secondary {
-  border: 1px solid rgba(163, 175, 198, 0.4);
+.hero-cta:active,
+.nav-cta:active,
+.btn-primary:active {
+  background: var(--btn-primary-bg-active);
+  box-shadow: inset 0 1px 2px rgba(2, 8, 20, 0.25);
+  transform: translateY(1px);
+}
+.hero-cta-secondary,
+.nav-signin,
+.btn-secondary {
+  border: 1px solid rgba(201, 210, 227, 0.22);
+  background: rgba(255, 255, 255, 0.04);
   color: #e6ebf5;
-  background: rgba(255, 255, 255, 0.03);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 }
-.hero-cta-secondary:hover {
-  border-color: rgba(163, 175, 198, 0.75);
-  background: rgba(255, 255, 255, 0.07);
+.hero-cta-secondary:hover,
+.nav-signin:hover,
+.btn-secondary:hover {
+  border-color: rgba(201, 210, 227, 0.4);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+.hero-cta-secondary:active,
+.nav-signin:active,
+.btn-secondary:active {
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: none;
+  transform: translateY(1px);
+}
+html.light .nav-signin,
+html.light .btn-secondary {
+  border-color: rgba(15, 30, 55, 0.18);
+  background: #ffffff;
+  color: #14283f;
+  box-shadow: 0 1px 2px rgba(15, 30, 55, 0.06);
+}
+html.light .nav-signin:hover,
+html.light .btn-secondary:hover {
+  border-color: rgba(15, 30, 55, 0.32);
+  background: #f3f6fb;
+  color: #0b1a2c;
+}
+html.light .nav-signin:active,
+html.light .btn-secondary:active {
+  background: #e9eef6;
+}
+html.light .nav-cta,
+html.light .btn-primary {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 1px 2px rgba(15, 40, 80, 0.16),
+    0 2px 6px -2px rgba(31, 111, 208, 0.35);
 }
 .hero-cta:focus-visible,
-.hero-cta-secondary:focus-visible {
-  outline: 2px solid #e6f3ff;
-  outline-offset: 3px;
+.hero-cta-secondary:focus-visible,
+.nav-cta:focus-visible,
+.nav-signin:focus-visible,
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible {
+  outline: 2px solid #8cc2ff;
+  outline-offset: 2px;
+}
+html.light .nav-cta:focus-visible,
+html.light .nav-signin:focus-visible,
+html.light .btn-primary:focus-visible,
+html.light .btn-secondary:focus-visible {
+  outline-color: #1f6fd0;
+}
+.btn-primary:disabled,
+.btn-secondary:disabled,
+.btn-primary[aria-disabled="true"],
+.btn-secondary[aria-disabled="true"] {
+  cursor: not-allowed;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-cta:active,
+  .hero-cta-secondary:active,
+  .nav-cta:active,
+  .nav-signin:active,
+  .btn-primary:active,
+  .btn-secondary:active {
+    transform: none;
+  }
+}
+
+/* Sizes. Hero: large. Navbar: compact. .btn-*: medium (sized here, so a page's own padding utilities don't
+   make one page's buttons a different size from another's). */
+.hero-cta,
+.hero-cta-secondary {
+  min-height: 3rem;
+  padding: 0 1.5rem;
+  font-size: 1rem;
 }
 .hero-cta-label {
   font: inherit;
@@ -371,42 +477,16 @@ html.js .enter-down {
     font-size: 1.0625rem;
   }
 }
-/* Navbar buttons: the hero's two buttons at navbar size. "Sign up" / "Dashboard" is the flat solid primary,
-   "Log in" / "Account" the matching outline. Same height and radius, no gloss, glow, sheen or lift. */
+/* Navbar buttons: "Sign up" / "Dashboard" is the primary, "Log in" / "Account" the outline. */
 .nav-cta,
 .nav-signin {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
   min-height: 2.5rem;
-  padding: 0 1.1rem;
-  border-radius: 0.625rem;
-  font-family: var(--font-body);
-  font-weight: 600;
+  padding: 0 1rem;
   font-size: 0.9375rem;
-  line-height: 1;
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    background-color 0.15s ease,
-    border-color 0.15s ease,
-    color 0.15s ease;
-}
-.nav-cta {
-  border: 1px solid #6fb2ff;
-  color: #04122a;
-  background: #6fb2ff;
-}
-.nav-cta:hover {
-  border-color: #8cc2ff;
-  background: #8cc2ff;
 }
 .nav-signin {
-  border: 1px solid rgba(163, 175, 198, 0.4);
   /* (no backdrop blur: over the hero video it was recomputed on every frame) */
   background: rgba(5, 12, 26, 0.45);
-  color: #e6ebf5;
 }
 
 /* A soft dark band behind the transparent bar over the hero video (the bar is
@@ -433,67 +513,29 @@ html.js .enter-down {
   width: 1.1rem;
   height: 1.1rem;
 }
-.nav-signin:hover {
-  border-color: rgba(163, 175, 198, 0.75);
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
-}
-html.light .nav-cta {
-  border-color: #1f6fd0;
-  color: #ffffff;
-  background: #1f6fd0;
-}
-html.light .nav-cta:hover {
-  border-color: #185bb0;
-  background: #185bb0;
-}
-html.light .nav-signin {
-  border-color: rgba(20, 40, 70, 0.28);
-  background: rgba(255, 255, 255, 0.6);
-  color: #14283f;
-}
-html.light .nav-signin:hover {
-  border-color: rgba(20, 40, 70, 0.5);
-  background: rgba(20, 40, 70, 0.06);
-  color: #0b1a2c;
-}
 /* Light theme, but the bar is still floating over the homepage's dark hero (the navbar carries hero-media
-   until it is scrolled): the light-theme buttons could not be read there, so they keep the dark look. */
-html.light .hero-media .nav-cta,
-html.light .lg\:hero-media .nav-cta {
-  border-color: #6fb2ff;
-  color: #04122a;
-  background: #6fb2ff;
-}
-html.light .hero-media .nav-cta:hover,
-html.light .lg\:hero-media .nav-cta:hover {
-  border-color: #8cc2ff;
-  background: #8cc2ff;
-}
+   until it is scrolled): the light outline could not be read there, so it keeps the dark look. */
 html.light .hero-media .nav-signin,
 html.light .lg\:hero-media .nav-signin {
-  border-color: rgba(163, 175, 198, 0.4);
+  border-color: rgba(201, 210, 227, 0.22);
   background: rgba(5, 12, 26, 0.45);
   color: #e6ebf5;
 }
 html.light .hero-media .nav-signin:hover,
 html.light .lg\:hero-media .nav-signin:hover {
-  border-color: rgba(163, 175, 198, 0.75);
+  border-color: rgba(201, 210, 227, 0.4);
   background: rgba(255, 255, 255, 0.08);
   color: #ffffff;
+}
+html.light .hero-media .nav-cta:focus-visible,
+html.light .hero-media .nav-signin:focus-visible,
+html.light .lg\:hero-media .nav-cta:focus-visible,
+html.light .lg\:hero-media .nav-signin:focus-visible {
+  outline-color: #8cc2ff;
 }
 /* the full-width version at the top of the mobile menu */
 .nav-cta.w-full {
   min-height: 2.75rem;
-}
-.nav-cta:focus-visible,
-.nav-signin:focus-visible {
-  outline: 2px solid #e6f3ff;
-  outline-offset: 3px;
-}
-html.light .nav-cta:focus-visible,
-html.light .nav-signin:focus-visible {
-  outline-color: #1f6fd0;
 }
 @media (min-width: 1280px) {
   .nav-cta,
@@ -841,79 +883,12 @@ html.light .grain-overlay::before {
 }
 
 
-/* ── Button Styles ──
-   Site-wide primary and secondary buttons, the same family as the hero and navbar buttons: flat solid fill or
-   outline, rounded corners, sentence case, a quiet hover. No gloss, sheen sweep or lift. */
+/* ── Button sizes (colors and states are with the hero and navbar buttons above) ── */
 .btn-primary,
 .btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
   min-height: 2.75rem;
-  padding: 0.75rem 1.5rem;
-  border-radius: 0.625rem;
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 0.95rem;
-  line-height: 1.2;
-  cursor: pointer;
-  transition:
-    background-color 0.15s ease,
-    border-color 0.15s ease,
-    color 0.15s ease,
-    box-shadow 0.15s ease;
-}
-.btn-primary {
-  border: 1px solid #6fb2ff;
-  background: #6fb2ff;
-  color: #04122a;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
-}
-.btn-primary:hover {
-  border-color: #8cc2ff;
-  background: #8cc2ff;
-}
-html.light .btn-primary {
-  border-color: #1f6fd0;
-  background: #1f6fd0;
-  color: #ffffff;
-  box-shadow: 0 1px 2px rgba(15, 40, 80, 0.18);
-}
-html.light .btn-primary:hover {
-  border-color: #185bb0;
-  background: #185bb0;
-}
-.btn-secondary {
-  border: 1px solid rgba(163, 175, 198, 0.4);
-  background: rgba(255, 255, 255, 0.03);
-  color: #e6ebf5;
-}
-.btn-secondary:hover {
-  border-color: rgba(163, 175, 198, 0.75);
-  background: rgba(255, 255, 255, 0.07);
-}
-html.light .btn-secondary {
-  border-color: rgba(20, 40, 70, 0.28);
-  background: #ffffff;
-  color: #14283f;
-}
-html.light .btn-secondary:hover {
-  border-color: rgba(20, 40, 70, 0.5);
-  background: rgba(20, 40, 70, 0.04);
-}
-.btn-primary:focus-visible,
-.btn-secondary:focus-visible {
-  outline: 2px solid #6fb2ff;
-  outline-offset: 3px;
-}
-html.light .btn-primary:focus-visible,
-html.light .btn-secondary:focus-visible {
-  outline-color: #1f6fd0;
-}
-.btn-primary:disabled,
-.btn-secondary:disabled {
-  cursor: not-allowed;
+  padding: 0 1.25rem;
+  font-size: 0.9375rem;
 }
 
 /* ── Card Styles ── */
@@ -1814,121 +1789,150 @@ html.light .home-hero-scrim {
   .course-lesson:hover { transform: none; }
 }
 
-/* ── Dashboard hero (src/components/DashboardHero.tsx) ── */
-.dash-hero {
-  position: relative;
-  border-radius: 1.75rem;
-  padding: 1.75rem;
-  border: 1px solid color-mix(in srgb, var(--rt-cyan-400) 22%, transparent);
-  background:
-    radial-gradient(ellipse 60% 80% at 0% 0%, color-mix(in srgb, var(--rt-cyan-400) 12%, transparent), transparent 70%),
-    radial-gradient(ellipse 50% 70% at 100% 100%, color-mix(in srgb, var(--rt-gold-400) 12%, transparent), transparent 70%),
-    var(--rt-obsidian-light);
-  overflow: hidden;
+/* ── Dashboard (src/app/dashboard/DashboardContent.tsx, src/components/DashboardHero.tsx) ──
+   Plain product cards: one surface, a hairline border, a soft shadow in the light theme. No glows or gradients. */
+.dash-card {
+  border-radius: 0.875rem;
+  padding: 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--rt-sand-400) 18%, transparent);
+  background: var(--rt-obsidian-light);
+}
+html.light .dash-card {
+  background: #ffffff;
+  border-color: rgba(15, 30, 55, 0.1);
+  box-shadow: 0 1px 2px rgba(15, 30, 55, 0.04), 0 1px 3px rgba(15, 30, 55, 0.04);
 }
 @media (min-width: 768px) {
-  .dash-hero { padding: 2.25rem; }
-}
-.dash-hero-glow {
-  position: absolute;
-  width: 380px;
-  height: 380px;
-  right: -120px;
-  top: -160px;
-  border-radius: 999px;
-  background: radial-gradient(circle, color-mix(in srgb, var(--rt-cyan-400) 25%, transparent), transparent 65%);
-  pointer-events: none;
+  .dash-card { padding: 1.5rem; }
 }
 .dash-continue {
-  position: relative;
-  display: grid;
-  gap: 0.35rem;
-  margin-top: auto;
-  padding: 1.25rem 1.4rem;
-  border-radius: 1.25rem;
-  color: #f4f8ff;
-  background: linear-gradient(135deg, var(--rt-cyan-600), #16294a 70%);
-  box-shadow: 0 18px 40px -22px color-mix(in srgb, var(--rt-cyan-400) 70%, transparent);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
-.dash-continue:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 24px 48px -20px color-mix(in srgb, var(--rt-cyan-400) 80%, transparent);
-}
-.dash-continue:focus-visible {
-  outline: 2px solid var(--rt-cyan-400);
-  outline-offset: 3px;
-}
-.dash-continue-kicker {
+.dash-eyebrow {
   font-family: var(--font-body);
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #a9e6f5;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--rt-gold-500);
 }
-.dash-continue-title {
-  font-family: var(--font-display);
-  font-size: 1.4rem;
-  font-weight: 700;
-  line-height: 1.2;
+html.light .dash-eyebrow {
+  color: #1f6fd0;
 }
-.dash-continue-meta {
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-  color: #c9d6ea;
-}
-.dash-tile {
-  border-radius: 1.1rem;
-  padding: 1rem 1.1rem;
-  border: 1px solid color-mix(in srgb, var(--rt-gold-500) 18%, transparent);
-  background: color-mix(in srgb, var(--rt-obsidian) 55%, transparent);
+.dash-stat {
+  display: flex;
+  flex-direction: column;
 }
 .dash-stat dt {
   font-family: var(--font-body);
-  font-size: 0.7rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
+  font-weight: 500;
   color: var(--rt-sand-400);
 }
 .dash-stat dd {
-  margin-top: 0.3rem;
+  margin: 0.375rem 0 0.75rem;
   font-family: var(--font-display);
-  font-size: 1.7rem;
+  font-size: 1.75rem;
   font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
   color: var(--rt-sand-100);
 }
 .dash-stat dd span {
-  font-size: 0.9rem;
-  font-weight: 400;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0;
   color: var(--rt-sand-400);
 }
-.dash-mini-bar {
-  margin-top: 0.5rem;
-  height: 4px;
+.dash-bar {
+  height: 6px;
+  margin-top: auto;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--rt-sand-400) 20%, transparent);
+  background: color-mix(in srgb, var(--rt-sand-400) 18%, transparent);
   overflow: hidden;
 }
-.dash-mini-bar span {
+.dash-bar > span {
   display: block;
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--rt-cyan-400), var(--rt-gold-400));
+  background: var(--btn-primary-bg);
 }
 .dash-ring-track {
   fill: none;
-  stroke-width: 8;
+  stroke-width: 9;
   stroke: color-mix(in srgb, var(--rt-sand-400) 18%, transparent);
 }
 .dash-ring-fill {
   fill: none;
-  stroke-width: 8;
+  stroke-width: 9;
   stroke-linecap: round;
-  stroke: var(--rt-cyan-400);
+  stroke: var(--btn-primary-bg);
 }
-@media (prefers-reduced-motion: reduce) {
-  .dash-continue { transition: none; }
-  .dash-continue:hover { transform: none; }
+html:not(.light) .dash-ring-fill {
+  stroke: #4f95ea;
+}
+
+/* Lesson cards (src/components/LessonList.tsx): the same white card as the dashboard in the light theme */
+html.light .lesson-card {
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 30, 55, 0.04);
+}
+html.light a.lesson-card:hover {
+  background: #f7f9fc;
+}
+
+/* Section tabs: an underline tab bar */
+.dash-tabs {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 1.75rem;
+  /* the bottom rule is an inset shadow so the active tab's underline (inside the scroll box) paints over it */
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--rt-sand-400) 22%, transparent);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+html.light .dash-tabs {
+  box-shadow: inset 0 -1px 0 rgba(15, 30, 55, 0.12);
+}
+.dash-tab {
+  position: relative;
+  flex-shrink: 0;
+  padding: 0.75rem 0.875rem;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--rt-sand-400);
+  border-radius: 0.375rem 0.375rem 0 0;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+.dash-tab:hover {
+  color: var(--rt-sand-100);
+}
+.dash-tab[aria-selected="true"] {
+  color: var(--rt-sand-100);
+  font-weight: 600;
+}
+.dash-tab:focus-visible {
+  outline: 2px solid #8cc2ff;
+  outline-offset: -2px;
+}
+html.light .dash-tab:focus-visible {
+  outline-color: #1f6fd0;
+}
+.dash-tab-indicator {
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--btn-primary-bg);
+}
+html:not(.light) .dash-tab-indicator {
+  background: #4f95ea;
 }
 
 /* ── Account page (src/app/account/AccountContent.tsx) ── */

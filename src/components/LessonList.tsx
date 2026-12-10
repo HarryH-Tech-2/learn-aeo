@@ -40,7 +40,7 @@ const FOCUS = "focus-visible:outline focus-visible:outline-2 focus-visible:outli
 
 function Card({ d, children }: { d: LessonView; children: ReactNode }) {
   const s = STATUS[d.progressStatus];
-  const base = `block min-w-0 border bg-obsidian-light p-4 sm:p-5 transition-colors ${s.card}`;
+  const base = `lesson-card block min-w-0 rounded-xl border bg-obsidian-light p-4 sm:p-5 transition-colors ${s.card}`;
   if (d.progressStatus === "coming-soon") return <div className={base}>{children}</div>;
   const href = d.progressStatus === "locked" ? "/pricing" : lessonPath(d.id);
   return (
@@ -61,19 +61,19 @@ export default function LessonList({ lessons }: { lessons: LessonView[] }) {
           <li key={d.id} data-lesson={d.id} className="relative flex gap-4 items-start">
             <span
               aria-hidden="true"
-              className={`relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border font-display text-xl ${s.num}`}
+              className={`relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border font-display text-base font-bold ${s.num}`}
             >
               {d.order}
             </span>
             <div className="min-w-0 flex-1">
               <Card d={d}>
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-                  <p className="font-sans text-xs tracking-[0.15em] uppercase text-sand-400">
+                  <p className="font-sans text-[13px] font-medium text-sand-400">
                     Lesson {d.order}
                   </p>
-                  <span className={`font-sans text-[11px] tracking-wide uppercase border px-2 py-0.5 ${s.badge}`}>{s.label}</span>
+                  <span className={`font-sans text-xs font-medium rounded-full border px-2.5 py-0.5 ${s.badge}`}>{s.label}</span>
                 </div>
-                <h3 className="font-display text-2xl text-sand-100 mb-1">{d.title}</h3>
+                <h3 className="font-display text-lg sm:text-xl font-bold text-sand-100 mb-1">{d.title}</h3>
                 <p className="font-sans text-sm text-sand-400 mb-2">{d.summary}</p>
                 <p className="font-sans text-xs text-sand-500">
                   <span className="capitalize">{d.level}</span> · {d.minutes} min

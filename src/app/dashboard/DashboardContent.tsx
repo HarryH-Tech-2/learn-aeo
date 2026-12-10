@@ -154,7 +154,7 @@ function DashboardInner() {
   const allCompleted = completedCount === LESSON_CATALOG.length;
 
   return (
-    <div className="min-h-screen grain-overlay flex flex-col">
+    <div className="min-h-screen flex flex-col">
       {/* Toast */}
       <AnimatePresence>
         {toast && (
@@ -162,9 +162,10 @@ function DashboardInner() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="fixed top-24 left-1/2 -translate-x-1/2 z-50 px-6 py-3 bg-gold-500/10 border border-gold-500/30 backdrop-blur-sm"
+            role="status"
+            className="fixed top-24 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-lg border border-sand-500/30 bg-obsidian-lighter shadow-lg shadow-black/20"
           >
-            <p className="font-body text-sm text-gold-400">{toast}</p>
+            <p className="font-body text-sm font-medium text-sand-100">{toast}</p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -197,53 +198,39 @@ function DashboardInner() {
         )}
 
         {/* Section tabs: one section visible at a time */}
-        <div
-          role="tablist"
-          aria-label="Dashboard sections"
-          className="grid grid-cols-4 gap-1 p-1.5 mb-8 rounded-2xl border border-gold-700/30 bg-obsidian-lighter/70 sm:flex sm:flex-wrap"
-        >
+        <div role="tablist" aria-label="Dashboard sections" className="dash-tabs">
           {TABS.map((t) => {
             const active = t.id === tab;
             return (
-              <motion.button
+              <button
                 key={t.id}
                 type="button"
                 role="tab"
                 id={`dashboard-tab-${t.id}`}
                 aria-selected={active}
                 aria-controls={`dashboard-panel-${t.id}`}
+                tabIndex={active ? 0 : -1}
                 onClick={() => selectTab(t.id)}
-                whileHover="hover"
-                whileTap={{ scale: 0.96 }}
-                className={`group relative cursor-pointer flex flex-col items-center justify-center gap-1.5 px-1 py-3 font-display font-bold text-[11px] tracking-[0.1em] uppercase outline-none focus-visible:ring-2 focus-visible:ring-gold-500/60 transition-colors duration-200 sm:flex-1 sm:min-w-[8rem] sm:flex-row sm:gap-2 sm:px-3 sm:py-3 sm:text-xs sm:tracking-[0.16em] ${
-                  active ? "text-obsidian" : "text-sand-400 hover:text-gold-300"
-                }`}
+                onKeyDown={(e) => {
+                  if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+                  e.preventDefault();
+                  const i = TABS.findIndex((x) => x.id === t.id);
+                  const n = TABS[(i + (e.key === "ArrowRight" ? 1 : TABS.length - 1)) % TABS.length];
+                  selectTab(n.id);
+                  document.getElementById(`dashboard-tab-${n.id}`)?.focus();
+                }}
+                className="dash-tab"
               >
+                {t.label}
                 {active && (
                   <motion.span
-                    layoutId="dashboard-tab-pill"
-                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                    className="absolute inset-0 rounded-xl bg-gradient-to-br from-gold-600 to-gold-400 shadow-[0_0_22px_rgba(212,168,50,0.35)] overflow-hidden"
+                    layoutId="dashboard-tab-indicator"
+                    transition={{ type: "spring", stiffness: 500, damping: 40 }}
+                    className="dash-tab-indicator"
                     aria-hidden="true"
-                  >
-                    <span className="absolute inset-y-0 -left-1/2 w-1/2 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-[tab-gleam_2.8s_ease-in-out_infinite]" />
-                  </motion.span>
-                )}
-                {!active && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-0 rounded-xl border border-transparent group-hover:border-gold-500/40 group-hover:bg-gold-500/5 transition-colors duration-200"
                   />
                 )}
-                <span className="relative sm:hidden">{t.short}</span>
-                <span className="relative hidden sm:inline">{t.label}</span>
-                {!active && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute bottom-1 left-1/2 -translate-x-1/2 h-px w-0 bg-gold-500 group-hover:w-2/3 transition-all duration-300"
-                  />
-                )}
-              </motion.button>
+              </button>
             );
           })}
         </div>
@@ -253,14 +240,14 @@ function DashboardInner() {
           role="tabpanel"
           id={`dashboard-panel-${tab}`}
           aria-labelledby={`dashboard-tab-${tab}`}
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35, ease: "easeOut" }}
+          transition={{ duration: 0.2, ease: "easeOut" }}
         >
         {tab === "journey" && (
           <>
-        <div className="mb-8">
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-sand-100 mb-2">Your lessons</h2>
+        <div className="mb-6">
+          <h2 className="font-display text-xl md:text-2xl font-bold text-sand-100 mb-1">Your lessons</h2>
           <p className="font-sans text-sm text-sand-400">
             {completedLive} of {liveLessons.length} {liveLessons.length === 1 ? "lesson" : "lessons"} complete
             {comingSoon > 0 ? ` · ${comingSoon} more ${comingSoon === 1 ? "lesson" : "lessons"} opening soon` : ""}
@@ -293,35 +280,24 @@ function DashboardInner() {
         {tab === "certificate" && (
           <>
         {/* Certificate Preview — always visible; locked until all lessons complete */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="card-ancient p-6 md:p-8"
-        >
+        <div className="dash-card">
           <div className="flex items-baseline justify-between mb-5 gap-4">
-            <p className="font-body text-xs tracking-[0.2em] uppercase text-sand-500">
-              Certificate of Completion
-            </p>
-            <p className="font-body text-xs text-sand-500">
-              <span
-                className={
-                  allCompleted ? "text-gold-400 font-medium" : "text-sand-400"
-                }
-              >
-                {completedCount}
-              </span>
-              <span className="text-sand-600"> / {LESSON_CATALOG.length} lessons</span>
+            <h2 className="font-display text-xl font-bold text-sand-100">
+              Certificate of completion
+            </h2>
+            <p className="font-body text-sm text-sand-400">
+              <span className="text-sand-100 font-semibold">{completedCount}</span>
+              <span> / {LESSON_CATALOG.length} lessons complete</span>
             </p>
           </div>
 
           <div className="relative">
             {/* Preview thumbnail — A4 landscape aspect so the whole cert fits */}
             <div
-              className={`relative mx-auto w-full max-w-2xl aspect-[1.414/1] border overflow-hidden bg-obsidian transition-all duration-500 ${
+              className={`relative mx-auto w-full max-w-2xl aspect-[1.414/1] rounded-lg border overflow-hidden bg-obsidian transition-all duration-500 ${
                 allCompleted
-                  ? "border-gold-700/40 shadow-[0_0_40px_rgba(212,168,50,0.15)]"
-                  : "border-gold-700/20"
+                  ? "border-sand-500/30 shadow-lg shadow-black/10"
+                  : "border-sand-500/20"
               }`}
               style={{ containerType: "inline-size" }}
             >
@@ -359,10 +335,10 @@ function DashboardInner() {
               {!allCompleted && (
                 <div className="absolute inset-0 flex items-end justify-center bg-gradient-to-t from-obsidian/90 via-obsidian/40 to-transparent">
                   <div className="text-center px-6 pb-6">
-                    <p className="font-body text-[10px] tracking-[0.2em] uppercase text-gold-500 mb-2">
+                    <p className="font-body text-sm font-semibold text-sand-100 mb-1">
                       Locked
                     </p>
-                    <p className="font-body text-sm text-sand-100 max-w-sm mx-auto">
+                    <p className="font-body text-sm text-sand-300 max-w-sm mx-auto">
                       Complete all {LESSON_CATALOG.length} lessons to unlock your
                       personalized certificate.
                     </p>
@@ -376,14 +352,14 @@ function DashboardInner() {
               <div className="mt-6 text-center">
                 <Link
                   href="/certificate"
-                  className="btn-primary py-3 px-8 text-sm inline-flex"
+                  className="btn-primary"
                 >
-                  View Your Certificate
+                  View your certificate
                 </Link>
               </div>
             )}
           </div>
-        </motion.div>
+        </div>
           </>
         )}
 
