@@ -300,7 +300,7 @@ export default function AuthCard({
           <button
             onClick={handleGoogleSignIn}
             disabled={googleOpening}
-            className="w-full flex items-center justify-center gap-3 py-4 px-6 bg-sand-50 hover:bg-white text-obsidian font-body font-medium text-sm rounded-[0.625rem] transition-colors disabled:opacity-70"
+            className="btn-google w-full"
           >
             {googleOpening ? <Spinner /> : <GoogleLogo />}
             {googleOpening ? "Opening Google…" : "Sign in with Google"}
@@ -379,7 +379,7 @@ export default function AuthCard({
           <button
             onClick={handleGoogleSignIn}
             disabled={googleOpening}
-            className="w-full flex items-center justify-center gap-3 py-4 px-6 bg-sand-50 hover:bg-white text-obsidian font-body font-medium text-sm rounded-[0.625rem] transition-colors disabled:opacity-70"
+            className="btn-google w-full"
           >
             {googleOpening ? <Spinner /> : <GoogleLogo />}
             {googleOpening ? "Opening Google…" : "Continue with Google"}

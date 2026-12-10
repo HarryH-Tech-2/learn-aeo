@@ -883,6 +883,49 @@ html.light .grain-overlay::before {
 }
 
 
+/* "Continue with Google": Google's own neutral button (white, dark gray text, gray border), the same in both
+   themes so the label never takes on a theme color that vanishes against it. */
+.btn-google {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border: 1px solid #dadce0;
+  border-radius: var(--btn-radius);
+  background: #ffffff;
+  color: #1f1f1f;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(15, 30, 55, 0.08);
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+}
+.btn-google:hover {
+  border-color: #c4c7cc;
+  background: #f1f3f4;
+  color: #1f1f1f;
+}
+.btn-google:active {
+  background: #e8eaed;
+  transform: translateY(1px);
+}
+.btn-google:focus-visible {
+  outline: 2px solid #8cc2ff;
+  outline-offset: 2px;
+}
+html.light .btn-google:focus-visible {
+  outline-color: #1f6fd0;
+}
+.btn-google:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+  transform: none;
+}
+
 /* ── Button sizes (colors and states are with the hero and navbar buttons above) ── */
 .btn-primary,
 .btn-secondary {
