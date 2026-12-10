@@ -14,9 +14,9 @@ import { AUTHOR } from "@/lib/author";
 // Lesson names, counts and minutes come from the catalog, prices from the plan catalog: nothing is typed twice.
 
 export const metadata: Metadata = pageMetadata({
-  title: `The AEO course: ${LESSON_CATALOG.length} lessons for marketers`,
+  title: "AEO course: answer engine optimization training",
   description:
-    "An answer engine optimization course for marketers who know SEO: how AI search picks sources, crawler access, citable writing, schema and measurement.",
+    `An online AEO course for marketers who know SEO: ${LESSON_CATALOG.length} hands-on lessons on how AI search picks sources, citable writing, schema and measurement.`,
   path: "/course",
 });
 
@@ -94,7 +94,7 @@ export default function CoursePage() {
             <span aria-hidden="true">/</span>
             <span className="text-sand-400">Course</span>
           </nav>
-          <p className="font-body text-xs sm:text-sm uppercase tracking-[0.25em] text-cyan-400 mb-5">The course</p>
+          <p className="font-body text-xs sm:text-sm uppercase tracking-[0.25em] text-cyan-400 mb-5">The AEO course</p>
           <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-sand-100 leading-[1.05] mb-6">
             Get your brand into <span className="text-gradient-gold">AI answers</span>
           </h1>
@@ -188,7 +188,8 @@ export default function CoursePage() {
           ))}
         </ol>
         <p className="font-body text-base text-sand-400 text-center mt-8">
-          Finish all {LESSON_CATALOG.length} and download a certificate with your name on it, with a link anyone can use to verify it.
+          Finish all {LESSON_CATALOG.length} and download a certificate with your name on it, with a link anyone can use to verify it.{" "}
+          <Link href="/aeo-certification" className="text-cyan-400 underline underline-offset-4">About the AEO certification</Link>
         </p>
       </section>
 

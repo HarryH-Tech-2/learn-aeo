@@ -5,18 +5,26 @@ const ACCESSED = "2026-10-28";
 export const post: BlogPost = {
   slug: "what-is-aeo",
   title: "What is answer engine optimization (AEO)?",
+  metaTitle: "Answer engine optimization (AEO): what it is, how it works",
+  metaDescription:
+    "Answer engine optimization (AEO) is getting your pages cited in AI answers from Google, ChatGPT, Perplexity and Copilot. How it works and how to measure it.",
   excerpt:
     "AEO is the work of getting your pages used and cited in AI answers from Google, Bing, ChatGPT, Perplexity and Claude. Here's what it covers and what it doesn't.",
   quickAnswer:
     "Answer engine optimization (AEO) is the practice of making your content easy for AI-powered search products, such as Google's AI Overviews, Copilot Search, ChatGPT search and Perplexity, to find, use and cite in the answers they write. It has no single official definition: it's an industry label for SEO work aimed at being a cited source, not just a ranked link.",
   date: "October 28, 2026",
   publishedAt: "2026-10-28",
-  updatedAt: "2026-10-30",
+  updatedAt: "2026-12-10",
   category: "Basics",
   image: "/blog/what-is-aeo.webp",
   imageAlt: "A search bar pouring light into one answer card, which lifts a single gold page from many blue ones",
   relatedSlugs: ["aeo-vs-seo-vs-geo", "how-chatgpt-chooses-sources", "get-cited-in-google-ai-overviews"],
   faqs: [
+    {
+      question: "How does answer engine optimization work?",
+      answer:
+        "Answer engines split a question into searches, retrieve pages from an index, pick passages, write an answer and attach a few citations. AEO is work on each of those steps: being crawlable and indexed, answering specific questions in clear passages, and measuring which of your pages are cited, not just read.",
+    },
     {
       question: "Is AEO different from SEO?",
       answer:
@@ -66,6 +74,18 @@ The main ones are AI search features that retrieve web pages and cite them:
 
 The pattern is the same across all of them: take the question (often splitting it into several searches, a step called [query fan-out](/glossary/query-fan-out)), retrieve pages, write an answer [grounded](/glossary/grounding) in a few passages, and attach [citations](/glossary/citation).
 
+## How does answer engine optimization work?
+
+AEO works on the steps an answer engine goes through before it shows a citation. No engine publishes its full logic, but their public documentation describes the same broad sequence, and your page can drop out at every step:
+
+1. **The question becomes several searches.** Google says AI Mode "uses our query fan-out technique, breaking down your question into subtopics." Your page can be found through a sub-question the user never typed, so cover the follow-up questions a buyer would ask, not only the head term.
+2. **Pages are retrieved from a search index.** For Google, a supporting link has to be a page that is "indexed and eligible to be shown in Google Search with a snippet." For ChatGPT, OpenAI says "Sites that are opted out of OAI-SearchBot will not be shown in ChatGPT search answers." If a page can't be crawled and indexed, nothing after this step matters.
+3. **Passages are picked out.** Microsoft says AI assistants "break content into smaller, usable pieces." A paragraph that answers one sub-question clearly is easier to use than an answer buried halfway down a long section.
+4. **The answer is written and sources are attached.** OpenAI notes that "The number of sources is often greater than the number of citations." A page can be read and still not get the link.
+5. **The reader decides whether to click.** Fewer do than on a page of blue links: in one field experiment, people whose searches went to AI Mode clicked through to outside sites 18.8 percentage points less often. Our [AI Mode click study](/blog/ai-mode-click-study) covers it.
+
+So the work maps onto the steps: be reachable and indexed (1 and 2), answer specific questions in passages that stand on their own (3), and check which pages are cited rather than just ranked (4 and 5).
+
 ## What changes for an SEO?
 
 Most of your toolkit still applies. Google's AI features page states that "The best practices for SEO remain relevant for AI features in Google Search," and that "There are no additional requirements to appear in AI Overviews or AI Mode, nor other special optimizations necessary." To be a supporting link, "a page must be indexed and eligible to be shown in Google Search with a snippet."
@@ -94,6 +114,18 @@ In practice, AEO breaks into five jobs. Each one is an extension of something yo
 3. **Keep structured data honest.** Google's May 2025 guidance asks you to make sure "all the content in your markup is also visible on your web page." [Structured data](/glossary/structured-data) helps engines understand your [entities](/glossary/entity); it doesn't replace visible content.
 4. **Build authority beyond your site.** When an answer cites a review or comparison page instead of yours, that page's description of you is what the engine repeats. Being described accurately on other sites is part of the job.
 5. **Measure citations, not just rankings.** Bing Webmaster Tools added an AI Performance report in February 2026 with metrics including "Total Citations" and "Grounding queries." Google says sites appearing in its AI features "are included in the overall search traffic in Search Console."
+
+## Which tools do you need for AEO?
+
+You can start without a paid platform. The engines' own reports cover a lot of it:
+
+- **Google Search Console.** Google says traffic from AI Overviews and AI Mode is counted in the Web search type of the Performance report, and a Generative AI performance report shows how your site does in Google's generative AI features.
+- **Bing Webmaster Tools.** Its AI Performance report shows citations, cited pages and grounding queries across Copilot and Bing's AI summaries.
+- **Google Analytics.** The default AI Assistant channel counts visits from tools such as ChatGPT, Gemini and Copilot. Google says it excludes AI Overviews and AI Mode, which count as Organic Search.
+
+Our free tools fill the gaps those reports leave. The [AI Crawler Checker](/tools/ai-crawler-checker) shows which AI bots your robots.txt lets in, and the [AI Bot Log Analyzer](/tools/ai-bot-log-analyzer) shows which ones actually fetch your pages. The [Citability Checker](/tools/citability-checker) scores how clearly a page answers questions, the [Schema Generator](/tools/schema-generator) builds JSON-LD, and the [Share of Voice Tracker](/tools/share-of-voice-tracker) counts how often each brand is named and cited across answers you collect.
+
+Paid AEO platforms mostly automate that last job: running a set of prompts across engines on a schedule. Before you buy one, ask which prompts, engines and dates sit behind each number, and whether you can read the answers it logged.
 
 ## What does the research say helps?
 
@@ -211,6 +243,26 @@ Then decide how far you want to go. If you're weighing the terms, our post on [A
       publisher: "Conductor",
       url: "https://www.conductor.com/academy/glossary/llmo-large-language-model-optimization/",
       accessed: ACCESSED,
+    },
+    {
+      title: "AI in Search Reduces Publisher Referrals Without Improving User Experience: Experimental Evidence",
+      publisher: "arXiv (Wang, Gleason, Bart, Wilson and Metaxa)",
+      url: "https://arxiv.org/abs/2608.18352",
+      date: "2026-08-18",
+      dateKind: "published",
+      accessed: "2026-11-19",
+    },
+    {
+      title: "Generative AI performance report (Search)",
+      publisher: "Search Console Help",
+      url: "https://support.google.com/webmasters/answer/16984139",
+      accessed: "2026-10-30",
+    },
+    {
+      title: "Default channel group",
+      publisher: "Google Analytics Help",
+      url: "https://support.google.com/analytics/answer/9756891",
+      accessed: "2026-10-30",
     },
     {
       title: "Spam policies for Google web search",

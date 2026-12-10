@@ -1,3 +1,4 @@
+import Link from "next/link";
 import InView from "@/components/InView";
 import { reveal } from "@/components/reveal";
 import { LESSON_CATALOG } from "@/lib/lesson-catalog";
@@ -74,6 +75,13 @@ export default function FeaturesSection() {
 
           <p className="reveal font-body text-lg text-sand-400 max-w-2xl mx-auto font-light" style={reveal(0.2)}>
             {LESSON_CATALOG.length} lessons take you from how an AI answer is built to running AEO as an ongoing program.
+          </p>
+          <p className="reveal font-body text-base text-sand-300 mt-4" style={reveal(0.25)}>
+            New to the term? Read{" "}
+            <Link href="/blog/what-is-aeo" className="text-gold-400 underline underline-offset-2 hover:text-gold-300">
+              what answer engine optimization is and how it works
+            </Link>
+            .
           </p>
         </div>
 

@@ -81,7 +81,7 @@ There are no exercises or certificate. It suits you if you want the primary sour
 
 ### Learn AEO
 
-[Learn AEO](/) is an online AEO course for marketers who already know SEO basics. It has twelve lessons, all live: how answer engines choose sources, making your site reachable by AI, writing citable content, structured data and entities, authority beyond your site, platform playbooks, measuring AI visibility, running an AEO program, and four advanced playbooks on products and shopping, local businesses and reviews, video and images, and fixing what AI gets wrong about your brand.
+[Learn AEO](/course) is an online AEO course for marketers who already know SEO basics. It has twelve lessons, all live: how answer engines choose sources, making your site reachable by AI, writing citable content, structured data and entities, authority beyond your site, platform playbooks, measuring AI visibility, running an AEO program, and four advanced playbooks on products and shopping, local businesses and reviews, video and images, and fixing what AI gets wrong about your brand.
 
 Each lesson is interactive, with short checks, a hands-on exercise and an audit, and each concept lists the sources it relies on with the date they were checked. Lessons are listed at 20 to 35 minutes each.
 
@@ -103,7 +103,7 @@ Every cell comes from the provider's own page on October 28, 2026, or, for Learn
 
 Start with what is free. Read Google's AI features guide, then try a free course or the free first lesson of a paid one, and see which style keeps you working rather than just watching.
 
-Then run the six checks above on anything you plan to pay for. If you already use Ahrefs or Semrush, their courses show you their tools in context. If you want a certificate from a large catalog, Coursera offers one at a cost. If you want a course built around sourced claims and practice, look at how Learn AEO's free lesson handles both and judge for yourself.
+Then run the six checks above on anything you plan to pay for. If you already use Ahrefs or Semrush, their courses show you their tools in context. If you want a certificate from a large catalog, Coursera offers one at a cost. If you want a course built around sourced claims and practice, look at how Learn AEO's free lesson handles both and judge for yourself, or see the full [course outline](/course).
 
 Whichever you choose, keep the primary sources close. Courses summarize. The documentation from Google, OpenAI and Anthropic is what the courses should be summarizing. For the difference between AEO and related terms, see [AEO vs SEO vs GEO](/blog/aeo-vs-seo-vs-geo).`,
   sources: [

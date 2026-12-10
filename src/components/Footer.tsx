@@ -13,6 +13,7 @@ const GROUPS = [
     links: [
       { href: "/course", label: "The course" },
       { href: FIRST_LESSON_PATH, label: "Free lesson" },
+      { href: "/aeo-certification", label: "Certification" },
       { href: "/pricing", label: "Pricing" },
       { href: "/get-started", label: "Get started" },
       { href: "/leaderboard", label: "Leaderboard" },
@@ -31,6 +32,7 @@ const GROUPS = [
       { href: "/blog", label: "Blog" },
       { href: "/glossary", label: "AEO glossary" },
       { href: "/blog/what-is-aeo", label: "What is AEO?" },
+      { href: "/blog/how-to-optimize-for-aeo", label: "How to optimize for AEO" },
       { href: "/blog/aeo-vs-seo-vs-geo", label: "AEO vs SEO vs GEO" },
       { href: "/blog/get-cited-in-google-ai-overviews", label: "Get cited in AI Overviews" },
     ],

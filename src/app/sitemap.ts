@@ -67,6 +67,12 @@ export function buildSitemap({
       priority: 0.9,
     },
     {
+      url: `${baseUrl}/aeo-certification`,
+      lastModified: new Date("2026-12-10"),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
       url: `${baseUrl}/pricing`,
       lastModified: SITE_LASTMOD,
       changeFrequency: "monthly",

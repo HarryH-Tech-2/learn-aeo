@@ -74,6 +74,7 @@ export function buildLlmsTxt({ lessons, tools, posts, glossary }: LlmsTxtInput):
     "",
     `- [Get started with the free lesson](${absoluteUrl("/get-started")})`,
     `- [The course](${absoluteUrl("/course")}): the ${LESSON_CATALOG.length} lessons, who the course is for and how a lesson works`,
+    `- [AEO certification](${absoluteUrl("/aeo-certification")}): how to earn the Learn AEO certificate, how it is verified, and what it does and doesn't prove`,
     `- [Pricing](${absoluteUrl("/pricing")}): lifetime, yearly or monthly access, and what is included`,
     `- [About](${absoluteUrl("/about")}): what the course is and how its lessons are sourced`,
     `- [Contact](${absoluteUrl("/contact")})`,

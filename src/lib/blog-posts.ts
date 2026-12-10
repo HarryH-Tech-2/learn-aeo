@@ -8,6 +8,8 @@ import { post as p_howChatgptChoosesSources } from "./content/blog/how-chatgpt-c
 import { post as p_getCitedInGoogleAiOverviews } from "./content/blog/get-cited-in-google-ai-overviews";
 import { post as p_llmsTxtExplained } from "./content/blog/llms-txt-explained";
 import { post as p_aiModeClickStudy } from "./content/blog/ai-mode-click-study";
+import { post as p_whatDoesAeoContentLookLike } from "./content/blog/what-does-aeo-content-look-like";
+import { post as p_howToOptimizeForAeo } from "./content/blog/how-to-optimize-for-aeo";
 
 export type BlogFAQ = {
   question: string;
@@ -50,7 +52,7 @@ export type BlogPost = {
 /** One data file each in src/lib/content/blog/: the eight launch posts (sources checked 2026-10-28), then later posts. */
 export const blogPosts: BlogPost[] = [
   p_whatIsAeo, p_aeoVsSeoVsGeo, p_howToLearnAeo, p_isAeoWorthLearning, p_bestAeoCourses, p_howChatgptChoosesSources, p_getCitedInGoogleAiOverviews, p_llmsTxtExplained,
-  p_aiModeClickStudy,
+  p_aiModeClickStudy, p_whatDoesAeoContentLookLike, p_howToOptimizeForAeo,
 ];
 
 export function getPostBySlug(slug: string): BlogPost | undefined {

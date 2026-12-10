@@ -60,6 +60,7 @@ export default function Navbar() {
             <NavLink href="/course">Course</NavLink>
             <NavLink href="/pricing">Pricing</NavLink>
             <NavLink href="/tools">Tools</NavLink>
+            <NavLink href="/blog/what-is-aeo">What is AEO?</NavLink>
             <NavLink href="/blog">Blog</NavLink>
             <NavLink href="/about">About</NavLink>
           </div>
@@ -179,6 +180,9 @@ export default function Navbar() {
                     <MobileLink href="/tools" onClick={() => setMenuOpen(false)}>
                       Tools
                     </MobileLink>
+                    <MobileLink href="/blog/what-is-aeo" onClick={() => setMenuOpen(false)}>
+                      What is AEO?
+                    </MobileLink>
                     <MobileLink href="/blog" onClick={() => setMenuOpen(false)}>
                       Blog
                     </MobileLink>
@@ -212,6 +216,9 @@ export default function Navbar() {
                     </MobileLink>
                     <MobileLink href="/tools" onClick={() => setMenuOpen(false)}>
                       Tools
+                    </MobileLink>
+                    <MobileLink href="/blog/what-is-aeo" onClick={() => setMenuOpen(false)}>
+                      What is AEO?
                     </MobileLink>
                     <MobileLink href="/blog" onClick={() => setMenuOpen(false)}>
                       Blog

@@ -69,13 +69,14 @@ export function courseSchema() {
   return {
     "@type": "Course",
     "@id": COURSE_ID,
-    name: SITE.name,
+    name: `${SITE.name}: answer engine optimization (AEO) course`,
     description: COURSE_DESCRIPTION,
     url: absoluteUrl("/course"),
     provider: ORG_REF,
     author: AUTHOR_REF,
     inLanguage: LANGUAGE,
     isAccessibleForFree: false,
+    educationalCredentialAwarded: "Learn AEO certificate of completion",
     hasCourseInstance: {
       "@type": "CourseInstance",
       courseMode: "online",

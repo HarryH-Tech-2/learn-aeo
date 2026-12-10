@@ -26,6 +26,7 @@ const PUBLIC: [string, string, () => Promise<PageModule>][] = [
   ["/", "home", () => import("@/app/page")],
   ["/about", "about", () => import("@/app/about/page")],
   ["/course", "course", () => import("@/app/course/page")],
+  ["/aeo-certification", "AEO certification", () => import("@/app/aeo-certification/page")],
   ["/contact", "contact", () => import("@/app/contact/page")],
   ["/pricing", "pricing", () => import("@/app/pricing/page")],
   ["/get-started", "get-started", () => import("@/app/get-started/page")],

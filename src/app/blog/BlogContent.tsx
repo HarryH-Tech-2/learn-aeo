@@ -61,8 +61,15 @@ export default function BlogContent({ posts }: { posts: BlogSummary[] }) {
               </span>
             </h1>
             <p className="font-body text-lg text-sand-400 font-light max-w-2xl">
-              Answer engine optimization for marketers: how ChatGPT and other AI search
-              tools choose their sources, and how to get your brand cited.
+              Guides and research for marketers: how ChatGPT and other AI search tools choose
+              their sources, and how to get your brand cited.
+            </p>
+            <p className="font-body text-base text-sand-300 mt-4">
+              New to AEO? Start with{" "}
+              <Link href="/blog/what-is-aeo" className="text-gold-400 underline underline-offset-2 hover:text-gold-300">
+                what answer engine optimization is and how it works
+              </Link>
+              .
             </p>
           </div>
 

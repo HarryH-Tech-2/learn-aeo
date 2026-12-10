@@ -5,6 +5,7 @@ import { blogPosts, getPostBySlug } from "@/lib/blog-posts";
 import { countWords } from "@/app/blog/blog-text";
 import { LESSON_CATALOG } from "@/lib/lesson-catalog";
 import { GLOSSARY } from "@/lib/glossary";
+import { TOOLS } from "@/lib/tools";
 
 const SLUGS = [
   "what-is-aeo",
@@ -17,7 +18,11 @@ const SLUGS = [
   "llms-txt-explained",
 ];
 // Posts published after launch: [slug, publishedAt]
-const LATER: [string, string][] = [["ai-mode-click-study", "2026-11-19"]];
+const LATER: [string, string][] = [
+  ["ai-mode-click-study", "2026-11-19"],
+  ["what-does-aeo-content-look-like", "2026-12-10"],
+  ["how-to-optimize-for-aeo", "2026-12-10"],
+];
 const ALL = [...SLUGS, ...LATER.map(([s]) => s)];
 const PUBLISHED: Record<string, string> = Object.fromEntries(LATER);
 
@@ -56,7 +61,8 @@ describe("launch blog posts", () => {
 
   it("links internally only to pages that exist", () => {
     const ok = new Set([
-      "/", "/pricing", "/blog", "/tools", "/tools/ai-crawler-checker", "/tools/llms-txt-generator", "/glossary",
+      "/", "/pricing", "/course", "/aeo-certification", "/blog", "/tools", "/glossary",
+      ...TOOLS.map((t) => `/tools/${t.slug}`),
       ...LESSON_CATALOG.map((l) => `/lessons/${l.id}`),
       ...GLOSSARY.map((t) => `/glossary/${t.slug}`),
       ...ALL.map((s) => `/blog/${s}`),

@@ -9,7 +9,7 @@ import { countWords, stripMarkdown, withInBodyLinks } from "./blog-text";
 
 const SITE = SITE_CONFIG.url;
 const BLOG_DESCRIPTION =
-  "Articles on answer engine optimization for marketers: how ChatGPT and other AI search tools choose their sources, and how to get your brand cited by them.";
+  "The Learn AEO blog: guides and research for marketers on how ChatGPT, Perplexity and Google's AI features choose their sources, and how to get your brand cited.";
 
 /** Newest first, by publish date; the index card grid uses the same order. */
 const sortedPosts = [...blogPosts].sort((a, b) =>
@@ -30,7 +30,7 @@ const latestModified = blogPosts.reduce<string | undefined>((max, post) => {
 const hasPosts = blogPosts.length > 0;
 
 export const metadata: Metadata = pageMetadata({
-  title: "Answer engine optimization articles",
+  title: "AEO blog: guides and research",
   description: BLOG_DESCRIPTION,
   path: "/blog",
   noindex: !hasPosts,
