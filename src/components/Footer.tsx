@@ -51,7 +51,7 @@ export default function Footer() {
     // Always dark, in both themes (hero-media pins the dark tokens).
     <footer className="site-footer hero-media relative overflow-hidden">
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 pt-12 md:pt-14">
-        <div className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-12">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,24rem)_1fr] lg:gap-20 xl:gap-28">
           <div>
             <Link href="/" className="inline-flex items-center gap-3">
               <BrandMark className="w-10 h-10" />
@@ -65,7 +65,7 @@ export default function Footer() {
             </div>
           </div>
 
-          <nav aria-label="Footer" className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-8">
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-8 md:flex md:justify-between md:gap-x-10">
             {GROUPS.map((g) => (
               <div key={g.title}>
                 <h2 className="font-display text-lg font-bold text-sand-100 mb-3">{g.title}</h2>

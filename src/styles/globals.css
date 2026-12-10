@@ -841,88 +841,79 @@ html.light .grain-overlay::before {
 }
 
 
-/* ── Button Styles ── */
-.btn-primary {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.875rem 2rem;
-  background: linear-gradient(
-    135deg,
-    var(--rt-gold-600),
-    var(--rt-gold-500)
-  );
-  color: var(--rt-obsidian);
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 0.95rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  border: none;
-  cursor: pointer;
-  overflow: hidden;
-  transition: all 0.3s ease;
-}
-
-html.light .btn-primary {
-  background: linear-gradient(135deg, #1a5596, #2a6db8);
-  color: #fff;
-}
-
-.btn-primary::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.2),
-    transparent
-  );
-  transition: left 0.5s ease;
-}
-
-.btn-primary:hover::before {
-  left: 100%;
-}
-
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(90, 160, 240, 0.3);
-}
-
-html.light .btn-primary:hover {
-  box-shadow: 0 8px 25px rgba(26, 85, 150, 0.25);
-}
-
+/* ── Button Styles ──
+   Site-wide primary and secondary buttons, the same family as the hero and navbar buttons: flat solid fill or
+   outline, rounded corners, sentence case, a quiet hover. No gloss, sheen sweep or lift. */
+.btn-primary,
 .btn-secondary {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
-  padding: 0.875rem 2rem;
-  background: transparent;
-  color: var(--rt-gold-400);
+  min-height: 2.75rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.625rem;
   font-family: var(--font-body);
-  font-weight: 500;
+  font-weight: 600;
   font-size: 0.95rem;
-  letter-spacing: 0.04em;
-  border: 1px solid var(--rt-gold-700);
+  line-height: 1.2;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease;
 }
-
+.btn-primary {
+  border: 1px solid #6fb2ff;
+  background: #6fb2ff;
+  color: #04122a;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+.btn-primary:hover {
+  border-color: #8cc2ff;
+  background: #8cc2ff;
+}
+html.light .btn-primary {
+  border-color: #1f6fd0;
+  background: #1f6fd0;
+  color: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 40, 80, 0.18);
+}
+html.light .btn-primary:hover {
+  border-color: #185bb0;
+  background: #185bb0;
+}
+.btn-secondary {
+  border: 1px solid rgba(163, 175, 198, 0.4);
+  background: rgba(255, 255, 255, 0.03);
+  color: #e6ebf5;
+}
 .btn-secondary:hover {
-  background: rgba(90, 160, 240, 0.08);
-  border-color: var(--rt-gold-500);
-  transform: translateY(-2px);
+  border-color: rgba(163, 175, 198, 0.75);
+  background: rgba(255, 255, 255, 0.07);
 }
-
+html.light .btn-secondary {
+  border-color: rgba(20, 40, 70, 0.28);
+  background: #ffffff;
+  color: #14283f;
+}
 html.light .btn-secondary:hover {
-  background: rgba(26, 85, 150, 0.06);
+  border-color: rgba(20, 40, 70, 0.5);
+  background: rgba(20, 40, 70, 0.04);
+}
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible {
+  outline: 2px solid #6fb2ff;
+  outline-offset: 3px;
+}
+html.light .btn-primary:focus-visible,
+html.light .btn-secondary:focus-visible {
+  outline-color: #1f6fd0;
+}
+.btn-primary:disabled,
+.btn-secondary:disabled {
+  cursor: not-allowed;
 }
 
 /* ── Card Styles ── */
@@ -1327,30 +1318,29 @@ html.light footer.site-footer {
 }
 .cookie-card-accept,
 .cookie-card-essential {
-  padding: 0.6rem 1.25rem;
-  border-radius: 999px;
-  font-family: var(--font-display);
-  font-weight: 700;
+  padding: 0.6rem 1.2rem;
+  border-radius: 0.5rem;
+  font-family: var(--font-body);
+  font-weight: 600;
   font-size: 0.92rem;
-  transition: filter 0.2s ease, border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
 }
 .cookie-card-accept {
+  border: 1px solid #6fb2ff;
   color: #04122a;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 50%),
-    linear-gradient(100deg, #6fb2ff 0%, #d6ecff 28%, #6fb2ff 55%, #3d8de6 100%);
-  box-shadow: 0 8px 22px -10px rgba(60, 150, 255, 0.9);
+  background: #6fb2ff;
 }
 .cookie-card-accept:hover {
-  filter: brightness(1.08);
+  border-color: #8cc2ff;
+  background: #8cc2ff;
 }
 .cookie-card-essential {
   border: 1px solid rgba(163, 175, 198, 0.4);
   color: #e6ebf5;
 }
 .cookie-card-essential:hover {
-  border-color: #6fe3ff;
-  color: #6fe3ff;
+  border-color: rgba(163, 175, 198, 0.75);
+  background: rgba(255, 255, 255, 0.07);
 }
 .cookie-card-accept:focus-visible,
 .cookie-card-essential:focus-visible {
@@ -1367,8 +1357,8 @@ html.light footer.site-footer {
   align-items: center;
   gap: 0.25rem;
   padding: 0.25rem;
-  border-radius: 999px;
-  border: 1px solid rgba(111, 178, 255, 0.35);
+  border-radius: 0.75rem;
+  border: 1px solid rgba(163, 175, 198, 0.3);
   background: rgba(10, 15, 28, 0.8);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -1378,19 +1368,17 @@ html.light footer.site-footer {
 }
 .footer-newsletter-btn {
   flex: none;
-  padding: 0.6rem 1.2rem;
-  border-radius: 999px;
-  font-family: var(--font-display);
-  font-weight: 700;
+  padding: 0.6rem 1.1rem;
+  border-radius: 0.5rem;
+  font-family: var(--font-body);
+  font-weight: 600;
   font-size: 0.92rem;
   color: #04122a;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 50%),
-    linear-gradient(100deg, #6fb2ff 0%, #d6ecff 28%, #6fb2ff 55%, #3d8de6 100%);
-  transition: filter 0.2s ease;
+  background: #6fb2ff;
+  transition: background-color 0.15s ease;
 }
 .footer-newsletter-btn:hover {
-  filter: brightness(1.08);
+  background: #8cc2ff;
 }
 .footer-newsletter-btn:disabled {
   opacity: 0.7;
@@ -1465,7 +1453,7 @@ html.light {
 .home-hero {
   display: flex;
   align-items: center;
-  padding: 6.5rem 0 6rem;
+  padding: 6.5rem 0 8.5rem;
 }
 /* the background clip (home/HeroBackdrop.tsx) and the scrim over it: darkest on the left, under the copy */
 .home-hero-backdrop {
@@ -1593,9 +1581,10 @@ html.light .home-hero-scrim {
   margin: 0 auto;
 }
 @media (min-width: 1024px) {
+  /* a little taller than the viewport, so the dark band runs on below the fold before it fades out */
   .home-hero {
-    min-height: min(860px, 100svh);
-    padding: 7.5rem 0 7rem;
+    min-height: min(1000px, calc(100svh + 6rem));
+    padding: 7.5rem 0 10rem;
   }
   .home-hero-grid {
     grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
@@ -1749,7 +1738,7 @@ html.light .home-hero-scrim {
 .home-hero-fade {
   position: absolute;
   inset: auto 0 0 0;
-  height: 7rem;
+  height: 9rem;
   pointer-events: none;
   background: linear-gradient(
     to bottom,

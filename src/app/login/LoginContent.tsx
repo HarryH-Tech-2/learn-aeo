@@ -205,7 +205,7 @@ function LoginInner() {
             <div className="space-y-3">
               <button
                 onClick={handleGoogleSignIn}
-                className="w-full flex items-center justify-center gap-3 py-4 px-6 bg-sand-50 hover:bg-white text-obsidian font-body font-medium text-sm transition-all duration-300 hover:shadow-lg hover:shadow-gold-500/10 hover:-translate-y-0.5"
+                className="w-full flex items-center justify-center gap-3 py-4 px-6 bg-sand-50 hover:bg-white text-obsidian font-body font-medium text-sm rounded-[0.625rem] transition-colors"
               >
                 <svg className="w-5 h-5" viewBox="0 0 24 24">
                   <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4" />
@@ -217,7 +217,7 @@ function LoginInner() {
               </button>
               <button
                 onClick={handleSendMagicLink}
-                className="w-full py-4 px-6 border border-gold-700/30 text-sand-200 hover:text-gold-400 hover:border-gold-500/30 font-body font-medium text-sm transition-all duration-300"
+                className="w-full py-4 px-6 rounded-[0.625rem] border border-gold-700/30 text-sand-200 hover:text-gold-400 hover:border-gold-500/30 font-body font-medium text-sm transition-all duration-300"
               >
                 Send me an email link instead
               </button>
@@ -242,7 +242,7 @@ function LoginInner() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email"
                   required
-                  className="w-full py-4 px-5 bg-obsidian border border-gold-700/20 text-sand-100 font-body text-sm placeholder:text-sand-600 focus:outline-none focus:border-gold-500/40 transition-colors mb-3"
+                  className="w-full py-4 px-5 rounded-[0.625rem] bg-obsidian border border-gold-700/20 text-sand-100 font-body text-sm placeholder:text-sand-600 focus:outline-none focus:border-gold-500/40 transition-colors mb-3"
                 />
                 <button
                   type="submit"
@@ -275,7 +275,7 @@ function LoginInner() {
               {/* Google */}
               <button
                 onClick={handleGoogleSignIn}
-                className="w-full flex items-center justify-center gap-3 py-4 px-6 bg-sand-50 hover:bg-white text-obsidian font-body font-medium text-sm transition-all duration-300 hover:shadow-lg hover:shadow-gold-500/10 hover:-translate-y-0.5"
+                className="w-full flex items-center justify-center gap-3 py-4 px-6 bg-sand-50 hover:bg-white text-obsidian font-body font-medium text-sm rounded-[0.625rem] transition-colors"
               >
                 <svg className="w-5 h-5" viewBox="0 0 24 24">
                   <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4" />
