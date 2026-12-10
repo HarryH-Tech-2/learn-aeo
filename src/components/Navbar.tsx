@@ -4,7 +4,6 @@ import { useSession, signOut } from "next-auth/react";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import ThemeToggle from "./ThemeToggle";
 import { SITE } from "@/lib/site";
 import { useAuthModal } from "@/components/AuthModal";
 import BrandMark from "@/components/BrandMark";
@@ -82,7 +81,6 @@ export default function Navbar() {
                 <button onClick={() => signOut({ callbackUrl: "/" })} className="nav-link font-body text-base 2xl:text-lg text-sand-200 hover:text-gold-400 transition-colors">
                   Sign Out
                 </button>
-                <ThemeToggle />
               </>
             ) : (
               <>
@@ -100,7 +98,6 @@ export default function Navbar() {
                 >
                   Sign up
                 </button>
-                <ThemeToggle />
               </>
             )}
           </div>

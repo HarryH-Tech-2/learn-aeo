@@ -1,6 +1,6 @@
 import ParticleField from "@/components/ParticleField";
 import type { Metadata, Viewport } from "next";
-import { THEME_INIT_SCRIPT, THEME_COLOR } from "@/lib/theme";
+import { HEAD_INIT_SCRIPT, THEME_COLOR } from "@/lib/theme";
 import { gaCountryBlockScript, trafficTypeScript } from "@/lib/traffic-type";
 import { Figtree } from "next/font/google";
 import Script from "next/script";
@@ -9,7 +9,6 @@ import CampaignTracker from "@/components/CampaignTracker";
 import CookieScroll from "@/components/CookieScroll";
 import LastPathTracker from "@/components/LastPathTracker";
 import { analyticsAllowedScript } from "@/lib/consent";
-import { ThemeProvider } from "@/components/ThemeProvider";
 import AuthModalProvider from "@/components/AuthModal";
 import { SITE, absoluteUrl } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
@@ -84,7 +83,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning className={figtree.variable}>
+    <html lang="en" suppressHydrationWarning className={`light ${figtree.variable}`}>
       <head>
         <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32" />
         <link rel="icon" href="/favicon-64.png" type="image/png" sizes="64x64" />
@@ -92,10 +91,10 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
-        {/* Inline script to prevent flash of wrong theme */}
+        {/* Inline script: marks scripts as running and holds decorative animations until load */}
         <script
           dangerouslySetInnerHTML={{
-            __html: THEME_INIT_SCRIPT,
+            __html: HEAD_INIT_SCRIPT,
           }}
         />
       </head>
@@ -149,12 +148,10 @@ export default function RootLayout({
         )}
         <ParticleField />
         <Providers>
-          <ThemeProvider>
-            <AuthModalProvider>{children}</AuthModalProvider>
-            <CampaignTracker />
-            <CookieScroll />
-            <LastPathTracker />
-          </ThemeProvider>
+          <AuthModalProvider>{children}</AuthModalProvider>
+          <CampaignTracker />
+          <CookieScroll />
+          <LastPathTracker />
         </Providers>
       </body>
     </html>

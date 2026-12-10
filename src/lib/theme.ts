@@ -1,33 +1,25 @@
 import { COOKIE_PREFIX } from "@/lib/site";
 
-export type Theme = "dark" | "light";
+/**
+ * The site is light only (2026-12-10). <html> is rendered with the `light` class on the server, so there is no
+ * theme to pick and nothing to flash. globals.css still holds the old dark values as its base tokens, with the
+ * `html.light` rules on top; the homepage hero keeps its dark look on purpose (the `hero-media` utility).
+ */
 
-/** Browser-chrome color (the <meta name="theme-color">): the brand navy, matching site.webmanifest. */
-export const THEME_COLOR = "#04060d";
+/** Browser-chrome color (the <meta name="theme-color">): the light page background, matching site.webmanifest. */
+export const THEME_COLOR = "#f6f8fc";
 
-/** localStorage key for the toggle's saved choice. */
-export const THEME_STORAGE_KEY = `${COOKIE_PREFIX}theme`;
+/** The old toggle's localStorage key: the head script clears it, as nothing reads it any more. */
+export const LEGACY_THEME_STORAGE_KEY = `${COOKIE_PREFIX}theme`;
 
 /**
- * Decide the theme for this visit.
- * 1. An explicit choice saved by the toggle always wins.
- * 2. Otherwise light, on every screen size (2026-11-23; it was dark before that).
+ * Inline <head> script, run before hydration:
+ * - `js` lets globals.css hide scroll-reveal content only when scripts run;
+ * - `anim-ready` a second after load: globals.css holds the infinite decorative animations still until then, so
+ *   their per-frame repaints don't compete with loading and hydration;
+ * - removes the old saved theme choice.
  */
-export function resolveInitialTheme(stored: string | null): Theme {
-  if (stored === "light" || stored === "dark") return stored;
-  return "light";
-}
-
-/**
- * Same rule as resolveInitialTheme, as a self-contained snippet for the
- * inline <head> script that runs before hydration (prevents theme flash).
- * Keep in sync with resolveInitialTheme.
- */
-export const THEME_INIT_SCRIPT =
-  `(function(){try{var t=localStorage.getItem('${THEME_STORAGE_KEY}');` +
-  "if(t!=='light'&&t!=='dark'){t='light'}" +
-  // `js` lets globals.css hide scroll-reveal content only when scripts run.
-  "var c=document.documentElement.classList;c.add('js');if(t==='light'){c.add('light')}else{c.remove('light')}" +
-  // `anim-ready` a second after load: globals.css holds the infinite decorative animations (gold shimmer, card
-  // shine, button sheen) still until then, so their per-frame repaints don't compete with loading and hydration.
-  ";window.addEventListener('load',function(){setTimeout(function(){c.add('anim-ready')},1000)})}catch(e){}})()";
+export const HEAD_INIT_SCRIPT =
+  "(function(){try{var c=document.documentElement.classList;c.add('js');" +
+  "window.addEventListener('load',function(){setTimeout(function(){c.add('anim-ready')},1000)});" +
+  `localStorage.removeItem('${LEGACY_THEME_STORAGE_KEY}')}catch(e){}})()`;
