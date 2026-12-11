@@ -8,7 +8,8 @@ import { blogPosts } from "@/lib/blog-posts";
 describe("sitemap blog entries", () => {
   it("with the real post list has /blog plus one URL per post", () => {
     const urls = sitemap().map((e) => e.url);
-    expect(urls.filter((u) => u.includes("/blog"))).toHaveLength(blogPosts.length + 1);
+    // English only: the Spanish and Portuguese guides (/es/blog, /pt/blog) are tested in translated-posts.test.ts
+    expect(urls.filter((u) => u.includes("/blog") && !/\/(es|pt)\/blog/.test(u))).toHaveLength(blogPosts.length + 1);
   });
 
   it("with posts lists /blog dated by the newest post, plus each post", () => {

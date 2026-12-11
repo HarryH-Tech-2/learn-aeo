@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import sitemap from "@/app/sitemap";
 import robots from "@/app/robots";
 
-const REMOVED = ["/teachers", "/translate-name", "/games/", "/hieroglyph", "/cartouche", "/daily", "/dig", "/gift", "/es/", "/fr/", "/play/", "cuneiform", "keyboard"];
+const REMOVED = ["/teachers", "/translate-name", "/games/", "/hieroglyph", "/cartouche", "/daily", "/dig", "/gift", "/fr/", "/play/", "cuneiform", "keyboard"];
 
 describe("removed sibling features", () => {
   it("sitemap lists none of them", async () => {

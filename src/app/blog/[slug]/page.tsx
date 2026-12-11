@@ -9,6 +9,8 @@ import { blogPostingSchema, breadcrumbSchema, faqSchema } from "@/lib/schema";
 import { ArticleBody, PostSources, QuickAnswer } from "./PostBody";
 import { extractH2s, withInBodyLinks } from "../blog-text";
 import { countWords, readingMinutes, stripMarkdown } from "../blog-text";
+import { LOCALE_TAG, hreflangFor, translationsOf } from "@/lib/translated-posts";
+import { UI } from "@/lib/translation-strings";
 
 const SITE = SITE_CONFIG.url;
 const BRAND_SUFFIX = " | Learn AEO";
@@ -46,8 +48,10 @@ export async function generateMetadata({
     type: "article",
     image: imageUrl,
   });
+  const languages = hreflangFor(slug);
   return {
     ...base,
+    ...(Object.keys(languages).length ? { alternates: { ...base.alternates, languages } } : {}),
     openGraph: {
       ...base.openGraph,
       type: "article",
@@ -87,6 +91,7 @@ export default async function BlogPostPage({
     section: post.category,
     wordCount: countWords(content),
     minutes: readingMinutes(content),
+    translations: translationsOf(slug).map((t) => ({ url: t.url, inLanguage: LOCALE_TAG[t.locale] })),
   });
   const faq =
     post.faqs.length > 0
@@ -117,6 +122,7 @@ export default async function BlogPostPage({
           imageAlt: post.imageAlt,
           faqs: post.faqs,
         }}
+        translations={translationsOf(slug).map((t) => ({ href: t.path, label: `${UI[t.locale].languageName}`, lang: LOCALE_TAG[t.locale] }))}
         headings={extractH2s(content)}
         minutes={readingMinutes(content)}
         related={post.relatedSlugs

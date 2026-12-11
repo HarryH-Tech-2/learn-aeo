@@ -2,6 +2,14 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // The root layout's <html lang> is "en" for every page; the Spanish and Portuguese guides say
+  // their language in a header too (Bing reads it; src/components/TranslatedPostPage.tsx sets the attribute).
+  async headers() {
+    return [
+      { source: "/es/:path*", headers: [{ key: "Content-Language", value: "es-419" }] },
+      { source: "/pt/:path*", headers: [{ key: "Content-Language", value: "pt-BR" }] },
+    ];
+  },
   images: {
     remotePatterns: [{ protocol: "https", hostname: "lh3.googleusercontent.com" }],
   },

@@ -33,6 +33,8 @@ type Related = Pick<BlogPost, "slug" | "title" | "excerpt">;
 
 type Props = {
   post: PostSummary | null;
+  /** Spanish and Portuguese versions of this post, linked under the breadcrumb (hreflang is in page.tsx). */
+  translations?: { href: string; label: string; lang: string }[];
   headings: Heading[];
   minutes: number;
   related: Related[];
@@ -44,6 +46,7 @@ type Props = {
 
 export default function BlogPostContent({
   post,
+  translations = [],
   headings,
   minutes,
   related,
@@ -133,6 +136,20 @@ export default function BlogPostContent({
             <span>/</span>
             <span className="text-sand-400 truncate">{post.title}</span>
           </div>
+
+          {translations.length > 0 && (
+            <p className="reveal -mt-4 mb-8 font-body text-sm text-sand-500" style={reveal(0, { y: 0 })}>
+              Also in:{" "}
+              {translations.map((t, i) => (
+                <span key={t.href}>
+                  {i > 0 && " · "}
+                  <Link href={t.href} hrefLang={t.lang} lang={t.lang} className="text-gold-400 hover:text-gold-300 underline underline-offset-2">
+                    {t.label}
+                  </Link>
+                </span>
+              ))}
+            </p>
+          )}
 
           {/* Header */}
           <div className="reveal mb-10" style={reveal(0, { y: 0, dur: 0.8 })}>

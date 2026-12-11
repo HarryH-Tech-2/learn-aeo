@@ -170,6 +170,14 @@ export type BlogPostingInput = {
   section: string;
   wordCount: number;
   minutes: number;
+  /** BCP 47 tag; defaults to en-US. Translated posts pass es-419 or pt-BR. */
+  inLanguage?: string;
+  /** Overrides the default English keywords (translated posts). */
+  keywords?: string[];
+  /** A translated post: the English original's URL (schema.org translationOfWork). */
+  translationOf?: string;
+  /** An English post: the URLs of its translations (schema.org workTranslation). */
+  translations?: { url: string; inLanguage: string }[];
 };
 
 const BLOG_ID = `${SITE.url}/blog#blog`;
@@ -193,10 +201,14 @@ export function blogPostingSchema(p: BlogPostingInput) {
     publisher: ORG_REF,
     isPartOf: { "@type": "Blog", "@id": BLOG_ID, name: BLOG_NAME, url: absoluteUrl("/blog") },
     articleSection: p.section,
-    keywords: [p.section, "answer engine optimization", "AEO", "AI search"].join(", "),
+    keywords: (p.keywords ?? [p.section, "answer engine optimization", "AEO", "AI search"]).join(", "),
     wordCount: p.wordCount,
     timeRequired: `PT${p.minutes}M`,
-    inLanguage: LANGUAGE,
+    inLanguage: p.inLanguage ?? LANGUAGE,
+    ...(p.translationOf ? { translationOfWork: { "@type": "BlogPosting", "@id": `${p.translationOf}#article`, url: p.translationOf } } : {}),
+    ...(p.translations?.length
+      ? { workTranslation: p.translations.map((t) => ({ "@type": "BlogPosting", "@id": `${t.url}#article`, url: t.url, inLanguage: t.inLanguage })) }
+      : {}),
     isAccessibleForFree: true,
     // The quick-answer block is the passage a voice assistant should read aloud (BlogPostContent.tsx).
     speakable: { "@type": "SpeakableSpecification", cssSelector: ["#quick-answer-text", "h1"] },

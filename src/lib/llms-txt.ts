@@ -14,9 +14,11 @@ export type LlmsTxtInput = {
   tools: readonly ToolMeta[];
   posts: { slug: string; title: string; excerpt: string }[];
   glossary: { slug: string; term: string; definition: string }[];
+  /** Spanish and Portuguese versions of some articles (src/lib/translated-posts.ts). */
+  translated?: { title: string; path: string; excerpt: string; language: string }[];
 };
 
-export function buildLlmsTxt({ lessons, tools, posts, glossary }: LlmsTxtInput): string {
+export function buildLlmsTxt({ lessons, tools, posts, glossary, translated = [] }: LlmsTxtInput): string {
   const sorted = [...lessons].sort((a, b) => a.order - b.order);
   const free = sorted.find((l) => l.isFree);
   const lifetime = `${formatPlanPrice(PLANS.lifetime, "USD")} (${formatPlanPrice(PLANS.lifetime, "GBP")})`;
@@ -63,6 +65,15 @@ export function buildLlmsTxt({ lessons, tools, posts, glossary }: LlmsTxtInput):
 
   if (posts.length) {
     lines.push("## Articles", "", ...posts.map((p) => `- [${p.title}](${absoluteUrl(`/blog/${p.slug}`)}): ${p.excerpt}`), "");
+  }
+
+  if (translated.length) {
+    lines.push(
+      "## Articles in Spanish and Portuguese",
+      "",
+      ...translated.map((p) => `- [${p.title}](${absoluteUrl(p.path)}) (${p.language}): ${p.excerpt}`),
+      ""
+    );
   }
 
   if (glossary.length) {

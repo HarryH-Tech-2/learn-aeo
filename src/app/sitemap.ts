@@ -5,6 +5,7 @@ import { LESSONS } from "@/lib/lessons";
 import { TOOLS, toolPath, type ToolMeta } from "@/lib/tools";
 import { GLOSSARY } from "@/lib/glossary";
 import type { GlossaryTerm } from "@/lib/glossary-types";
+import { LOCALES, hreflangFor, translatedPostPath, translatedPosts, type TranslatedPost } from "@/lib/translated-posts";
 
 // Real edit dates, not `new Date()`: Google treats per-request timestamps as a weak freshness
 // signal. Bump a date when those pages are substantively edited.
@@ -26,7 +27,7 @@ function termLastmod(t: Partial<Pick<GlossaryTerm, "sources">>): Date {
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return buildSitemap({ posts: blogPosts, tools: TOOLS, glossary: GLOSSARY });
+  return [...buildSitemap({ posts: blogPosts, tools: TOOLS, glossary: GLOSSARY }), ...translatedSitemap(translatedPosts)];
 }
 
 /** Parameterized on the posts and tools so the with-posts and live-tool paths can be tested before they exist. */
@@ -151,4 +152,27 @@ export function buildSitemap({
     : [];
 
   return [...staticPages, ...blogIndexPages, ...blogPages, ...lessonPages, ...toolsHub, ...toolPages, ...glossaryPages];
+}
+
+/**
+ * The Spanish and Portuguese guides and their indexes. Each post (and its English original, via
+ * the alternates on the English entry's page) carries the same hreflang set.
+ */
+export function translatedSitemap(byLocale: Record<(typeof LOCALES)[number], TranslatedPost[]>): MetadataRoute.Sitemap {
+  const baseUrl = SITE.url;
+  return LOCALES.flatMap((locale) => {
+    const posts = byLocale[locale];
+    if (posts.length === 0) return [];
+    const newest = posts.map((p) => p.updatedAt ?? p.publishedAt).sort().at(-1)!;
+    return [
+      { url: `${baseUrl}/${locale}/blog`, lastModified: new Date(newest), changeFrequency: "weekly" as const, priority: 0.6 },
+      ...posts.map((p) => ({
+        url: `${baseUrl}${translatedPostPath(locale, p.slug)}`,
+        lastModified: new Date(p.updatedAt ?? p.publishedAt),
+        changeFrequency: "monthly" as const,
+        priority: 0.6,
+        alternates: { languages: hreflangFor(p.translationOf) },
+      })),
+    ];
+  });
 }

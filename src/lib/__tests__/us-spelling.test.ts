@@ -9,7 +9,8 @@ import { LESSON_CATALOG } from "@/lib/lesson-catalog";
 import { cancelUrlFor } from "@/lib/checkout-return";
 
 const ROOT = path.resolve(__dirname, "../../..");
-const SKIP_PREFIXES = ["docs/", ".superpowers/"];
+// The Spanish and Portuguese guides: "organismo", "especialista" are those languages, not British English.
+const SKIP_PREFIXES = ["docs/", ".superpowers/", "src/lib/content/blog-es/", "src/lib/content/blog-pt/"];
 const BINARY_EXT = new Set([
   ".png", ".jpg", ".jpeg", ".gif", ".webp", ".avif", ".ico", ".bmp", ".woff", ".woff2", ".ttf", ".otf",
   ".eot", ".mp4", ".webm", ".mov", ".mp3", ".wav", ".ogg", ".pdf", ".zip", ".gz", ".glb", ".wasm",
