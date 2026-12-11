@@ -67,8 +67,8 @@ In Vercel → Settings → Environment Variables (Production), set the variables
 - `NEXTAUTH_SECRET`: a random 32+ character string (`openssl rand -base64 32`)
 - `CRON_SECRET`: a random string. Vercel sends it to `/api/cron/nurture`.
 - `ADMIN_EMAILS`: your email
+- `NURTURE_ENABLED=true` once Resend works: it turns on the whole free-signup email sequence (welcome, the day-1 Lesson 1 reminder, then the day-5/7 offer). The cron runs daily at 14:00 UTC; a step more than 2 days late is skipped, so older sign-ups are not emailed.
 - Don't set these. Leave them out or empty:
-  - `NURTURE_ENABLED`
   - `AEO_DEV_BYPASS_AUTH`
   - `NEXT_PUBLIC_SITE_URL`
   - `ACCESS_TEST_FREE_PERCENT`: any value above 0 gives that share of new accounts the whole course free.

@@ -52,7 +52,6 @@ export function checkProductionEnv(env, siteUrl) {
   flag("NEXTAUTH_SECRET", (v) => v.length < 32, "must be at least 32 characters");
   flag("NEXT_PUBLIC_GA_ID", (v) => !/^G-[A-Z0-9]+$/.test(v), "must be a GA4 measurement id (G-…)");
   flag("RESEND_FROM_EMAIL", (v) => !/@learnaeo\.com>?$/i.test(v), "must send from an @learnaeo.com address");
-  flag("NURTURE_ENABLED", (v) => v === "true", "nurture email stays off at launch; leave it empty");
   flag("AEO_PRELAUNCH", () => true, "pre-launch mode lets the build skip missing settings; remove it before launch");
 
   return { missing, problems };

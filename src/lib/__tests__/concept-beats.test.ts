@@ -37,14 +37,28 @@ describe("conceptBeats", () => {
     }
   });
 
-  it("opens with the idea, ends with the pitfall and the wrap-up, and asks the quiz when there is one", () => {
+  it("opens with the idea, ends with the wrap-up, and asks the quiz when there is one", () => {
     for (const c of concepts) {
       const kinds = conceptBeats(c).map((b) => b.kind);
       expect(kinds[0]).toBe("idea");
-      expect(kinds.slice(-2)).toEqual(["pitfall", "wrap"]);
+      expect(kinds.at(-1)).toBe("wrap");
       expect(kinds.includes("quiz")).toBe(Boolean(c.quiz));
       expect(kinds.includes("example")).toBe(Boolean(c.example));
-      expect(kinds.length, c.id).toBeLessThanOrEqual(10);
+      expect(kinds.length, c.id).toBeLessThanOrEqual(8);
     }
+  });
+
+  it("closes exactly one text beat, the last, with why it matters", () => {
+    for (const c of concepts) {
+      const text = conceptBeats(c).filter((b) => b.kind === "idea" || b.kind === "explain");
+      expect(text.map((b) => b.why), c.id).toEqual(text.map((_, i) => i === text.length - 1));
+    }
+  });
+
+  it("keeps lesson 1's first card to four taps", () => {
+    const first = LESSONS.find((l) => l.order === 1 && isLive(l));
+    const card = first && isLive(first) ? first.content.groups[0].concepts[0] : undefined;
+    expect(card).toBeDefined();
+    expect(conceptBeats(card!).length).toBeLessThanOrEqual(4);
   });
 });

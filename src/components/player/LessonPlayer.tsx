@@ -8,8 +8,10 @@ import type { LiveLesson } from "@/lib/lessons";
 import { lessonPath } from "@/lib/lesson-catalog";
 import {
   auditEventParams,
+  beatEventParams,
   buildSteps,
   clampResume,
+  partLabel,
   progressFraction,
   resumeKey,
   stepEventParams,
@@ -18,6 +20,7 @@ import {
 } from "@/lib/lesson-flow";
 import { isLessonComplete } from "@/lib/pass-mark";
 import { conceptBeats } from "@/lib/concept-beats";
+import { RESUME_GAME, parseResumeState, pickResume, withResumeStep, type ResumeState } from "@/lib/lesson-resume";
 import { XP_REWARDS } from "@/lib/gamification";
 import { trackEvent } from "@/lib/analytics";
 import UpgradePanel from "@/components/lesson/UpgradePanel";
@@ -40,7 +43,10 @@ export type LessonPlayerProps = {
   upgrade: { paid: boolean | null; offer: OfferData | null };
   /** For the outro's "next lesson" link. */
   next?: LessonMeta;
-  /** Default true: save and restore the step in localStorage[resumeKey(id)]. */
+  /**
+   * Default true: save and restore the step in localStorage[resumeKey(id)] and, for a signed-in learner, on
+   * their account (src/lib/lesson-resume.ts) so the place follows them to another device.
+   */
   persist?: boolean;
 };
 
@@ -168,15 +174,39 @@ export default function LessonPlayer({ lesson, onXP, onAuditComplete, upgrade, n
     onXP({ key: exerciseKey(exerciseId, questionId) });
   };
 
+  // The account copy of every lesson's place (null until read, and it stays null when signed out), and
+  // whether the learner has moved since the page opened: a late server answer never yanks them back or forward.
+  const serverResume = useRef<ResumeState | null>(null);
+  const moved = useRef(false);
+
   useEffect(() => {
     if (!persist) return;
+    let local: number | null = null;
     try {
       const raw = window.localStorage.getItem(resumeKey(lesson.id));
-      if (raw !== null) setIndex(clampResume(JSON.parse(raw), steps));
+      if (raw !== null) local = clampResume(JSON.parse(raw), steps);
     } catch {
       // storage blocked or a corrupt value: start at the beginning
     }
+    if (local !== null) setIndex(local);
     setRestored(true);
+
+    let canceled = false;
+    fetch(`/api/game-state?game=${RESUME_GAME}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: { state?: unknown } | null) => {
+        if (canceled || !data) return;
+        const state = parseResumeState(data.state);
+        serverResume.current = state;
+        const pick = pickResume(local, state[lesson.id] ?? null);
+        if (pick !== null && pick !== local && !moved.current) setIndex(clampResume(pick, steps));
+      })
+      .catch(() => {
+        // offline or signed out: this browser's copy is all there is
+      });
+    return () => {
+      canceled = true;
+    };
   }, [persist, lesson.id, steps]);
 
   useEffect(() => {
@@ -188,11 +218,25 @@ export default function LessonPlayer({ lesson, onXP, onAuditComplete, upgrade, n
     } catch {
       // storage unavailable: the lesson still works, it just will not resume
     }
+    // the account copy waits until it has been read, so other lessons' places are never overwritten
+    const current = serverResume.current;
+    if (!current || current[lesson.id] === (save ?? undefined)) return;
+    const timer = window.setTimeout(() => {
+      const state = withResumeStep(serverResume.current ?? current, lesson.id, save);
+      serverResume.current = state;
+      fetch("/api/game-state", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ game: RESUME_GAME, state }),
+        keepalive: true,
+      }).catch(() => {});
+    }, 800);
+    return () => window.clearTimeout(timer);
   }, [persist, restored, index, auditPassed, lesson.id]);
 
   useEffect(() => {
     if (!restored) return;
-    trackEvent("lesson_step", stepEventParams(lesson.id, steps[index]));
+    trackEvent("lesson_step", stepEventParams(lesson.id, steps[index], index, steps.length));
   }, [restored, index, steps, lesson.id]);
 
   // Bring the top of the player back into view when a step changes below the fold.
@@ -230,8 +274,11 @@ export default function LessonPlayer({ lesson, onXP, onAuditComplete, upgrade, n
   const showWholeCard = () => setBeatsShown(beatsTotal);
 
   const goNext = () => {
+    moved.current = true;
     if (moreBeats) {
-      setBeatsShown((n) => n + 1);
+      const beat = beatsShown + 1;
+      setBeatsShown(beat);
+      trackEvent("lesson_beat", beatEventParams(lesson.id, index, beat, beatsTotal));
       return;
     }
     if (step.kind === "concept") {
@@ -242,6 +289,7 @@ export default function LessonPlayer({ lesson, onXP, onAuditComplete, upgrade, n
     setIndex((i) => Math.min(i + 1, steps.length - 1));
   };
   const goBack = () => {
+    moved.current = true;
     setBeatsShown(1);
     setIndex((i) => Math.max(i - 1, 0));
   };
@@ -279,15 +327,31 @@ export default function LessonPlayer({ lesson, onXP, onAuditComplete, upgrade, n
           <article className="space-y-6">
             <header className="space-y-2">
               <p className={EYEBROW}>
-                Lesson {lesson.order} · {lesson.level} · {lesson.minutes} minutes
+                Lesson {lesson.order} · {lesson.level} · about {lesson.minutes} minutes
               </p>
               <h2 className={HEADING}>{lesson.title}</h2>
             </header>
             <p className={`${PROSE} text-lg text-sand-200`}>{content.intro}</p>
-            <p className={`${PROSE} text-sm text-sand-400`}>
-              {content.groups.length} sets of concepts, each with a quick check, then an exercise, a real-world example
-              and a final audit. Your place is saved as you go.
-            </p>
+            <div className="space-y-3">
+              <p className={`${PROSE} text-sm text-sand-300`}>
+                It comes in {content.groups.length} short parts, then a hands-on finish. You can stop after any part:
+                your place is saved to your account.
+              </p>
+              <ol className="max-w-[68ch] space-y-1.5 font-sans text-sm text-sand-300">
+                {content.groups.map((g, i) => (
+                  <li key={g.id} className="flex gap-3">
+                    <span className="w-14 shrink-0 font-semibold text-cyan-400">Part {i + 1}</span>
+                    <span>
+                      {g.title} <span className="text-sand-400">· {g.concepts.length} ideas and a quick check</span>
+                    </span>
+                  </li>
+                ))}
+                <li className="flex gap-3">
+                  <span className="w-14 shrink-0 font-semibold text-cyan-400">Finish</span>
+                  <span>An exercise, a real-world example and a short audit</span>
+                </li>
+              </ol>
+            </div>
           </article>
         );
       case "concept": {
@@ -308,14 +372,25 @@ export default function LessonPlayer({ lesson, onXP, onAuditComplete, upgrade, n
         return (
           <section className="space-y-6">
             <header className="space-y-2">
-              <p className={EYEBROW}>Quick check · {group.title}</p>
+              <p className={EYEBROW}>
+                Quick check · {partLabel(s.group, content)} · {group.title}
+              </p>
               <h2 className={HEADING}>Check what you have just read</h2>
             </header>
             <PracticeSet
               key={`check-${s.group}`}
               questions={group.check}
               onAnswered={(q, right) => award(checkKey(q.id), right ? XP_REWARDS.checkCorrect : 0)}
-              done={<p className={`${PROSE} text-sand-200`}>Check done. Press Next to carry on.</p>}
+              done={
+                <div className="max-w-[68ch] space-y-1 rounded-xl border-l-2 border-cyan-500 bg-cyan-500/5 py-3 pl-4 pr-4">
+                  <p className="font-sans text-sm font-semibold text-cyan-400">{partLabel(s.group, content)} done</p>
+                  <p className={PROSE}>
+                    {s.group + 1 < content.groups.length
+                      ? "A good place for a break if you need one: your place is saved. Press Next to start the next part."
+                      : "That is every part. Press Next for the hands-on finish."}
+                  </p>
+                </div>
+              }
             />
           </section>
         );
@@ -366,7 +441,8 @@ export default function LessonPlayer({ lesson, onXP, onAuditComplete, upgrade, n
     }
   }
 
-  const pct = Math.round(progressFraction(index, steps) * 100);
+  const within = step.kind === "concept" && !readCards.has(index) && beatsTotal > 0 ? (beatsShown - 1) / beatsTotal : 0;
+  const pct = Math.round(progressFraction(index, steps, within) * 100);
 
   return (
     <div ref={topRef} className="mx-auto w-full max-w-3xl scroll-mt-24 font-sans">

@@ -1,16 +1,17 @@
 // A concept card is shown a "beat" at a time instead of as one long page: the key idea, the explanation in
-// short pieces, the quick question, why it matters, the example, the pitfall, then the wrap-up (confidence and
-// sources). This module only decides the beats; ConceptCard draws them and LessonPlayer reveals them.
+// short pieces (the last one closes with why it matters), the quick question, the example, then the wrap-up
+// (pitfall, confidence and sources). Few beats on purpose: every beat is a tap, and learners who met a seven-tap
+// first card left before finishing it. This module only decides the beats; ConceptCard draws them and
+// LessonPlayer reveals them.
 
 import type { Concept } from "./lesson-types";
 
 export type Beat =
-  | { kind: "idea"; markdown: string }
-  | { kind: "explain"; markdown: string }
+  /** `why`: this is the last piece of explanation, so "Why it matters" closes it. */
+  | { kind: "idea"; markdown: string; why: boolean }
+  | { kind: "explain"; markdown: string; why: boolean }
   | { kind: "quiz" }
-  | { kind: "why" }
   | { kind: "example" }
-  | { kind: "pitfall" }
   | { kind: "wrap" };
 
 /** A beat of explanation holds at least this many words, so a short paragraph is not a tap of its own. */
@@ -55,10 +56,13 @@ export function explanationChunks(markdown: string): string[] {
 
 export function conceptBeats(concept: Concept): Beat[] {
   const [first = "", ...rest] = explanationChunks(concept.explanation);
-  const beats: Beat[] = [{ kind: "idea", markdown: first }, ...rest.map((markdown): Beat => ({ kind: "explain", markdown }))];
+  const last = rest.length;
+  const beats: Beat[] = [
+    { kind: "idea", markdown: first, why: last === 0 },
+    ...rest.map((markdown, i): Beat => ({ kind: "explain", markdown, why: i === last - 1 })),
+  ];
   if (concept.quiz) beats.push({ kind: "quiz" });
-  beats.push({ kind: "why" });
   if (concept.example) beats.push({ kind: "example" });
-  beats.push({ kind: "pitfall" }, { kind: "wrap" });
+  beats.push({ kind: "wrap" });
   return beats;
 }

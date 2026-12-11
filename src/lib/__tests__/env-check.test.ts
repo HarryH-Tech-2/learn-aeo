@@ -60,12 +60,15 @@ describe("checkProductionEnv", () => {
     ["NEXTAUTH_SECRET", { NEXTAUTH_SECRET: "short" }],
     ["NEXT_PUBLIC_GA_ID", { NEXT_PUBLIC_GA_ID: "UA-1234" }],
     ["RESEND_FROM_EMAIL", { RESEND_FROM_EMAIL: "hello@gmail.com" }],
-    ["NURTURE_ENABLED", { NURTURE_ENABLED: "true" }],
   ])("flags a wrong %s", (name, over) => {
     const { missing, problems } = check(over);
     expect(missing).toEqual([]);
     expect(problems).toHaveLength(1);
     expect(problems[0]).toContain(name);
+  });
+
+  it("allows the nurture email to be switched on", () => {
+    expect(check({ NURTURE_ENABLED: "true" }).problems).toEqual([]);
   });
 
   it("accepts a bare from address and a matching NEXT_PUBLIC_SITE_URL", () => {

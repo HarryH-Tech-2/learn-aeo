@@ -87,6 +87,12 @@ export default function ConceptCard({ concept, eyebrow, confidence, onConfidence
   const stepped = shown !== undefined;
   const count = stepped ? Math.max(1, Math.min(shown, beats.length)) : beats.length;
 
+  const why = (
+    <Section title="Why it matters">
+      <p className={PROSE}>{whyItMatters}</p>
+    </Section>
+  );
+
   const markdown = (text: string) => (
     <div className={MD_CLASSES}>
       <Markdown remarkPlugins={[remarkGfm]} components={MD_COMPONENTS}>
@@ -105,18 +111,20 @@ export default function ConceptCard({ concept, eyebrow, confidence, onConfidence
               {summary}
             </p>
             {markdown(beat.markdown)}
+            {beat.why && why}
           </div>
         );
       case "explain":
-        return markdown(beat.markdown);
+        return beat.why ? (
+          <div className="space-y-7">
+            {markdown(beat.markdown)}
+            {why}
+          </div>
+        ) : (
+          markdown(beat.markdown)
+        );
       case "quiz":
         return quiz ? <ConceptQuiz key={quiz.id} question={quiz} conceptId={id} /> : null;
-      case "why":
-        return (
-          <Section title="Why it matters">
-            <p className={PROSE}>{whyItMatters}</p>
-          </Section>
-        );
       case "example":
         if (example?.kind === "code") return <CodeBlock language={example.language} code={example.code} caption={example.caption} />;
         if (example?.kind === "before-after") return <BeforeAfterPredict example={example} conceptId={id} />;
@@ -124,11 +132,10 @@ export default function ConceptCard({ concept, eyebrow, confidence, onConfidence
         if (example?.kind === "gates") return <GateSimulator example={example} conceptId={id} />;
         if (example?.kind === "fanout") return <FanOutExplorer example={example} conceptId={id} />;
         return null;
-      case "pitfall":
-        return <PitfallReveal text={pitfall} startOpen={!stepped} />;
       case "wrap":
         return (
           <div className="space-y-7">
+            <PitfallReveal text={pitfall} startOpen={!stepped} />
             {onConfidence && <ConfidenceCheck value={confidence} onChange={onConfidence} />}
             {sources.length > 0 && (
               <Section title="Sources">

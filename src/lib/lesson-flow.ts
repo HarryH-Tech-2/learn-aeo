@@ -36,9 +36,19 @@ export function resumeKey(lessonId: string): string {
   return `${COOKIE_PREFIX}lesson_${lessonId}`;
 }
 
-export function progressFraction(index: number, steps: Step[]): number {
+/**
+ * How far through the lesson, 0..1. `within` (0..1) is how far through the current step, so the bar also
+ * moves as a concept card reveals its beats instead of standing still for several taps.
+ */
+export function progressFraction(index: number, steps: Step[], within = 0): number {
   if (steps.length <= 1) return 0;
-  return Math.min(1, Math.max(0, index / (steps.length - 1)));
+  const part = Math.min(1, Math.max(0, within));
+  return Math.min(1, Math.max(0, (index + part) / (steps.length - 1)));
+}
+
+/** "Part 2 of 3" for a concept-group check: the lesson's natural stopping points. */
+export function partLabel(group: number, content: LessonContent): string {
+  return `Part ${group + 1} of ${content.groups.length}`;
 }
 
 /**
@@ -52,8 +62,17 @@ export function stepToSave(index: number, auditPassed: boolean): number | null {
 }
 
 /** Params for the lesson_step event. */
-export function stepEventParams(lessonId: string, step: Step | undefined) {
-  return { lesson_id: lessonId, step_kind: step?.kind };
+export function stepEventParams(lessonId: string, step: Step | undefined, index?: number, total?: number) {
+  const params: Record<string, string | number | undefined> = { lesson_id: lessonId, step_kind: step?.kind };
+  // step_index (1-based) shows exactly where learners stop; GA4 needs it registered as a custom dimension
+  if (index !== undefined) params.step_index = index + 1;
+  if (total !== undefined) params.step_total = total;
+  return params;
+}
+
+/** Params for the lesson_beat event: one per beat revealed on a concept card (1-based). */
+export function beatEventParams(lessonId: string, stepIndex: number, beat: number, beats: number) {
+  return { lesson_id: lessonId, step_index: stepIndex + 1, beat_index: beat, beat_total: beats };
 }
 
 /** Params for the lesson_audit_complete event. */

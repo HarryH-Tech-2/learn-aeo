@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { auditEventParams, buildSteps, clampResume, progressFraction, resumeKey, stepEventParams, stepToSave } from "../lesson-flow";
+import { auditEventParams, beatEventParams, buildSteps, partLabel, clampResume, progressFraction, resumeKey, stepEventParams, stepToSave } from "../lesson-flow";
 import type { Concept, LessonContent, Question } from "../lesson-types";
 
 const concept = (id: string): Concept => ({ id, term: id, summary: "s", explanation: "e", whyItMatters: "w", pitfall: "p", sources: [] });
@@ -54,6 +54,17 @@ describe("lesson flow", () => {
     expect(progressFraction(999, steps)).toBe(1);
   });
 
+  it("moves the bar part of a step while a card reveals its beats", () => {
+    const span = steps.length - 1;
+    expect(progressFraction(1, steps, 0.5)).toBeCloseTo(1.5 / span);
+    expect(progressFraction(1, steps, 7)).toBeCloseTo(2 / span);
+    expect(progressFraction(steps.length - 1, steps, 0.5)).toBe(1);
+  });
+
+  it("labels each check as a part of the lesson", () => {
+    expect(partLabel(0, content)).toBe(`Part 1 of ${content.groups.length}`);
+  });
+
   it("clears the saved step once the audit is passed, and keeps it otherwise", () => {
     expect(stepToSave(3, false)).toBe(3);
     expect(stepToSave(auditIndex, false)).toBe(auditIndex);
@@ -67,6 +78,13 @@ describe("lesson flow", () => {
   it("lesson events carry lesson_id", () => {
     expect(stepEventParams("the-gate", steps[0])).toEqual({ lesson_id: "the-gate", step_kind: "intro" });
     expect(stepEventParams("the-gate", undefined)).toEqual({ lesson_id: "the-gate", step_kind: undefined });
+    expect(stepEventParams("the-gate", steps[1], 1, steps.length)).toEqual({
+      lesson_id: "the-gate",
+      step_kind: steps[1].kind,
+      step_index: 2,
+      step_total: steps.length,
+    });
+    expect(beatEventParams("the-gate", 1, 3, 5)).toEqual({ lesson_id: "the-gate", step_index: 2, beat_index: 3, beat_total: 5 });
     expect(auditEventParams("the-gate", 8, 10, true)).toEqual({ lesson_id: "the-gate", score: 8, total: 10, passed: 1 });
     expect(auditEventParams("the-gate", 3, 10, false)).toEqual({ lesson_id: "the-gate", score: 3, total: 10, passed: 0 });
   });
