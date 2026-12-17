@@ -6,6 +6,7 @@ import { countWords, withInBodyLinks } from "@/app/blog/blog-text";
 import { LESSON_CATALOG, FIRST_LESSON_PATH } from "@/lib/lesson-catalog";
 import { GLOSSARY } from "@/lib/glossary";
 import { TOOLS } from "@/lib/tools";
+import { guides, researchPath } from "@/lib/industry-guides";
 import { LOCALES, TRANSLATED_SLUGS, hreflangFor, translatedPostPath, translatedPosts, translationsOf } from "@/lib/translated-posts";
 import { UI } from "@/lib/translation-strings";
 import { translatedSitemap } from "@/app/sitemap";
@@ -36,6 +37,8 @@ describe("translated posts", () => {
     expect(p.faqs.length).toBeGreaterThanOrEqual(3);
     // The same sources as the English post: a translation adds no claims.
     expect(p.sources).toEqual(en.sources);
+    expect(p.content).toMatch(/\]\(\//);
+    expect(p.sources.some(source => p.content.includes(`](${source.url})`))).toBe(true);
     const n = countWords(p.content);
     expect(n, `${l}/${slug} has ${n} words`).toBeGreaterThanOrEqual(900);
     // Spanish and Portuguese run 10 to 20% longer than English: compare with the original, not a fixed cap.
@@ -59,6 +62,8 @@ describe("translated posts", () => {
   it("links internally only to pages that exist", () => {
     const ok = new Set([
       "/", "/pricing", "/course", "/aeo-certification", "/blog", "/tools", "/glossary",
+      researchPath,
+      ...guides.map(g => `/${g.slug}`),
       ...TOOLS.map((t) => `/tools/${t.slug}`),
       ...LESSON_CATALOG.map((l) => `/lessons/${l.id}`),
       ...GLOSSARY.map((t) => `/glossary/${t.slug}`),

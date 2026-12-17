@@ -39,12 +39,7 @@
   --rt-cyan-700: #0e7490;
 }
 
-/* The homepage hero is a dark media hero in BOTH themes: video + light text.
-   Re-declaring the runtime tokens here means every child keeps its dark-theme
-   colors even when html.light is active.
-   A Tailwind utility (not a plain class) so it takes variants: the navbar only
-   floats over the hero from `lg` up, and uses `lg:hero-media`; below that it
-   sits on the page's own background and must keep the page's own colors. */
+/* Pin the dark palette on the media hero, its navigation and the cookie card. */
 @utility hero-media {
   /* Tailwind's --color-* vars are resolved once at :root, so they must be
      re-declared here as literals (overriding --rt-* alone has no effect). */
@@ -178,71 +173,6 @@ html.light ::selection {
   color: #fff;
 }
 
-/* ── Hero subtitle: a soft shadow so it stays crisp over the glow ── */
-.hero-subtitle {
-  color: #f6f8fc;
-  text-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.9),
-    0 2px 14px rgba(0, 0, 0, 0.75),
-    0 0 40px rgba(0, 0, 0, 0.5);
-}
-
-/* ── Animated Grain Overlay ── */
-@keyframes grain {
-  0%,
-  100% {
-    transform: translate(0, 0);
-  }
-  10% {
-    transform: translate(-5%, -10%);
-  }
-  20% {
-    transform: translate(-15%, 5%);
-  }
-  30% {
-    transform: translate(7%, -25%);
-  }
-  40% {
-    transform: translate(-5%, 25%);
-  }
-  50% {
-    transform: translate(-15%, 10%);
-  }
-  60% {
-    transform: translate(15%, 0%);
-  }
-  70% {
-    transform: translate(0%, 15%);
-  }
-  80% {
-    transform: translate(3%, 35%);
-  }
-  90% {
-    transform: translate(-10%, 10%);
-  }
-}
-
-@keyframes ticker {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-ticker {
-  animation: ticker 30s linear infinite;
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: -200% center;
-  }
-  100% {
-    background-position: 200% center;
-  }
-}
 
 /* ── Scroll reveal (replaces framer-motion whileInView on the homepage) ──
    <InView> adds .is-inview to a container the first time it scrolls into
@@ -253,10 +183,7 @@ html.light ::selection {
 html.js .reveal {
   opacity: 0;
 }
-/* An animation (not a transition) with fill-mode: backwards — it holds the
-   hidden "from" state through the stagger delay, then leaves NO residual
-   opacity/transform, so .card-ancient:hover lifts and `transition: all`
-   keep working exactly as designed once an element has revealed. */
+/* Keep the initial position during the stagger delay, then release the transform. */
 html.js .is-inview .reveal {
   opacity: 1;
   animation: reveal-in var(--reveal-dur, 0.8s) cubic-bezier(0.22, 1, 0.36, 1)
@@ -471,48 +398,24 @@ html.light .btn-secondary:focus-visible {
   background: rgba(5, 12, 26, 0.45);
 }
 
-/* A soft dark band behind the transparent bar over the hero video (the bar is
-   fixed from lg up, so the lg: variant is the one that floats over it), and a
-   shadow under the links so they hold on the brightest frames. */
-@media (min-width: 1024px) {
-  .lg\:nav-scrim::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 -2.5rem 0;
-    z-index: -1;
-    pointer-events: none;
-    background: linear-gradient(to bottom, rgba(2, 5, 12, 0.72) 0%, rgba(2, 5, 12, 0.45) 55%, rgba(2, 5, 12, 0) 100%);
-  }
-  .lg\:nav-scrim .nav-link {
-    color: #e6eefb;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 12px rgba(0, 0, 0, 0.65);
-  }
-  .lg\:nav-scrim .nav-link:hover {
-    color: #9ccaff;
-  }
-}
 .nav-signin svg {
   width: 1.1rem;
   height: 1.1rem;
 }
 /* Light theme, but the bar is still floating over the homepage's dark hero (the navbar carries hero-media
    until it is scrolled): the light outline could not be read there, so it keeps the dark look. */
-html.light .hero-media .nav-signin,
-html.light .lg\:hero-media .nav-signin {
+html.light .hero-media .nav-signin {
   border-color: rgba(201, 210, 227, 0.22);
   background: rgba(5, 12, 26, 0.45);
   color: #e6ebf5;
 }
-html.light .hero-media .nav-signin:hover,
-html.light .lg\:hero-media .nav-signin:hover {
+html.light .hero-media .nav-signin:hover {
   border-color: rgba(201, 210, 227, 0.4);
   background: rgba(255, 255, 255, 0.08);
   color: #ffffff;
 }
 html.light .hero-media .nav-cta:focus-visible,
-html.light .hero-media .nav-signin:focus-visible,
-html.light .lg\:hero-media .nav-cta:focus-visible,
-html.light .lg\:hero-media .nav-signin:focus-visible {
+html.light .hero-media .nav-signin:focus-visible {
   outline-color: #8cc2ff;
 }
 /* the full-width version at the top of the mobile menu */
@@ -527,11 +430,6 @@ html.light .lg\:hero-media .nav-signin:focus-visible {
     font-size: 1rem;
   }
 }
-/* the gold word is background-clipped, so text-shadow can't reach it; a drop-shadow can */
-.hero-title {
-  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.55));
-}
-
 /* Expand/collapse panels (FAQ, curriculum, mobile menu). Always in the DOM
    (so the copy is crawlable); grid-template-rows animates height: auto. */
 .accordion-panel {
@@ -649,30 +547,6 @@ html.light .lg\:hero-media .nav-signin:focus-visible {
   }
 }
 
-/* Infinite decorative animations wait for the page to load (`anim-ready`, set by THEME_INIT_SCRIPT in
-   src/lib/theme.ts a second after load). The gold shimmer animates background-position, which can't run on the
-   compositor: left running from first paint, its repaints sat in the load window and slowed every page. */
-html.js:not(.anim-ready) .text-gradient-gold,
-html.js:not(.anim-ready) .card-shine::after {
-  animation-play-state: paused;
-}
-
-/* ── Particle background (src/components/ParticleField.tsx): fixed behind every page ── */
-.particle-field {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 1.2s ease;
-}
-@media print {
-  .particle-field {
-    display: none;
-  }
-}
 
 /* ── About page ── */
 .about-stats {
@@ -822,14 +696,8 @@ a.about-lesson-chip:hover {
 .grain-overlay::before {
   content: "";
   position: fixed;
-  top: -50%;
-  left: -50%;
-  right: -50%;
-  bottom: -50%;
-  width: 200%;
-  height: 200%;
+  inset: 0;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-  animation: grain 8s steps(10) infinite;
   pointer-events: none;
   z-index: 100;
   opacity: 0.5;
@@ -840,18 +708,10 @@ html.light .grain-overlay::before {
 }
 
 .text-gradient-gold {
-  background: linear-gradient(
-    135deg,
-    var(--rt-gold-300) 0%,
-    var(--rt-gold-500) 40%,
-    var(--rt-gold-300) 60%,
-    var(--rt-gold-600) 100%
-  );
-  background-size: 200% auto;
+  background: linear-gradient(120deg, var(--rt-gold-400), var(--rt-gold-600));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  animation: shimmer 6s ease-in-out infinite;
 }
 
 .border-gradient-gold {
@@ -922,7 +782,6 @@ html.light .btn-google:focus-visible {
   background: var(--rt-obsidian-light);
   border: 1px solid rgba(90, 160, 240, 0.15);
   overflow: hidden;
-  transition: all 0.4s ease;
 }
 
 html.light .card-ancient {
@@ -930,226 +789,174 @@ html.light .card-ancient {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
 
-.card-ancient::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--rt-gold-500),
-    transparent
-  );
-  opacity: 0;
-  transition: opacity 0.4s ease;
+/* Only cards that act as links get a lift. Accordion rows stay in place. */
+a.card-ancient, .resource-card, .lesson-gallery li {
+  transition: border-color .18s ease, background-color .18s ease, box-shadow .18s ease;
+}
+a.card-ancient:focus-visible, .resource-card:focus-visible {
+  outline: 2px solid #2464ec;
+  outline-offset: 3px;
+}
+.card-ancient > button:focus-visible {
+  outline: 2px solid #2464ec;
+  outline-offset: -3px;
+}
+@media (hover: hover) {
+  html.light a.card-ancient:hover, .resource-card:hover, .lesson-gallery li:hover {
+    border-color: #89afea;
+    box-shadow: 0 6px 16px #16397314;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  a.card-ancient, .resource-card, .lesson-gallery li {
+    transition-property: border-color, background-color, box-shadow, translate;
+  }
+  a.card-ancient:hover, .resource-card:hover, .lesson-gallery li:hover {
+    translate: 0 -2px;
+  }
 }
 
-.card-ancient:hover {
-  border-color: rgba(90, 160, 240, 0.3);
-  transform: translateY(-4px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3),
-    0 0 60px rgba(90, 160, 240, 0.05);
+/* Lesson gallery and examples */
+.lesson-gallery {
+  background: #f7f9fd;
+  color: #0c1932;
+  padding-block: clamp(2.25rem, 4vw, 4rem);
 }
-
-html.light .card-ancient:hover {
-  border-color: rgba(26, 85, 150, 0.3);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08),
-    0 0 40px rgba(40, 105, 180, 0.06);
+.lesson-gallery h2 {
+  font-size: clamp(1.65rem, 3vw, 2.65rem);
+  letter-spacing: -.035em;
+  font-weight: 720;
+  line-height: 1.2;
 }
-
-/* Shining border: a soft gold highlight that sweeps continuously around the
-   card's edge (testimonial cards). Rendered as a 1px ring on ::after via a
-   mask so it never covers content. --shine-angle is registered so the conic
-   gradient can be animated; without @property support the ring is static. */
-@property --shine-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-
-.card-shine::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  pointer-events: none;
-  background: conic-gradient(
-    from var(--shine-angle),
-    transparent 0deg,
-    rgba(90, 160, 240, 0.35) 40deg,
-    var(--rt-gold-300) 70deg,
-    rgba(90, 160, 240, 0.35) 100deg,
-    transparent 140deg,
-    transparent 360deg
-  );
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  animation: card-shine-sweep 5s linear infinite;
-}
-
-/* Stagger sibling cards so the highlights aren't in lockstep. */
-.card-shine:nth-child(2)::after { animation-delay: -1.7s; }
-.card-shine:nth-child(3)::after { animation-delay: -3.4s; }
-
-html.light .card-shine::after {
-  background: conic-gradient(
-    from var(--shine-angle),
-    transparent 0deg,
-    rgba(26, 85, 150, 0.35) 40deg,
-    #2a6db8 70deg,
-    rgba(26, 85, 150, 0.35) 100deg,
-    transparent 140deg,
-    transparent 360deg
-  );
-}
-
-@keyframes card-shine-sweep {
-  to { --shine-angle: 360deg; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .card-shine::after { animation: none; }
-}
-
-.card-ancient:hover::before {
-  opacity: 1;
-}
-
-/* ── "What you'll learn" cards (src/components/FeaturesSection.tsx) ──
-   Their own class rather than .card-ancient, which many other pages share. A rounded panel with a soft top-lit
-   surface, a blue-to-cyan rule along the top edge, a large quiet step number in the corner and filled lesson
-   chips. Hover lifts the card and brightens the rule and the number; nothing animates on its own. */
-.learn-card {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  padding: 2rem 2rem 2.1rem;
-  border-radius: 1rem;
-  border: 1px solid rgba(111, 178, 255, 0.16);
-  background:
-    radial-gradient(120% 90% at 100% 0%, rgba(111, 178, 255, 0.1) 0%, transparent 55%),
-    linear-gradient(180deg, #0f1728 0%, #0a0f1c 100%);
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.04) inset,
-    0 18px 40px -24px rgba(0, 0, 0, 0.7);
-  transition:
-    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
-}
-/* the rule along the top edge: always there, brighter on hover */
-.learn-card::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 3px;
-  background: linear-gradient(90deg, #6fb2ff 0%, #5fe0f0 55%, rgba(95, 224, 240, 0) 100%);
-  opacity: 0.55;
-  transition: opacity 0.3s ease;
-}
-.learn-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(111, 178, 255, 0.38);
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.05) inset,
-    0 28px 50px -24px rgba(0, 0, 0, 0.8),
-    0 0 44px -12px rgba(111, 178, 255, 0.28);
-}
-.learn-card:hover::before {
-  opacity: 1;
-}
-/* the step number: decoration only (aria-hidden), so it stays faint */
-.learn-card-num {
-  position: absolute;
-  top: 1.05rem;
-  right: 1.4rem;
-  z-index: -1;
-  font-family: var(--font-display);
-  font-size: 3.25rem;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  color: transparent;
-  background: linear-gradient(180deg, rgba(111, 178, 255, 0.3), rgba(111, 178, 255, 0.04));
-  -webkit-background-clip: text;
-  background-clip: text;
-  transition: opacity 0.3s ease;
-  opacity: 0.8;
-  user-select: none;
-}
-.learn-card:hover .learn-card-num {
-  opacity: 1;
-}
-.learn-card-lessons {
+.lesson-controls {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1.25rem;
-  /* keeps a second chip clear of the number */
-  padding-right: 4.5rem;
+  gap: .6rem;
 }
-.learn-card-chip {
-  display: inline-flex;
+.lesson-controls button {
+  height: 2.75rem;
+  min-width: 2.75rem;
+  display: flex;
+  gap: .5rem;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.3rem 0.7rem;
-  border-radius: 999px;
-  border: 1px solid rgba(95, 224, 240, 0.22);
-  background: rgba(95, 224, 240, 0.09);
-  font-family: var(--font-body);
-  font-size: 0.75rem;
+  justify-content: center;
+  border-radius: 2rem;
+  border: 1px solid #c6d2e4;
+  background: white;
+  font-weight: 650;
+}
+.lesson-controls button:disabled { opacity: .45; cursor: default; }
+.lesson-controls button:last-child { padding-inline: 1.1rem; }
+.lesson-controls button:last-child:enabled,
+.lesson-controls button:first-child:enabled:has(+ :disabled) {
+  background: #205ce0;
+  border-color: #205ce0;
+  color: white;
+}
+.lesson-controls button:enabled:hover { box-shadow: 0 0 0 3px #2464ec33; }
+.lesson-gallery ol {
+  --per-view: 3;
+  --gap: 1.25rem;
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  gap: var(--gap);
+  /* Leave a slice of the next lesson in view, including on phones. */
+  grid-auto-columns: calc((94% / var(--per-view)) - var(--gap));
+  scroll-snap-type: x mandatory;
+  overflow-x: auto;
+  padding-block: 1.8rem 1rem;
+  scrollbar-width: none;
+}
+.lesson-pagination {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  color: #425574;
+  font-size: .94rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
-  color: #8fe6f2;
+  font-variant-numeric: tabular-nums;
 }
-.learn-card-title {
-  letter-spacing: -0.01em;
+.lesson-pagination div { display: flex; flex: 1; }
+.lesson-pagination button { flex: 1; height: 2rem; padding: 0 .15rem; }
+.lesson-pagination button::before {
+  content: "";
+  display: block;
+  height: .35rem;
+  border-radius: .5rem;
+  background: #d7e1f2;
 }
-html.light .learn-card {
-  border-color: rgba(26, 85, 150, 0.14);
-  background:
-    radial-gradient(120% 90% at 100% 0%, rgba(31, 111, 208, 0.07) 0%, transparent 55%),
-    linear-gradient(180deg, #ffffff 0%, #f3f6fb 100%);
-  box-shadow:
-    0 1px 2px rgba(15, 35, 70, 0.05),
-    0 14px 30px -20px rgba(15, 35, 70, 0.22);
+.lesson-pagination button:hover::before { background: #8eb1fb; }
+.lesson-pagination button[aria-current]::before { background: #2464ec; }
+@media (prefers-reduced-motion: no-preference) {
+  .lesson-gallery ol { scroll-behavior: smooth; }
 }
-html.light .learn-card::before {
-  background: linear-gradient(90deg, #1f6fd0 0%, #0e9bb5 55%, rgba(14, 155, 181, 0) 100%);
-  opacity: 0.7;
+@media (max-width: 950px) {
+  .lesson-gallery ol { --per-view: 2; }
 }
-html.light .learn-card:hover {
-  border-color: rgba(31, 111, 208, 0.34);
-  box-shadow:
-    0 1px 2px rgba(15, 35, 70, 0.05),
-    0 26px 44px -22px rgba(15, 35, 70, 0.3),
-    0 0 36px -14px rgba(31, 111, 208, 0.3);
-}
-html.light .learn-card-num {
-  background: linear-gradient(180deg, rgba(31, 111, 208, 0.22), rgba(31, 111, 208, 0.03));
-  -webkit-background-clip: text;
-  background-clip: text;
-}
-html.light .learn-card-chip {
-  border-color: rgba(14, 116, 144, 0.2);
-  background: rgba(14, 116, 144, 0.08);
-  color: #0c637b;
-}
-@media (prefers-reduced-motion: reduce) {
-  .learn-card,
-  .learn-card::before,
-  .learn-card-num {
-    transition: none;
+@media (max-width: 640px) {
+  .lesson-gallery ol {
+    --per-view: 1;
+    --gap: .8rem;
+    grid-auto-columns: calc(90% - var(--gap));
+    padding-top: 1.3rem;
   }
-  .learn-card:hover {
-    transform: none;
-  }
+  .lesson-controls { gap: .35rem; }
+  .lesson-controls button { min-width: 2.35rem; height: 2.35rem; }
+  .lesson-controls button:last-child { padding-inline: .65rem; }
+  .lesson-pagination { display: block; text-align: center; }
+  .lesson-gallery h2 { font-size: clamp(1.35rem, 6.5vw, 1.65rem); }
+}
+@media (max-width: 375px) {
+  .lesson-controls button span { display: none; }
+}
+.lesson-gallery li {
+  scroll-snap-align: start;
+  background: white;
+  border: 1px solid #dce4f1;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 4px 8px #162d5606;
+}
+.lesson-gallery li a { display: block; height: 100%; }
+.lesson-gallery li a:focus-visible { outline: 3px solid #2464ec; outline-offset: -3px; border-radius: 1rem; }
+.lesson-gallery li a > div { padding: 1.35rem 1.5rem 1.6rem; }
+.lesson-diagram {
+  position: relative;
+  font-family: var(--font-body);
+  background-color: color-mix(in srgb, currentColor 9%, white);
+  background-image: radial-gradient(color-mix(in srgb, currentColor 17%, transparent) .9px, transparent 1px);
+  background-size: 15px 15px;
+  padding: .7rem;
+}
+.lesson-diagram svg { width: min(100%, 25rem); margin: auto; }
+.lesson-diagram:not(.compact-diagram) {
+  max-width: 48rem;
+  margin: 0 auto 1.5rem;
+  border-radius: 1rem;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 1rem;
+  align-items: center;
+}
+.lesson-diagram figcaption:not(.sr-only) {
+  font-size: 1rem;
+  color: #1b3456;
+  padding: .5rem 1.2rem .5rem 0;
+  line-height: 1.5;
+}
+.course-lesson .lesson-diagram {
+  width: 36%;
+  align-self: center;
+  flex: none;
+  border-radius: .7rem;
+  padding: .2rem;
+}
+@media (max-width: 760px) {
+  .lesson-diagram:not(.compact-diagram) { grid-template-columns: 1fr; gap: 0; }
+  .lesson-diagram figcaption:not(.sr-only) { padding: .6rem; }
+  #syllabus .course-lesson { flex-direction: column; padding: 1rem; gap: .8rem; }
+  .course-lesson .course-lesson-num { display: none; }
+  .course-lesson .lesson-diagram { width: 100%; }
 }
 
 /* ── Light mode: misc element overrides ── */
@@ -1241,10 +1048,13 @@ html.light footer {
 /* Footer: dark in both themes (Footer.tsx). */
 .site-footer,
 html.light footer.site-footer {
-  background: #04060d;
+  background:
+    radial-gradient(ellipse 65% 75% at 50% 100%, #123271, transparent),
+    radial-gradient(ellipse 65% 45% at 0% 0%, #0a2045, transparent),
+    linear-gradient(145deg, #061227, #040b1c 55%, #091839);
   border: 0;
 }
-/* a cyan horizon along the top edge, brightest in the middle like the hero's glow */
+.footer-content { padding-bottom: max(8rem, 13vw); }
 .site-footer::before {
   content: "";
   position: absolute;
@@ -1253,8 +1063,56 @@ html.light footer.site-footer {
   right: 0;
   height: 1px;
   z-index: 1;
-  background: linear-gradient(90deg, transparent, rgba(111, 227, 255, 0.7) 50%, transparent);
-  box-shadow: 0 0 24px 2px rgba(111, 178, 255, 0.35);
+  background: linear-gradient(90deg, transparent, #76ceff, transparent);
+}
+.site-footer a:focus-visible, .footer-motion:focus-visible {
+  outline: 2px solid #82dfff;
+  outline-offset: 4px;
+}
+.footer-horizon {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max(100vw, 56rem);
+  aspect-ratio: 1440 / 450;
+}
+.footer-horizon svg {
+  position: absolute;
+  width: 100%;
+  bottom: 0;
+}
+.footer-motion, .footer-signal { display: none; }
+@keyframes footer-transmit {
+  0% { offset-distance: 0%; opacity: 0; }
+  8%, 92% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (offset-path: path("M0 0L1 1")) {
+    .footer-signal {
+      display: inline;
+      offset-anchor: 0 0;
+      animation: footer-transmit linear infinite paused;
+    }
+    html.anim-ready .footer-horizon[data-moving="true"] .footer-signal {
+      animation-play-state: running;
+    }
+    html.js .footer-motion {
+      display: grid;
+      place-items: center;
+      border: 1px solid #91bcff52;
+      background: #081b3c;
+      color: #bfe4ff;
+      border-radius: 50%;
+      width: 2.25rem;
+      height: 2.25rem;
+      flex-shrink: 0;
+    }
+    .footer-motion:hover { color: white; border-color: currentColor; }
+  }
 }
 /* ── Cookie notice (CookieScroll.tsx): an answer engine's reply ── */
 .cookie-card {
@@ -1358,10 +1216,11 @@ html.light footer.site-footer {
   gap: 0.25rem;
   padding: 0.25rem;
   border-radius: 0.75rem;
-  border: 1px solid rgba(163, 175, 198, 0.3);
-  background: rgba(10, 15, 28, 0.8);
+  border: 1px solid #7097d269;
+  background: #101f3a;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
+.footer-newsletter-field input::placeholder { color: #9aafce; }
 .footer-newsletter-field:focus-within {
   border-color: #6fb2ff;
   box-shadow: 0 0 0 3px rgba(111, 178, 255, 0.25);
@@ -1373,12 +1232,12 @@ html.light footer.site-footer {
   font-family: var(--font-body);
   font-weight: 600;
   font-size: 0.92rem;
-  color: #04122a;
-  background: #6fb2ff;
+  color: white;
+  background: #2363e5;
   transition: background-color 0.15s ease;
 }
 .footer-newsletter-btn:hover {
-  background: #8cc2ff;
+  background: #1554cc;
 }
 .footer-newsletter-btn:disabled {
   opacity: 0.7;
@@ -1403,26 +1262,187 @@ html.light footer.site-footer {
   box-shadow: inset 0 0 0 3px rgba(210, 232, 255, 0.35), inset 0 0 0 5px rgba(15, 55, 110, 0.35), 0 4px 12px -4px rgba(0, 0, 0, 0.6);
 }
 
-/* ── Homepage FAQ, dark theme: the boxes read as boxes, and the questions and answers are brighter (FAQSection) ── */
-html:not(.light) .faq-item {
-  background: #171722;
-  border-color: rgba(90, 160, 240, 0.32);
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+/* Course outline and questions */
+.home-heading, .faq-heading {
+  color: var(--color-sand-100);
+  font-weight: 720;
+  font-size: clamp(1.9rem, 3vw, 2.7rem);
+  letter-spacing: -.035em;
+  line-height: 1.14;
+  text-wrap: balance;
 }
-html:not(.light) .faq-item:hover {
-  background: #1c1c29;
-  border-color: rgba(90, 160, 240, 0.55);
+.curriculum, .home-faq { padding-block: clamp(3rem, 6vw, 5rem); }
+.course-part, .faq-groups > div, #faq, #lessons { scroll-margin-top: 6rem; }
+.course-part, .home-faq {
+  display: grid;
+  grid-template-columns: 29% minmax(0, 1fr);
+  gap: 5%;
+  align-items: start;
 }
-html:not(.light) .faq-q {
-  color: #e6eefb;
-  font-size: 0.975rem;
+.curriculum > h2 { margin-bottom: 2.6rem; }
+.course-part {
+  position: relative;
+  --part-gap: 2rem;
+  --accent: #225cde;
 }
-html:not(.light) .faq-plus {
-  color: #6fb2ff;
-  font-size: 1.35rem;
+.course-part:nth-of-type(2) { --accent: #087d78; }
+.course-part:nth-of-type(3) { --accent: #7247cc; }
+.course-part:nth-of-type(5) { --accent: #08758e; }
+.course-part:not(:last-of-type) { padding-bottom: var(--part-gap); }
+.course-part:not(:last-of-type)::before {
+  content: "";
+  position: absolute;
+  inset: 3.5rem auto -.15rem 1.18rem;
+  border-left: 2px dotted #c9d6ee;
 }
-html:not(.light) .faq-a {
-  color: #b4c3da;
+.part-info { padding-top: .5rem; }
+.part-info h3 {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  font-size: clamp(1.32rem, 1.75vw, 1.58rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -.03em;
+  color: var(--color-sand-100);
+}
+.part-info h3 > span, .lesson-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  width: 2.4rem;
+  height: 2.4rem;
+  font-size: 1.08rem;
+  background: var(--accent);
+  color: white;
+}
+.part-info p, .lesson-copy > span, .lesson-meta, .lesson-detail, .faq-intro p {
+  color: var(--color-sand-400);
+  line-height: 1.55;
+}
+.part-info p { margin: .45rem 0 0 3.4rem; }
+.part-lessons, .faq-groups { display: grid; gap: .8rem; }
+.preview-lesson, .faq-list {
+  border: 1px solid #d9e2f3;
+  background: #fff;
+  border-radius: 1.1rem;
+  box-shadow: 0 4px 12px #193e7906;
+}
+.preview-lesson { transition: border-color .2s, box-shadow .2s; }
+.preview-lesson:is(:hover, :focus-within, [data-open="true"]) {
+  border-color: color-mix(in srgb, var(--accent) 48%, white);
+  box-shadow: 0 5px 18px #193e7910;
+}
+.preview-lesson h4 button {
+  width: 100%;
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  gap: 1.1rem;
+  padding: 1.35rem;
+  text-align: left;
+  border-radius: inherit;
+  cursor: pointer;
+}
+.lesson-icon {
+  width: 3rem;
+  height: 3rem;
+  border-radius: .9rem;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 9%, white);
+}
+.lesson-copy strong, .faq-item summary h3 {
+  display: block;
+  color: #102445;
+  font-size: 1.15rem;
+  font-weight: 675;
+  letter-spacing: -.018em;
+  line-height: 1.35;
+}
+.lesson-copy > span { display: block; margin-top: .2rem; font-size: .925rem; }
+.lesson-meta { display: flex; align-items: center; gap: .65rem; font-size: .86rem; white-space: nowrap; font-weight: 600; }
+.lesson-meta span { background: #e1f6ef; color: #076957; padding: .14rem .6rem; border-radius: 1rem; }
+.lesson-chevron { color: var(--accent); transition: transform .2s; }
+[aria-expanded="true"] .lesson-chevron { transform: rotate(180deg); }
+.lesson-detail { border-top: 1px solid #e4ebf6; margin-inline: 1.35rem; padding-block: 1.25rem; }
+.lesson-detail .lesson-diagram:not(.compact-diagram) { margin-bottom: 1rem; }
+.curriculum .btn-primary { white-space: normal; }
+
+.faq-heading { font-size: clamp(1.6rem, 3vw, 2rem); margin-bottom: 1.5rem; }
+.faq-intro { position: sticky; top: 7rem; }
+.faq-intro nav { display: grid; margin-block: 1.65rem; }
+.faq-intro nav a {
+  display: flex;
+  justify-content: space-between;
+  padding: .8rem 0;
+  border-bottom: 1px solid #dce4f2;
+  color: var(--color-sand-300);
+  font-weight: 600;
+}
+.faq-intro nav span, .faq-intro a:hover, .faq-intro p a { color: #1958d5; }
+.faq-intro p a { text-decoration: underline; text-underline-offset: .18em; }
+.faq-groups { gap: 1.4rem; }
+.faq-list { padding-inline: clamp(1rem, 2vw, 1.6rem); }
+.faq-item + .faq-item { border-top: 1px solid #e3e9f4; }
+.faq-item summary { list-style: none; cursor: pointer; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary h3 {
+  display: flex;
+  margin: 0;
+  padding-block: 1.15rem;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.faq-item summary h3::after {
+  content: "";
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  color: #215ee2;
+  border-radius: 50%;
+  background:
+    linear-gradient(currentColor 0 0) center / 14px 2px no-repeat,
+    linear-gradient(currentColor 0 0) center / 2px 14px no-repeat #edf3ff;
+}
+.faq-item[open] summary h3::after {
+  background-size: 14px 2px, 0 0;
+  background-color: #215ee2;
+  color: white;
+}
+.faq-item[open] summary h3, .faq-item summary:hover h3 { color: #194fc2; }
+.faq-list .faq-item p {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #405575;
+  margin: -.35rem 2.8rem 1.4rem 0;
+}
+.preview-lesson h4 button:focus-visible, .faq-item summary:focus-visible {
+  outline: 3px solid #2868e4;
+  outline-offset: 2px;
+  border-radius: .8rem;
+}
+@media (max-width: 62rem) {
+  .course-part, .home-faq { grid-template-columns: 1fr; gap: 1rem; }
+  .course-part:not(:last-of-type)::before { display: none; }
+  .faq-intro { position: static; }
+  .faq-intro nav { display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; margin: 1rem 0; }
+  .faq-intro nav a { gap: .5rem; padding-block: .5rem; }
+}
+@media (max-width: 42rem) {
+  .curriculum > h2 { margin-bottom: 1.4rem; }
+  .part-info p { margin-left: 0; }
+  .preview-lesson h4 button { grid-template-columns: auto 1fr auto; padding: 1rem; gap: .55rem .75rem; }
+  .lesson-icon { width: 2.25rem; height: 2.25rem; border-radius: .7rem; }
+  .lesson-icon svg { width: 1.2rem; }
+  .lesson-copy { display: contents; }
+  .lesson-copy > span { grid-area: 2 / 1 / 3 / -1; margin: 0; }
+  .lesson-meta { grid-area: 3 / 1 / 4 / -1; }
+  .lesson-chevron { grid-area: 1 / 3; }
+  .lesson-detail { margin-inline: 1rem; }
+  .lesson-copy strong, .faq-item summary h3 { font-size: 1.05rem; }
+  .faq-list .faq-item p { margin-right: 0; }
 }
 
 /* Headings were written for a variable display face; Arial has only regular (400) and bold (700), so these map
@@ -1442,18 +1462,270 @@ html:not(.light) .faq-a {
 .font-display.font-semibold {
   font-weight: 700;
 }
-/* ── Homepage hero (src/components/HeroSection.tsx, home/HeroAnswer.tsx) ──
-   A dark band in both themes: copy on the left, a mock cited AI answer on the right, stacked below `lg`. */
-:root {
-  --page-rgb: 4, 6, 13;
+/* Homepage */
+.home-width {
+  width: min(88%, 76rem);
+  margin-inline: auto;
 }
-html.light {
-  --page-rgb: 246, 248, 252;
+.home-nav, .home-hero {
+  --btn-primary-bg: #2464ec;
+  --btn-primary-bg-hover: #1554d9;
+  --btn-primary-edge: #4682ff;
+}
+.home-nav {
+  border-bottom: 1px solid rgba(124, 157, 208, 0.17);
+}
+.home-consent {
+  position: fixed;
+  z-index: 50;
+  bottom: 1rem;
+  right: 1rem;
+  width: min(23rem, 100% - 2rem);
+  background: white;
+  color: #233759;
+  border: 1px solid #dce4f1;
+  border-radius: .9rem;
+  padding: 1rem;
+  font: 500 .93rem/1.5 var(--font-body);
+  box-shadow: 0 10px 40px #091e4724;
+}
+.home-consent div { display: flex; gap: .5rem; margin-top: .8rem; }
+.home-consent button { flex: auto; padding: .5rem; border: 1px solid #b5c4d9; border-radius: .5rem; font-weight: 600; }
+.home-consent button:last-child { background: #215dda; color: white; border-color: #215dda; }
+.home-consent button:hover { box-shadow: 0 0 0 2px #a4c7ff; }
+@media (max-width:1023px) {
+  .home-nav.hero-media { background: #060f24; }
+}
+nav .nav-wordmark {
+  font: 750 1.6rem var(--font-body);
+  letter-spacing: -0.045em;
+}
+.home-nav .nav-link {
+  font-size: 1rem;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+@media (min-width:1024px) and (max-width:1199px) {
+  .home-nav .home-width { width: 95%; }
+  .home-nav .nav-link { font-size: .91rem; }
 }
 .home-hero {
+  font-family: var(--font-body);
+  color: #f8faff;
+  background:
+    radial-gradient(ellipse 43% 80% at 75% 57%, #114293 0%, #092456 38%, transparent 76%),
+    linear-gradient(115deg, #050d20, #081631 65%, #050f26);
+  padding-block: clamp(9rem, 11vw, 11rem) clamp(4rem, 5.8vw, 6rem);
+}
+.home-hero-grid {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 3%;
+}
+.home-hero-copy { z-index: 1; }
+.hero-title {
+  font-size: clamp(3.4rem, 5.95vw, 5.2rem);
+  line-height: 1.015;
+  letter-spacing: -.04em;
+  font-weight: 700;
+}
+.hero-title span {
+  display: block;
+  width: fit-content;
+  color: transparent;
+  background: linear-gradient(100deg, #528dff, #7addff);
+  background-clip: text;
+  padding: 0 .08em .12em 0;
+}
+.hero-subtitle {
+  max-width: 33rem;
+  margin: 1rem 0 2rem;
+  color: #c4cfe3;
+  font-size: clamp(1.1rem, 1.46vw, 1.28rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.home-hero-actions, .home-hero-facts, .home-hero-facts li {
   display: flex;
   align-items: center;
-  padding: 6.5rem 0 8.5rem;
+  flex-wrap: wrap;
+  gap: .9rem;
+}
+.home-hero-actions > * { padding-inline: 1.35rem; gap: .7rem; }
+.home-hero-facts {
+  gap: .8rem 1.6rem;
+  margin-top: 1.9rem;
+  font-size: .94rem;
+  color: #c0cde3;
+}
+.home-hero-facts li { gap: .48rem; }
+.home-hero-facts svg { width: 18px; color: #82afff; }
+.search-globe {
+  position: relative;
+  width: 118%;
+  margin: -5% -9%;
+  container-type: inline-size;
+  user-select: none;
+}
+.engine-logo, .globe-citation {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  transform: translate(-50%,-50%);
+  background: linear-gradient(145deg, #1c3762ed, #06132ef5 78%);
+  border: 1px solid #729ee2ad;
+  box-shadow: inset 0 1px 3px #b6d7ff26, 0 7px 26px #02091f88, 0 0 24px #318bff40;
+  backdrop-filter: blur(10px);
+}
+.engine-logo {
+  width: 11.4%;
+  aspect-ratio: 1;
+  padding: 2.2%;
+  border-radius: 26%;
+}
+.engine-chat { top: 24%; left: 20%; padding: 1.75%; }
+.engine-google { top: 27%; left: 85%; }
+.engine-perplexity { top: 73%; left: 14%; padding: 2.5%; }
+.engine-claude { top: 80%; left: 78%; }
+.globe-control { display: none; }
+
+/* Counter-rotate the tiles to keep them upright. The two scales turn the
+   circle into an ellipse without stretching the logos on the 4:3 artwork. */
+@keyframes engine-orbit {
+  from {
+    transform: translate(-50%, -50%) scaleY(.75) rotate(0turn) translateX(39cqw) rotate(0turn) scaleY(calc(4 / 3));
+  }
+  to {
+    transform: translate(-50%, -50%) scaleY(.75) rotate(1turn) translateX(39cqw) rotate(-1turn) scaleY(calc(4 / 3));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (width: 1cqw) {
+    html.js .engine-logo {
+      top: 50%;
+      left: 50%;
+      backdrop-filter: none;
+      animation: engine-orbit 96s linear infinite paused;
+    }
+    /* Start a quarter turn apart, in the same quadrants as the still artwork. */
+    html.js .engine-chat { animation-delay: -60s; }
+    html.js .engine-google { animation-delay: -84s; }
+    html.js .engine-perplexity { animation-delay: -36s; }
+    html.js .engine-claude { animation-delay: -12s; }
+    html.anim-ready [data-orbiting="true"] .engine-logo { animation-play-state: running; }
+    html.js .globe-control {
+      display: grid;
+      place-items: center;
+      position: absolute;
+      bottom: 1%;
+      right: 8%;
+      width: 2.25rem;
+      height: 2.25rem;
+      color: #bcd5fa;
+      border: 1px solid #89b8ff61;
+      border-radius: 50%;
+      background: #0b2045;
+    }
+    .globe-control:hover { color: white; border-color: currentColor; }
+    .globe-control:focus-visible { outline: 2px solid #8cc2ff; outline-offset: 3px; }
+  }
+}
+.globe-citation, .globe-citation span {
+  display: flex;
+  align-items: center;
+  border-radius: 999px;
+  gap: 1.5cqw;
+}
+.globe-citation {
+  top: 50%;
+  left: 50%;
+  font-size: 3.4cqw;
+  font-weight: 600;
+  letter-spacing: -.025em;
+  padding: 2% 2.4% 2% 3.6%;
+}
+.globe-citation svg { width: 1.15em; }
+.globe-citation span {
+  font-size: 2.35cqw;
+  letter-spacing: 0;
+  gap: .7cqw;
+  margin-left: 1.6cqw;
+  color: #67f5cf;
+  background: #0d594d80;
+  padding: .3em .75em;
+}
+.home-hero.hero-light {
+  background: radial-gradient(ellipse at 83% 45%, #ccdfff, transparent 55%), #f9fbff;
+  color: #0c2046;
+}
+.hero-light .hero-title span, .hero-light .home-hero-facts svg { color: #2056cf; }
+.hero-light .hero-subtitle, .hero-light .home-hero-facts { color: #425574; }
+.hero-light .hero-cta-secondary {
+  background: white;
+  color: #183567;
+  border-color: #bacbe5;
+  box-shadow: 0 2px 3px #09244c0a;
+}
+.hero-light .hero-cta-secondary:hover { background: #edf4ff; }
+.hero-path {
+  max-width: 30rem;
+  margin-inline: auto;
+  text-align: left;
+  border: 1px solid #c5d8fa;
+  border-radius: 1.25rem;
+  background: white;
+  padding: .5rem 1.5rem;
+  box-shadow: 0 22px 48px -16px #26488140;
+}
+.hero-path li + li { border-top: 1px solid #e1eaf8; }
+.hero-path a {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 1.15rem;
+  font-size: 1.13rem;
+}
+.hero-path a:hover { color: #2056cf; }
+.hero-path small { margin-left: auto; white-space: nowrap; color: #526582; }
+.hero-path span {
+  padding: .6rem;
+  font-weight: 700;
+  font-size: .95rem;
+  background: #edf4ff;
+  color: #2056cf;
+  border-radius: .65rem;
+}
+@media (max-width: 1023px) {
+  .home-width { width: 91%; }
+  .home-hero { padding: 3.5rem 0 2rem; }
+  .home-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 36rem;
+    text-align: center;
+    gap: 2rem;
+  }
+  .hero-title { font-size: clamp(2.55rem, 11.5vw, 4.7rem); }
+  .hero-title span, .hero-subtitle { margin-inline: auto; }
+  .home-hero-actions, .home-hero-facts { justify-content: center; }
+  .search-globe { width: 108%; margin: -2% -4%; }
+  html.js .globe-control { right: 4%; bottom: -.85rem; }
+}
+@media (max-width: 560px) {
+  .home-hero { padding-top: 2.5rem; }
+  .hero-subtitle { font-size: 1.04rem; margin-block: .8rem 1.5rem; }
+  .home-hero-actions { gap: .55rem; }
+  .home-hero-actions > * { font-size: .92rem; gap: .4rem; padding-inline: .82rem; }
+  .home-hero-actions svg { width: 1rem; }
+  .home-hero-facts { gap: .6rem .85rem; font-size: .78rem; margin-top: 1.35rem; }
+  .home-hero-facts li { gap: .3rem; }
+  .home-hero-facts svg { width: 15px; }
+  .hero-path { padding: .25rem .85rem; }
+  .hero-path a { gap: .6rem; font-size: .95rem; }
+}
+@media (max-width: 370px) {
+  .home-hero-actions > * { width: 100%; }
+  .hero-path svg { display: none; }
 }
 /* the background clip (home/HeroBackdrop.tsx) and the scrim over it: darkest on the left, under the copy */
 .home-hero-backdrop {
@@ -1508,9 +1780,7 @@ html.light {
 /* Light theme: the hero stays a dark band with light text, but lifted from near-black to a deep blue so it sits
    better above the cream page. A screen wash raises the clip's blacks (no filter on the playing video), and the
    scrim under the copy turns navy and thins out sooner, so more of the bright clip shows on the right. */
-html.light .home-hero {
-  background-color: #0d1b3d;
-}
+
 html.light .home-hero-glow {
   background:
     radial-gradient(ellipse 46% 60% at 100% 46%, rgba(120, 190, 255, 0.38) 0%, rgba(120, 190, 255, 0.14) 45%, transparent 72%),
@@ -1535,73 +1805,6 @@ html.light .home-hero-scrim {
   }
   html.light .home-hero-glow {
     opacity: 0.8;
-  }
-}
-.home-hero-grid {
-  display: grid;
-  gap: 3.5rem;
-  align-items: center;
-}
-.home-hero-copy {
-  text-align: center;
-}
-.home-hero-copy .hero-subtitle {
-  margin-left: auto;
-  margin-right: auto;
-}
-.home-hero-actions {
-  justify-content: center;
-}
-.home-hero-facts {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem 1.5rem;
-  margin-top: 2.25rem;
-  font-family: var(--font-body);
-  font-size: 0.875rem;
-  color: #a3afc6;
-}
-.home-hero-facts li {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-.home-hero-facts li::before {
-  content: "";
-  width: 0.4rem;
-  height: 0.4rem;
-  border-radius: 50%;
-  background: #6fe3ff;
-  opacity: 0.8;
-}
-.home-hero-visual {
-  width: 100%;
-  max-width: 34rem;
-  margin: 0 auto;
-}
-@media (min-width: 1024px) {
-  /* a little taller than the viewport, so the dark band runs on below the fold before it fades out */
-  .home-hero {
-    min-height: min(1000px, calc(100svh + 6rem));
-    padding: 7.5rem 0 10rem;
-  }
-  .home-hero-grid {
-    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-    gap: 4rem;
-  }
-  .home-hero-copy {
-    text-align: left;
-  }
-  .home-hero-copy .hero-subtitle {
-    margin-left: 0;
-  }
-  .home-hero-actions,
-  .home-hero-facts {
-    justify-content: flex-start;
-  }
-  .home-hero-visual {
-    margin: 0 0 0 auto;
   }
 }
 /* the mock answer */
@@ -1631,12 +1834,7 @@ html.light .home-hero-scrim {
   flex: none;
   color: #6fe3ff;
 }
-.hero-answer-query-text {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
+
 .hero-answer-body {
   padding: 1.25rem 1.25rem 1.4rem;
 }
@@ -1671,7 +1869,7 @@ html.light .home-hero-scrim {
   position: relative;
   top: -0.35em;
 }
-.hero-answer-cite-yours {
+.hero-answer-cite-first {
   background: #6fe3ff;
   color: #04060d;
 }
@@ -1690,9 +1888,9 @@ html.light .home-hero-scrim {
   border: 1px solid rgba(163, 175, 198, 0.14);
   border-radius: 0.75rem;
   font-size: 0.875rem;
-  color: #8d9bb5;
+  color: #dae6fa;
 }
-.hero-answer-source[data-yours] {
+.hero-answer-source:is(:hover, :focus-visible) {
   border-color: rgba(111, 227, 255, 0.55);
   background: rgba(111, 227, 255, 0.07);
 }
@@ -1708,49 +1906,10 @@ html.light .home-hero-scrim {
   font-size: 0.75rem;
   font-weight: 600;
 }
-.hero-answer-source[data-yours] .hero-answer-source-n {
+.hero-answer-source:is(:hover, :focus-visible) .hero-answer-source-n {
   background: #6fe3ff;
   color: #04060d;
 }
-.hero-answer-source-url {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.hero-answer-source-url strong {
-  font-weight: 600;
-  color: #e6ebf5;
-}
-.hero-answer-source-tag {
-  flex: none;
-  padding: 0.15rem 0.55rem;
-  border-radius: 999px;
-  background: rgba(111, 227, 255, 0.16);
-  color: #6fe3ff;
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-/* The hero's foot: the dark band eases into the page background, cream or navy (--page-rgb). */
-.home-hero-fade {
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 9rem;
-  pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    rgba(var(--page-rgb), 0) 0%,
-    rgba(var(--page-rgb), 0.1) 22%,
-    rgba(var(--page-rgb), 0.35) 41%,
-    rgba(var(--page-rgb), 0.65) 59%,
-    rgba(var(--page-rgb), 0.9) 78%,
-    rgb(var(--page-rgb)) 100%
-  );
-}
-
 /* ── /course page (src/app/course/page.tsx) ── */
 .course-hero-glow {
   position: absolute;

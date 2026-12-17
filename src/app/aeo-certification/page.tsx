@@ -1,3 +1,4 @@
+import FaqList from "@/components/FaqList";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -193,18 +194,8 @@ export default function AeoCertificationPage() {
       </section>
 
       <section aria-labelledby="faq" className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <h2 id="faq" className="font-display text-3xl md:text-4xl font-bold text-sand-100 mb-8 text-center">Questions</h2>
-        <div className="space-y-3">
-          {FAQS.map((f) => (
-            <details key={f.question} className="card-ancient p-5 group">
-              <summary className="font-display text-lg font-bold text-sand-100 cursor-pointer list-none flex justify-between gap-4">
-                {f.question}
-                <span aria-hidden="true" className="text-cyan-400 transition-transform group-open:rotate-45">+</span>
-              </summary>
-              <p className="font-body text-base text-sand-300 leading-relaxed mt-3">{f.answer}</p>
-            </details>
-          ))}
-        </div>
+        <h2 id="faq" className="faq-heading">Frequently asked questions</h2>
+        <FaqList items={FAQS} />
       </section>
 
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-24 text-center">

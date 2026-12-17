@@ -93,6 +93,9 @@ export function ArticleBody({ md }: { md: string }) {
         // no noreferrer — museums and Wikipedia should see the link and the referrer).
         a: ({ href, children }) => {
           const linkClass = "text-gold-400 hover:text-gold-300 underline underline-offset-2 transition-colors";
+          if (href?.startsWith("/worksheets/") && href.endsWith(".csv")) {
+            return <a href={href} download className={linkClass}>{children}</a>;
+          }
           if (isInternalHref(href)) {
             return (
               <Link href={toInternalPath(href!)} className={linkClass}>

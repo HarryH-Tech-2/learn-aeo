@@ -36,6 +36,7 @@ export type CrawlerReport = {
 
 export function buildCrawlerReport(input: {
   host: string;
+  path?: string;
   fetched: { status: number; text: string } | { error: string };
 }): CrawlerReport {
   const status = "status" in input.fetched ? input.fetched.status : null;
@@ -44,15 +45,18 @@ export function buildCrawlerReport(input: {
 
   const crawlers: CrawlerResult[] = AI_CRAWLERS.map((c) => {
     const base = { token: c.token, operator: c.operator, purpose: c.purpose, what: c.what, docsUrl: c.source.url };
-    if (verdict === "use-body") return { ...base, ...evaluateRobots(text, c.token, "/") };
+    if (verdict === "use-body") return { ...base, ...evaluateRobots(text, c.token, input.path ?? "/") };
     return { ...base, allowed: verdict === "allow-all", group: null, rule: null };
   });
 
   const blocked = crawlers.filter((c) => !c.allowed);
   // A crawler's own group replaces the * group for it, so each fix repeats the * group's
   // path-specific Disallow lines; only the site-wide "Disallow: /" is dropped.
+  // Only the root checker can offer site-wide snippets. A subpage may be
+  // blocked by a rule that should stay in place for other URLs.
+  const suggestRules = verdict === "use-body" && (!input.path || input.path === "/");
   const starDisallows =
-    verdict === "use-body"
+    suggestRules
       ? parseRobots(text)
           .filter((g) => g.agents.includes("*"))
           .flatMap((g) => g.rules)
@@ -60,7 +64,7 @@ export function buildCrawlerReport(input: {
           .map((r) => `Disallow: ${r.path}`)
       : [];
   const fixes =
-    verdict === "use-body"
+    suggestRules
       ? blocked
           .filter((c) => c.purpose === "search" || c.purpose === "user")
           .map((c) => [`User-agent: ${c.token}`, "Allow: /", ...new Set(starDisallows)].join("\n"))

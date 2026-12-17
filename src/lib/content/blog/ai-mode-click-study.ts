@@ -44,7 +44,7 @@ That is the headline, and it has been repeated a lot. The details are more usefu
 
 ## Who ran the study
 
-The paper is "AI in Search Reduces Publisher Referrals Without Improving User Experience: Experimental Evidence." It was posted to arXiv on August 18, 2026. The authors are Stephanie T. Wang and Danaé Metaxa of the University of Pennsylvania, and Jeffrey Gleason, Yakov Bart and Christo Wilson of Northeastern University.
+The paper is "[AI in Search Reduces Publisher Referrals Without Improving User Experience: Experimental Evidence](https://arxiv.org/abs/2608.18352)." It was posted to arXiv on August 18, 2026. The authors are Stephanie T. Wang and Danaé Metaxa of the University of Pennsylvania, and Jeffrey Gleason, Yakov Bart and Christo Wilson of Northeastern University.
 
 Two things set it apart from most numbers you see about AI search:
 
@@ -135,7 +135,7 @@ If a reader may never visit your page, the sentence the engine quotes is all the
 
 ## The bottom line
 
-This is the strongest evidence so far that a search experience built only on AI answers sends fewer people to websites. It is also evidence that searchers, for now, do not prefer it. Google has reasons to move carefully, and you have reasons to prepare anyway. Measure citations as well as clicks, and make your pages easy to quote.`,
+This is the strongest evidence so far that a search experience built only on AI answers sends fewer people to websites. It is also evidence that searchers, for now, do not prefer it. Google has reasons to move carefully, and you have reasons to prepare anyway. [Measure citations](/tools/share-of-voice-tracker) as well as clicks, and [make your pages easy to quote](/blog/what-does-aeo-content-look-like).`,
   sources: [
     {
       title: "AI in Search Reduces Publisher Referrals Without Improving User Experience: Experimental Evidence",

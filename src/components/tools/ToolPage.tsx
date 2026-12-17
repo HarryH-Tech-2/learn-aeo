@@ -1,3 +1,4 @@
+import FaqList from "@/components/FaqList";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
@@ -78,15 +79,8 @@ export default function ToolPage({
         )}
 
         <section className="mb-16">
-          <h2 className="font-display text-3xl font-light text-sand-100 mb-5">Questions</h2>
-          <div className="space-y-6 max-w-3xl">
-            {faqs.map((f) => (
-              <div key={f.question}>
-                <h3 className="font-display text-xl text-sand-100 mb-2">{f.question}</h3>
-                <p className="font-body text-sand-400 leading-relaxed">{f.answer}</p>
-              </div>
-            ))}
-          </div>
+          <h2 className="faq-heading">Frequently asked questions</h2>
+          <FaqList items={faqs} />
         </section>
 
         <section className="card-ancient p-8 text-center">

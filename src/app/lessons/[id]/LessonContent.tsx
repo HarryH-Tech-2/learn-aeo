@@ -11,6 +11,7 @@ import type { OfferData } from "@/components/OfferBanner";
 import Price from "@/components/Price";
 import GuaranteeNote from "@/components/GuaranteeNote";
 import LessonPlayer from "@/components/player/LessonPlayer";
+import LessonDiagram from "@/components/lesson/LessonDiagram";
 import LessonHero from "@/components/lesson/LessonHero";
 import { BTN_PRIMARY, BTN_SECONDARY, EYEBROW } from "@/components/player/ui";
 import { trackEvent } from "@/lib/analytics";
@@ -37,7 +38,7 @@ function isPlayable(l: LessonResponse): l is LiveLesson & { preview?: boolean } 
 
 // (bg-obsidian, not bg-ink: ink stays dark in the light theme, obsidian follows it)
 const PAGE = "min-h-screen flex flex-col";
-const MAIN = "mx-auto w-full max-w-5xl flex-1 px-4 pb-20 pt-28 sm:px-6 lg:px-8";
+const MAIN = "mx-auto w-full max-w-5xl flex-1 px-4 pb-20 pt-6 lg:pt-28 sm:px-6 lg:px-8";
 const PANEL = "mx-auto max-w-2xl rounded-2xl border border-sand-500/25 bg-obsidian-light p-6 sm:p-10";
 
 function Shell({ children }: { children: React.ReactNode }) {
@@ -168,6 +169,7 @@ export default function LessonContent({ overview }: { overview?: React.ReactNode
       return (
         <Shell>
           <LessonHero lesson={meta} />
+          <LessonDiagram order={meta.order} />
           <p className="font-sans text-sm text-sand-400" role="status">
             Loading lesson…
           </p>
@@ -213,6 +215,7 @@ export default function LessonContent({ overview }: { overview?: React.ReactNode
     return (
       <Shell>
         <LessonHero lesson={lesson} />
+        <LessonDiagram order={lesson.order} />
         <section className="lesson-gate mx-auto max-w-3xl" aria-labelledby="lesson-unlock">
           <h2 id="lesson-unlock" className="font-display text-2xl font-bold text-sand-100 mb-2">
             This lesson is part of the full course
@@ -275,6 +278,7 @@ export default function LessonContent({ overview }: { overview?: React.ReactNode
     return (
       <Shell>
         <LessonHero lesson={lesson} />
+        <LessonDiagram order={lesson.order} />
         <section className="lesson-gate mx-auto max-w-3xl">
           <h2 className="font-display text-2xl font-bold text-sand-100 mb-2">What you&rsquo;ll do in this lesson</h2>
           <p className="font-sans text-base text-sand-300 mb-6">

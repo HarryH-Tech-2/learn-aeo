@@ -1,8 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import InView from "@/components/InView";
-import { reveal } from "@/components/reveal";
+import FaqList from "@/components/FaqList";
 import { useFreeCourseGuest } from "@/components/useFreeCourseGuest";
 import { PLANS, formatPlanPrice } from "@/lib/plans";
 import { LESSON_CATALOG, titleMidSentence } from "@/lib/lesson-catalog";
@@ -89,83 +87,35 @@ const faqs = [
   },
 ];
 
+const topics = [
+  { id: "getting-started", label: "Getting started", items: faqs.slice(0, 4) },
+  { id: "course", label: "Lessons and certificate", items: faqs.slice(4, 9) },
+  { id: "pricing", label: "Pricing and refunds", items: faqs.slice(9) },
+];
+
 export default function FAQSection() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
   const freeGuest = useFreeCourseGuest();
-
   return (
-    <section id="faq" className="relative py-20">
-      <InView className="max-w-5xl mx-auto px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <div className="reveal inline-flex items-center gap-3 mb-6">
-            <span className="h-px w-12 bg-gold-700" />
-            <span className="font-body text-xs tracking-[0.3em] uppercase text-gold-500">
-              Common Questions
-            </span>
-            <span className="h-px w-12 bg-gold-700" />
+    <section id="faq" className="home-width home-faq" aria-labelledby="faq-title">
+      <div className="faq-intro">
+        <h2 id="faq-title" className="home-heading">Frequently asked questions</h2>
+        <nav aria-label="Question topics">
+          {topics.map(topic => (
+            <a key={topic.id} href={`#faq-${topic.id}`}>{topic.label}<span aria-hidden="true">↓</span></a>
+          ))}
+        </nav>
+        <p>Still have a question? <a href="#contact">Write to us</a></p>
+      </div>
+      <div className="faq-groups">
+        {topics.map((topic, index) => (
+          <div key={topic.id} id={`faq-${topic.id}`} role="group" aria-label={topic.label}>
+            <FaqList openFirst={index === 0} items={topic.items.map(item =>
+              freeGuest && item.question === PRICING_QUESTION ? { ...item, answer: FREE_PRICING_ANSWER } : item
+            )} />
           </div>
-
-          <h2
-            className="reveal font-display text-4xl md:text-5xl font-light text-sand-100 mb-4"
-            style={reveal(0.1, { y: 30 })}
-          >
-            Frequently Asked{" "}
-            <span className="text-gradient-gold font-medium">Questions</span>
-          </h2>
-
-          <p className="reveal font-body text-sand-400 font-light" style={reveal(0.2)}>
-            What the course covers, what it costs, and what you get.
-          </p>
-        </div>
-
-        {/* FAQ Items — answers stay in the DOM (crawlable) and expand via the
-            CSS .accordion-panel grid transition instead of framer-motion. */}
-        <div className="space-y-3">
-          {faqs.map((faq, i) => {
-            const isOpen = openIndex === i;
-            return (
-              <div
-                key={i}
-                className="faq-item reveal border border-gold-700/15 bg-obsidian-light/50 overflow-hidden"
-                style={reveal(0.3 + i * 0.05, { dur: 0.5 })}
-              >
-                <button
-                  onClick={() => setOpenIndex(isOpen ? null : i)}
-                  aria-expanded={isOpen}
-                  aria-controls={`faq-panel-${i}`}
-                  className="w-full flex items-center justify-between p-5 text-left group"
-                >
-                  <span className="faq-q font-body text-sm font-medium text-sand-200 group-hover:text-gold-400 transition-colors pr-4">
-                    {faq.question}
-                  </span>
-                  <span
-                    className={`faq-plus flex-shrink-0 text-gold-600 text-lg transition-transform duration-200${isOpen ? " rotate-45" : ""}`}
-                  >
-                    +
-                  </span>
-                </button>
-
-                <div
-                  id={`faq-panel-${i}`}
-                  className="accordion-panel"
-                  data-open={isOpen ? "true" : "false"}
-                >
-                  <div>
-                    <div className="px-5 pb-5 pt-0">
-                      <p className="faq-a font-body text-sm text-sand-400 font-light leading-relaxed">
-                        {freeGuest && faq.question === PRICING_QUESTION ? FREE_PRICING_ANSWER : faq.answer}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        <JsonLd data={faqSchema(faqs, absoluteUrl("/"))} />
-      </InView>
+        ))}
+      </div>
+      <JsonLd data={faqSchema(faqs, absoluteUrl("/"))} />
     </section>
   );
 }

@@ -42,7 +42,7 @@ export const post: BlogPost = {
   ],
   content: `## Is AEO worth learning in 2026?
 
-Yes, for most marketers who already work on organic search. AI summaries appeared on 18% of the Google searches in Pew Research Center's 2025 study, the published studies link them to fewer clicks on classic results, and the extra skills are a modest add-on to SEO you already know. The honest caveat is that measurement is still weak, so you will be working with partial data.
+Yes, for most marketers who already work on organic search. AI summaries appeared on 18% of the Google searches in [Pew Research Center's 2025 study](https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/), the published studies link them to fewer clicks on classic results, and the extra skills are a modest add-on to SEO you already know. The honest caveat is that measurement is still weak, so you will be working with partial data.
 
 This post sets out what the sourced numbers say, what they do not say, and who should put time into [AEO](/glossary/aeo) now.
 
@@ -61,7 +61,7 @@ Pew Research Center gives an independent view of how often summaries appear. In 
 They send some, but the evidence says fewer clicks reach classic results when an AI answer appears.
 
 - **Pew Research Center (July 22, 2025).** Users clicked a traditional search result in 8% of visits to pages with an AI summary, versus 15% of visits to pages without one. Only 1% of visits to pages with a summary included a click on a link inside the summary. Users ended their browsing session on 26% of pages with a summary, compared with 16% without.
-- **Ahrefs (February 4, 2026).** Comparing December 2023 with December 2025 across 300,000 keywords, Ahrefs found "the presence of an AI Overview now correlates with a 58% lower average clickthrough rate for the top-ranking page." Its earlier study (April 17, 2025) put the figure at 34.5%.
+- **[Ahrefs (February 4, 2026)](https://ahrefs.com/blog/ai-overviews-reduce-clicks-update/).** Comparing December 2023 with December 2025 across 300,000 keywords, Ahrefs found "the presence of an AI Overview now correlates with a 58% lower average clickthrough rate for the top-ranking page." Its earlier study (April 17, 2025) put the figure at 34.5%.
 
 Google's account is different. Its Search Central blog (May 21, 2025) says that when people click from results pages with AI Overviews, "these clicks are higher quality, where users are more likely to spend more time on the site." In July 2026 Google said it is "now sending billions of clicks to websites every week through AI features in Search."
 
@@ -104,7 +104,7 @@ It is less urgent if your customers rarely find you through search, or if your w
 
 No. Google's AI features guidance, the crawler docs from OpenAI, Anthropic and Perplexity, the GEO paper and schema.org's documentation are all free, and they are the primary sources any course should be built on.
 
-A course is worth it if you want structure and practice. [Learn AEO](/) is one option: an AEO course with twelve lessons for marketers who know SEO basics, with the first lesson free and full access at $100 once, $60 a year or $10 a month (see [pricing](/pricing)). It will not guarantee citations, and nothing honestly can. What it can do is help you understand the system well enough to make good decisions and measure the results.`,
+A course is worth it if you want structure and practice. [Learn AEO](/) is one option: an AEO course with twelve lessons for marketers who know SEO basics, with the first lesson free and full access at $100 once, $60 a year or $10 a month (see [pricing](/pricing)). It will not guarantee citations, and nothing honestly can. What it can do is help you understand the system well enough to make good decisions and [measure the results](/tools/share-of-voice-tracker).`,
   sources: [
     {
       title: "Q2 earnings call: CEO's remarks",

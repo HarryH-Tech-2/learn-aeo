@@ -39,7 +39,7 @@ export const post: BlogPost = {
 
 [llms.txt](/glossary/llms-txt) is a proposed markdown file that sits at the root of your site and gives AI agents a short, curated guide to your content. It was proposed by Jeremy Howard on llmstxt.org, first published on September 3, 2024. The page was last modified on August 10, 2026, and describes itself as "v2 of the proposal."
 
-The proposal opens with one sentence: "We propose adding a /llms.txt markdown file to websites to provide LLM-friendly content."
+[The proposal](https://llmstxt.org/) opens with one sentence: "We propose adding a /llms.txt markdown file to websites to provide LLM-friendly content."
 
 The idea is that a language model working on a user's question doesn't need your whole site. It needs a summary and a list of the pages that matter. The proposal says this information is "used on demand, when an agent needs information about a topic while assisting a user."
 
@@ -79,7 +79,7 @@ As of October 28, 2026, none of the Google, OpenAI or Anthropic pages we checked
 Here is what each says:
 
 - **Google.** Its guide to AI features in Search doesn't mention llms.txt, and it says: "You don't need to create new machine readable files, AI text files, or markup to appear in these features." That covers [AI Overviews](/glossary/ai-overviews) and [AI Mode](/glossary/ai-mode).
-- **OpenAI.** Its crawler overview describes [OAI-SearchBot](/glossary/oai-searchbot), OAI-AdsBot, [GPTBot](/glossary/gptbot) and ChatGPT-User. It doesn't say any of them read llms.txt. The page does link to OpenAI's own llms.txt as an index of its documentation.
+- **OpenAI.** Its crawler overview describes [OAI-SearchBot](/glossary/oai-searchbot), OAI-AdsBot, [GPTBot](/glossary/gptbot) and [ChatGPT-User](/blog/how-chatgpt-chooses-sources). It doesn't say any of them read llms.txt. The page does link to OpenAI's own llms.txt as an index of its documentation.
 - **Anthropic.** Its help page on crawling describes ClaudeBot, Claude-User and Claude-SearchBot, and explains how to control them with robots.txt. It doesn't mention llms.txt.
 
 There is a pattern here. Developer-focused companies publish llms.txt files for their own documentation. llmstxt.org lists OpenAI, Anthropic and Google's Gemini API docs among its examples. Publishing a file for your docs is not the same as your crawler reading other people's files, and none of the pages above claims the second.
@@ -102,7 +102,7 @@ If you'd rather not write the markdown by hand, the [llms.txt generator](/tools/
 
 ## A real example and a made-up one
 
-FastHTML's documentation is one of the examples linked from llmstxt.org. Its file at fastht.ml/docs/llms.txt starts with \`# FastHTML\`, followed by a short summary of the library and a line that reads "Things to remember when writing FastHTML apps:". Its H2 sections are Docs, API, Examples and Optional, so it uses every part of the format above.
+[FastHTML's documentation](https://www.fastht.ml/docs/llms.txt) is one of the examples linked from llmstxt.org. Its file at fastht.ml/docs/llms.txt starts with \`# FastHTML\`, followed by a short summary of the library and a line that reads "Things to remember when writing FastHTML apps:". Its H2 sections are Docs, API, Examples and Optional, so it uses every part of the format above.
 
 Here is a short made-up example for a marketing site, so you can see the shape. It is not a real site.
 

@@ -96,7 +96,7 @@ export default function BlogContent({ posts }: { posts: BlogSummary[] }) {
                         sizes="(max-width: 768px) calc(100vw - 3rem), (max-width: 1024px) 50vw, 400px"
                         // The first row is the LCP candidate on every viewport.
                         priority={i < 3}
-                        className="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105"
+                        className="w-full h-48 object-cover motion-safe:transition-transform duration-300 motion-safe:group-hover:scale-[1.02]"
                       />
                     </div>
 

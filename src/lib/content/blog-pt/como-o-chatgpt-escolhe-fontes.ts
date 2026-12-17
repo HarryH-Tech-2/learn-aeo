@@ -112,7 +112,7 @@ User-agent: GPTBot
 Disallow: /
 \`\`\`
 
-Pelo padrão do robots.txt, a RFC 9309, "os rastreadores DEVEM usar correspondência sem diferenciar maiúsculas de minúsculas para encontrar o grupo que corresponde ao token do produto." Se nenhum grupo nomeia o rastreador, ele segue o seu grupo \`User-agent: *\`. Então um \`Disallow: /\` genérico em \`*\` também bloqueia o OAI-SearchBot, a menos que você dê a ele um grupo próprio.
+Pelo padrão do robots.txt, a [RFC 9309](https://www.rfc-editor.org/rfc/rfc9309.html), "os rastreadores DEVEM usar correspondência sem diferenciar maiúsculas de minúsculas para encontrar o grupo que corresponde ao token do produto." Se nenhum grupo nomeia o rastreador, ele segue o seu grupo \`User-agent: *\`. Então um \`Disallow: /\` genérico em \`*\` também bloqueia o OAI-SearchBot, a menos que você dê a ele um grupo próprio.
 
 ### 2. Verifique o que fica na frente do robots.txt
 
@@ -120,7 +120,7 @@ A RFC 9309 também diz que as regras do robots.txt "não são uma forma de autor
 
 ### 3. Espere um dia e depois confira
 
-Como a OpenAI diz que mudanças no robots.txt podem levar cerca de 24 horas para valer, procure requisições do OAI-SearchBot nos logs do servidor depois desse prazo, e não logo em seguida. A OpenAI observa que, quando seus rastreadores buscam o robots.txt, ela pode adicionar a marca "robots.txt" à string do user agent, o que ajuda a identificar essas requisições.
+Como a OpenAI diz que mudanças no robots.txt podem levar cerca de 24 horas para valer, procure requisições do OAI-SearchBot nos [logs do servidor](/tools/ai-bot-log-analyzer) depois desse prazo, e não logo em seguida. A OpenAI observa que, quando seus rastreadores buscam o robots.txt, ela pode adicionar a marca "robots.txt" à string do user agent, o que ajuda a identificar essas requisições.
 
 ### 4. Faça a página valer a citação
 

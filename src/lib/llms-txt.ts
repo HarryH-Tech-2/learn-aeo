@@ -2,6 +2,7 @@
 // lesson, tool and blog catalogs, so a lesson or tool going live, or a new post, shows up here
 // with no other edit. Served by src/app/llms.txt/route.ts.
 
+import { guides, researchTitle, researchPath } from "./industry-guides";
 import { AUTHOR } from "./author";
 import { SITE, absoluteUrl } from "./site";
 import { PLANS, formatPlanPrice } from "./plans";
@@ -50,6 +51,11 @@ export function buildLlmsTxt({ lessons, tools, posts, glossary, translated = [] 
     "## Course",
     "",
     ...sorted.map(lessonLine),
+    "",
+    "## Industry guides and research",
+    "",
+    ...guides.map(g => `- [AEO for ${g.audience}](${absoluteUrl("/" + g.slug)}): ${g.summary}`),
+    `- [${researchTitle}](${absoluteUrl(researchPath)}): Repeat citations across 600 answers in a public dataset.`,
     "",
   ];
 

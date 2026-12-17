@@ -1,0 +1,13 @@
+Check,Page URL,Question,Expected result,Evidence or source,Observed result,Status,Next action,Owner,Date checked,Retest date,Retest result
+Example pickup rule,https://reed.example/trailers,Can I collect a trailer at Station on Sunday?,Riverside only,Booking branch selector,Page says available daily without a branch,Needs work,Add the branch restriction,Content editor,,,
+Customer question and decision,,,,,,Unchecked,,,,,
+Verified policy and exceptions,,,,,,Unchecked,,,,,
+Public page fetch and response code,,,,,,Unchecked,,,,,
+Search crawler access for this path,,,,,,Unchecked,,,,,
+Indexing and Google-selected canonical,,,,,,Unchecked,,,,,
+Snippet eligibility and site settings,,,,,,Unchecked,,,,,
+Live rendered HTML contains the rule,,,,,,Unchecked,,,,,
+Answer makes sense in isolation,,,,,,Unchecked,,,,,
+Branch pages and booking form agree,,,,,,Unchecked,,,,,
+AI answer and linked supporting passage,,,,,,Unchecked,,,,,
+Retest after change and recrawl,,,,,,Unchecked,,,,,

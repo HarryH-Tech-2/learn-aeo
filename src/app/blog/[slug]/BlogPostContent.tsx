@@ -2,7 +2,8 @@
 
 import { FIRST_LESSON_PATH } from "@/lib/lesson-catalog";
 import { reveal } from "@/components/reveal";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import FaqList from "@/components/FaqList";
+import { useEffect, useRef, type ReactNode } from "react";
 import Link from "next/link";
 import { AUTHOR } from "@/lib/author";
 import Image from "next/image";
@@ -88,7 +89,6 @@ export default function BlogPostContent({
       if (raf !== 0) window.cancelAnimationFrame(raf);
     };
   }, [firePrompt]);
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   if (!post) {
     return (
@@ -300,50 +300,11 @@ export default function BlogPostContent({
             {body}
           </div>
 
-          {/* FAQs */}
-          {post.faqs && post.faqs.length > 0 && (
-            <div
-              className="reveal mt-16 pt-8 border-t border-gold-700/20"
-              style={reveal(0.35, { y: 0, dur: 0.6 })}
-            >
-              <h2 className="font-display text-2xl md:text-3xl font-semibold text-sand-100 mb-6">
-                Frequently Asked Questions
-              </h2>
-              <div className="space-y-3">
-                {post.faqs.map((faq, i) => (
-                  <div
-                    key={i}
-                    className="border border-gold-700/15 bg-obsidian-light/50 overflow-hidden"
-                  >
-                    <button
-                      onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                      className="w-full flex items-center justify-between p-5 text-left group"
-                    >
-                      <span className="font-body text-base font-medium text-sand-200 group-hover:text-gold-400 transition-colors pr-4">
-                        {faq.question}
-                      </span>
-                      <span
-                        className={`flex-shrink-0 text-gold-600 text-lg transition-transform duration-200 ${openFaq === i ? "rotate-45" : ""}`}
-                      >
-                        +
-                      </span>
-                    </button>
-                    {openFaq === i && (
-                      <div
-                        className="reveal"
-                        style={reveal(0, { y: -6, dur: 0.3 })}
-                      >
-                        <div className="px-5 pb-5 pt-0">
-                          <p className="font-body text-base text-sand-400 font-light leading-relaxed">
-                            {faq.answer}
-                          </p>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </div>
+          {post.faqs.length > 0 && (
+            <section id="faq" className="mt-14">
+              <h2 className="faq-heading">Frequently asked questions</h2>
+              <FaqList items={post.faqs} />
+            </section>
           )}
 
           {sources}

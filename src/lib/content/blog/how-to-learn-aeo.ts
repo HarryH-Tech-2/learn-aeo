@@ -72,7 +72,7 @@ When you finish, you should be able to explain why blocking every AI bot to stop
 
 ## Step 3: Read the GEO paper, with care
 
-"GEO: Generative Engine Optimization" by Aggarwal and colleagues, first posted to arXiv on November 16, 2023 and revised on June 28, 2024, is where the term [GEO](/glossary/geo) comes from. Its abstract reports that "GEO can boost visibility by up to 40% in generative engine responses."
+"[GEO: Generative Engine Optimization](https://arxiv.org/abs/2311.09735)" by Aggarwal and colleagues, first posted to arXiv on November 16, 2023 and revised on June 28, 2024, is where the term [GEO](/glossary/geo) comes from. Its abstract reports that "GEO can boost visibility by up to 40% in generative engine responses."
 
 Read it to see how researchers frame the problem and test content changes. Read it critically too: that figure comes from the authors' own experiments, not from an audit of your site or a promise from any engine. Treat it as evidence that content changes can matter, not as a target.
 
@@ -80,7 +80,7 @@ Read it to see how researchers frame the problem and test content changes. Read 
 
 You do not need structured data to appear in Google's AI features. Google's page says "There's also no special schema.org structured data that you need to add." It is still worth learning, because it describes your pages, products and organization in a machine-readable way.
 
-Start with schema.org's Getting Started guide, which says the project "provides a collection of shared vocabularies webmasters can use to mark up their pages" and covers Microdata, RDFa and [JSON-LD](/glossary/json-ld). Then learn Google's rule from Step 1: everything in your markup should also be visible on the page. See [structured data](/glossary/structured-data) and [entity](/glossary/entity) for the core ideas.
+Start with [schema.org's Getting Started guide](https://schema.org/docs/gs.html), which says the project "provides a collection of shared vocabularies webmasters can use to mark up their pages" and covers Microdata, RDFa and [JSON-LD](/glossary/json-ld). Then learn Google's rule from Step 1: everything in your markup should also be visible on the page. See [structured data](/glossary/structured-data) and [entity](/glossary/entity) for the core ideas.
 
 ## Practice 1: Check your robots.txt
 
@@ -98,7 +98,7 @@ Write down 15 to 20 questions your customers actually ask: the ones your sales t
 2. Whether your page is linked as a source (a [citation](/glossary/citation)).
 3. Which other sites are cited instead.
 
-Keep the list in a spreadsheet and repeat it on a schedule, because answers can change between runs. Over time this becomes a rough measure of your [AI share of voice](/glossary/ai-share-of-voice). When a competitor or review site keeps winning a citation, open the cited page and compare its passage with yours.
+Keep the list in a spreadsheet and repeat it on a schedule, because answers can change between runs. Use the [AI visibility worksheet and scoring examples](/blog/how-to-measure-aeo) to calculate your [AI share of voice](/glossary/ai-share-of-voice). When a competitor or review site keeps winning a citation, open the cited page and compare its passage with yours.
 
 ## Practice 3: Read your logs and analytics
 
@@ -120,7 +120,7 @@ Self-study works, and everything above is free. A course is useful if you want t
 4. A prompt set of 15 to 20 real customer questions, run and recorded.
 5. Your logs and analytics, for bot visits and AI referrals.
 6. The GEO paper, read critically.
-7. schema.org's Getting Started guide, then markup on one key page.
+7. schema.org's Getting Started guide, then [markup on one key page](/tools/schema-generator).
 
 Work through it one item at a time and write down what you find. The notes you keep on your own site will teach you more than any summary, including this one.`,
   sources: [

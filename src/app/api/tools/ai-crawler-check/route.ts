@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { normalizeTarget, safeFetchText } from "@/lib/safe-fetch";
+import { normalizePageUrl } from "@/lib/page-url";
 import { buildCrawlerReport } from "@/lib/crawler-report";
 import { clientKey, rateLimit } from "@/lib/rate-limit";
 
@@ -21,11 +22,17 @@ export async function POST(request: Request) {
     );
   }
 
-  const body = (await request.json().catch(() => null)) as { domain?: unknown } | null;
+  const body = (await request.json().catch(() => null)) as { domain?: unknown; checkPage?: boolean } | null;
   const target = normalizeTarget(typeof body?.domain === "string" ? body.domain : "");
   if (!target.ok) return NextResponse.json({ error: target.error }, { status: 400 });
 
-  const res = await safeFetchText(`https://${target.host}/robots.txt`);
+  // The standalone domain checker keeps its HTTPS root behavior. The combined
+  // audit evaluates the final page's path against its own origin's rules.
+  const page = body?.checkPage ? normalizePageUrl(String(body.domain)) : null;
+  if (page && !page.ok) return NextResponse.json({ error: page.error }, { status: 400 });
+  const url = new URL(page?.url ?? `https://${target.host}/`);
+  const robotsUrl = new URL("/robots.txt", url).href;
+  const res = await safeFetchText(robotsUrl);
   if (!res.ok && res.error === "blocked") {
     return NextResponse.json({ error: "That domain points to a private or reserved address, so it can't be checked." }, { status: 422 });
   }
@@ -38,6 +45,6 @@ export async function POST(request: Request) {
       { status: 502 }
     );
   }
-  const report = buildCrawlerReport({ host: target.host, fetched: { status: res.status, text: res.text } });
-  return NextResponse.json({ ...report, truncated: res.truncated });
+  const report = buildCrawlerReport({ host: url.host, path: url.pathname + url.search, fetched: { status: res.status, text: res.text } });
+  return NextResponse.json({ ...report, robotsUrl, truncated: res.truncated });
 }

@@ -1,3 +1,4 @@
+import FaqList from "@/components/FaqList";
 // A translated blog post (/es/blog/<slug>, /pt/blog/<slug>). Server-rendered: the localized chrome
 // lives in src/lib/translation-strings.ts, the post in src/lib/content/blog-<locale>/. The English
 // post page (src/app/blog/[slug]) stays as it is; this mirrors its layout without the sign-in prompt.
@@ -275,22 +276,8 @@ export function TranslatedPostPage({ locale, slug }: { locale: Locale; slug: str
 
             {/* Native <details>: the answers are in the HTML for crawlers and work without JavaScript */}
             <section className="reveal mt-16 pt-8 border-t border-gold-700/20" aria-labelledby="faq-heading" style={reveal(0.35, { y: 0, dur: 0.6 })}>
-              <h2 id="faq-heading" className="font-display text-2xl md:text-3xl font-semibold text-sand-100 mb-6">
-                {t.faq}
-              </h2>
-              <div className="space-y-3">
-                {post.faqs.map((f) => (
-                  <details key={f.question} className="group border border-gold-700/15 bg-obsidian-light/50 overflow-hidden">
-                    <summary className="flex items-center justify-between p-5 cursor-pointer list-none font-body text-base font-medium text-sand-200 hover:text-gold-400 transition-colors">
-                      <h3 className="pr-4 font-medium">{f.question}</h3>
-                      <span aria-hidden className="flex-shrink-0 text-gold-600 text-lg transition-transform duration-200 group-open:rotate-45">
-                        +
-                      </span>
-                    </summary>
-                    <p className="px-5 pb-5 font-body text-base text-sand-400 font-light leading-relaxed">{f.answer}</p>
-                  </details>
-                ))}
-              </div>
+              <h2 id="faq-heading" className="faq-heading">{t.faq}</h2>
+              <FaqList items={post.faqs} />
             </section>
 
             <LocalSources locale={locale} sources={post.sources} />

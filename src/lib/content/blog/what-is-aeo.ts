@@ -56,9 +56,9 @@ If you already do SEO, you know most of the groundwork. The difference is the ou
 
 No. AEO is an industry label, not a standard, and different vendors and agencies use it in slightly different ways. You'll also see [GEO](/glossary/geo) (generative engine optimization), [LLMO](/glossary/llmo) (large language model optimization) and AIO used for overlapping ideas; Conductor's glossary calls LLMO "essentially synonymous with Generative Engine Optimization (GEO)."
 
-The search engines mostly don't use the term at all. Google's documentation talks about "AI features" in Search. Microsoft uses several labels side by side. A Microsoft Advertising post from October 2025 says: "Whether you call it GEO, AIO, or SEO, one thing hasn’t changed: visibility is everything."
+The search engines mostly don't use the term at all. [Google's documentation](https://developers.google.com/search/docs/appearance/ai-features) talks about "AI features" in Search. Microsoft uses several labels side by side. A Microsoft Advertising post from October 2025 says: "Whether you call it GEO, AIO, or SEO, one thing hasn’t changed: visibility is everything."
 
-The only formal definition comes from research. The 2023 paper "GEO: Generative Engine Optimization" by Aggarwal et al. (accepted to KDD 2024) calls its method "the first novel paradigm to aid content creators in improving their content visibility in generative engine responses." That defines GEO for the paper's experiments. It isn't a definition of AEO, and nobody can claim one.
+The only formal definition comes from research. The 2023 paper "[GEO: Generative Engine Optimization](https://arxiv.org/abs/2311.09735)" by Aggarwal et al. (accepted to KDD 2024) calls its method "the first novel paradigm to aid content creators in improving their content visibility in generative engine responses." That defines GEO for the paper's experiments. It isn't a definition of AEO, and nobody can claim one.
 
 So when someone tells you what AEO "is," treat it as their working definition. Ours is the one at the top of this page.
 
@@ -147,7 +147,7 @@ Start with the checks that can rule you out entirely:
 
 - Confirm your key pages are indexed and can show a snippet in Google.
 - Check that robots.txt doesn't block the AI search crawlers you want to be cited by.
-- Pick ten questions your buyers ask and see which pages each engine cites for them today.
+- Pick [ten questions your buyers ask](/aeo-for-b2b) and see which pages each engine cites for them today.
 - Rewrite the opening of your most important pages so the answer comes first and stands on its own.
 
 Then decide how far you want to go. If you're weighing the terms, our post on [AEO vs SEO vs GEO](/blog/aeo-vs-seo-vs-geo) compares them side by side.`,

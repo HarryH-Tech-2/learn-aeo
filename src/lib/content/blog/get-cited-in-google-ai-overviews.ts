@@ -53,7 +53,7 @@ So the honest framing is: you can make a page eligible and useful, and you can a
 
 Google describes the mechanism in general terms. Both AI Overviews and [AI Mode](/glossary/ai-mode) "may use a "query fan-out" technique — issuing multiple related searches across subtopics and data sources" to build a response. Google says this lets them show a wider and more diverse set of links than a classic results page.
 
-Google's AI Mode announcement of May 20, 2025 describes [query fan-out](/glossary/query-fan-out) as "breaking down your question into subtopics and issuing a multitude of queries simultaneously on your behalf." In practice, this means a page can be retrieved for a sub-question of the user's query, not only for the query as typed.
+[Google's AI Mode announcement](https://blog.google/products-and-platforms/products/search/google-search-ai-mode-update/) of May 20, 2025 describes [query fan-out](/glossary/query-fan-out) as "breaking down your question into subtopics and issuing a multitude of queries simultaneously on your behalf." In practice, this means a page can be retrieved for a sub-question of the user's query, not only for the query as typed.
 
 Google also notes that "AI Mode and AI Overviews may use different models and techniques, so the set of responses and links they show will vary." Don't expect the same sources in both.
 
@@ -65,7 +65,7 @@ Google's AI features page lists its best practices. They are ordinary SEO work, 
 
 | Google's best practice | What to check |
 | --- | --- |
-| Crawling allowed in robots.txt and by any CDN or hosting infrastructure | Googlebot isn't disallowed, and no firewall or bot rule blocks it |
+| [Crawling allowed in robots.txt](/tools/ai-crawler-checker) and by any CDN or hosting infrastructure | Googlebot isn't disallowed, and no firewall or bot rule blocks it |
 | Content findable through internal links | Important pages are linked from related pages, not orphaned |
 | A great page experience for users | The page works well on mobile and loads without getting in the way |
 | Important content available in textual form | Key facts aren't only in images, video or script-rendered widgets |

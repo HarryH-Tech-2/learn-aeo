@@ -356,6 +356,12 @@ function DashboardInner() {
                 >
                   View your certificate
                 </Link>
+                <p className="max-w-lg mx-auto mt-6 text-sm text-sand-400">
+                  Tried a lesson on a real site?{" "}
+                  <Link href="/contact" className="underline underline-offset-4 text-gold-400">Share your experience</Link>{" "}
+                  with the page you changed, the dates and what you measured. Please leave out private details.
+                  We’ll ask for permission before quoting you.
+                </p>
               </div>
             )}
           </div>

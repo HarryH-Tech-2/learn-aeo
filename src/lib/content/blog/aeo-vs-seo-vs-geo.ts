@@ -57,7 +57,7 @@ The rest of this post explains each row and the parts that genuinely differ.
 
 SEO is the practice you already know: making pages crawlable, indexable, relevant and trustworthy so they rank in search results. The reason it matters here is that AI search is built on the same index.
 
-Google's AI features documentation says that to be a supporting link in AI Overviews or AI Mode, "a page must be indexed and eligible to be shown in Google Search with a snippet." It adds that "The best practices for SEO remain relevant for AI features in Google Search." If a page fails at SEO, it is usually out of the running for AI answers on Google too.
+[Google's AI features documentation](https://developers.google.com/search/docs/appearance/ai-features) says that to be a supporting link in AI Overviews or AI Mode, "a page must be indexed and eligible to be shown in Google Search with a snippet." It adds that "The best practices for SEO remain relevant for AI features in Google Search." If a page fails at SEO, it is usually out of the running for AI answers on Google too.
 
 ## What is AEO?
 
@@ -67,7 +67,7 @@ AEO has no official definition and no standards body behind it. It's a practitio
 
 ## What is GEO?
 
-GEO, generative engine optimization, has a clearer origin. It comes from the paper "GEO: Generative Engine Optimization" by Pranjal Aggarwal, Vishvak Murahari and colleagues, first posted to arXiv in November 2023 and accepted to KDD 2024.
+GEO, generative engine optimization, has a clearer origin. It comes from the paper "[GEO: Generative Engine Optimization](https://arxiv.org/abs/2311.09735)" by Pranjal Aggarwal, Vishvak Murahari and colleagues, first posted to arXiv in November 2023 and accepted to KDD 2024.
 
 The paper names the systems it studies: "We dub these systems generative engines (GE) because they search for information and generate multi-modal responses" from multiple sources. It describes GEO as "the first novel paradigm to aid content creators in improving their content visibility in generative engine responses."
 
@@ -126,7 +126,7 @@ Learn the work, not the acronym. If you already know SEO, you have the base. The
 
 What you shouldn't do is chase tricks sold under any of these names. Google's spam policies count attempts to manipulate "generative AI responses in Google Search" as spam, and list cloaking, hidden text and keyword stuffing among the practices they cover. The GEO paper found keyword stuffing offered "little to no improvement" anyway.
 
-Call it AEO, GEO or plain SEO. The job is the same: be the clearest, most trustworthy source for the questions your buyers ask, and make sure every engine can reach it.`,
+Call it AEO, GEO or plain SEO. The job is the same: be the clearest, most trustworthy source for [the questions your buyers ask](/aeo-for-b2b), and make sure every engine can reach it.`,
   sources: [
     {
       title: "Optimizing your website for generative AI features on Google Search",

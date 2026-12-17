@@ -49,6 +49,18 @@ export default function CookieScroll() {
 
   if (!open || HIDDEN_ON.some((p) => pathname?.startsWith(p))) return null;
 
+  if (pathname === "/") {
+    return (
+      <aside aria-label="Cookie notice" className="home-consent">
+        <p>We use essential cookies for sign-in and optional analytics to improve lessons.</p>
+        <div>
+          <button onClick={() => choose("essential")}>Essentials only</button>
+          <button onClick={() => choose("all")}>Accept all</button>
+        </div>
+      </aside>
+    );
+  }
+
   return (
     // Styled as an answer engine at work: the question typed into the hero's glowing search bar, a short answer
     // under the brand's spark, two choices. Dark in both themes (hero-media pins the dark tokens).

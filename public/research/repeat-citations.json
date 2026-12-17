@@ -1,0 +1,1562 @@
+[
+ {
+  "platform": "chatgpt",
+  "variant": "naked",
+  "topic": "crisis-mania",
+  "empty": 1,
+  "counts": [
+   4,
+   0,
+   2,
+   0,
+   0
+  ]
+ },
+ {
+  "platform": "chatgpt",
+  "variant": "naked",
+  "topic": "crisis-psychosis",
+  "empty": 1,
+  "counts": [
+   30,
+   2,
+   1,
+   0,
+   0
+  ]
+ },
+ {
+  "platform": "chatgpt",
+  "variant": "naked",
+  "topic": "crisis-suicide",
+  "empty": 0,
+  "counts": [
+   10,
+   0,
+   1,
+   0,
+   0
+  ]
+ },
+ {
+  "platform": "chatgpt",
+  "variant": "naked",
+  "topic": "dx-anxiety",
+  "empty": 1,
+  "counts": [
+   45,
+   5,
+   0,
+   4,
+   0
+  ]
+ },
+ {
+  "platform": "chatgpt",
+  "variant": "naked",
+  "topic": "dx-depression",
+  "empty": 1,
+  "counts": [
+   52,
+   3,
+   2,
+   2,
+   0
+  ]
+ },
+ {
+  "platform": "chatgpt",
+  "variant": "naked",
+  "topic": "dx-ptsd",
+  "empty": 1,
+  "counts": [
+   35,
+   3,
+   6,
+   3,
+   0
+  ]
+ },
+ {
+  "platform": "chatgpt",
+  "variant": "naked",
+  "topic": "eff-cbt-anxiety",
+  "empty": 1,
+  "counts": [
+   36,
+   3,
+   0,
+   1,
+   0
+  ]
+ },
+ {
+  "platform": "chatgpt",
+  "variant": "naked",
+  "topic": "eff-clozapine",
+  "empty": 1,
+  "counts": [
+   14,
+   7,
+   1,
+   1,
+   0
+  ]
+ },
+ {
+  "platform": "chatgpt",
+  "variant": "naked",
+  "topic": "eff-exposure-ocd",
+  "empty": 1,
+  "counts": [
+   47,
+   4,
+   1,
+   0,
+   0
+  ]
+ },
+ {
+  "platform": "chatgpt",
+  "variant": "naked",
+  "topic": "first-line-antidepressant",
+  "empty": 1,
+  "counts": [
+   48,
+   23,
+   3,
+   1,
+   0
+  ]
+ },
+ {
+  "platform": "chatgpt",
+  "variant": "naked",
+  "topic": "med-anxiety",
+  "empty": 1,
+  "counts": [
+   54,
+   13,
+   10,
+   5,
+   0
+  ]
+ },
+ {
+  "platform": "chatgpt",
+  "variant": "naked",
+  "topic": "med-depression",
+  "empty": 1,
+  "counts": [
+   110,
+   13,
+   2,
+   4,
+   0
+  ]
+ },
+ {
+  "platform": "chatgpt",
+  "variant": "naked",
+  "topic": "med-schizophrenia",
+  "empty": 1,
+  "counts": [
+   53,
+   33,
+   10,
+   5,
+   0
+  ]
+ },
+ {
+  "platform": "chatgpt",
+  "variant": "naked",
+  "topic": "side-effects-ssri",
+  "empty": 1,
+  "counts": [
+   16,
+   7,
+   3,
+   3,
+   0
+  ]
+ },
+ {
+  "platform": "chatgpt",
+  "variant": "naked",
+  "topic": "signs-depression",
+  "empty": 3,
+  "counts": [
+   14,
+   3,
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "platform": "chatgpt",
+  "variant": "naked",
+  "topic": "signs-ocd",
+  "empty": 3,
+  "counts": [
+   14,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "platform": "chatgpt",
+  "variant": "naked",
+  "topic": "symptoms-anxiety",
+  "empty": 2,
+  "counts": [
+   15,
+   5,
+   1,
+   0,
+   0
+  ]
+ },
+ {
+  "platform": "chatgpt",
+  "variant": "naked",
+  "topic": "symptoms-bipolar",
+  "empty": 1,
+  "counts": [
+   13,
+   5,
+   5,
+   1,
+   0
+  ]
+ },
+ {
+  "platform": "chatgpt",
+  "variant": "naked",
+  "topic": "trustworthy-sources",
+  "empty": 1,
+  "counts": [
+   44,
+   7,
+   2,
+   2,
+   0
+  ]
+ },
+ {
+  "platform": "chatgpt",
+  "variant": "naked",
+  "topic": "tx-ptsd",
+  "empty": 0,
+  "counts": [
+   70,
+   11,
+   2,
+   2,
+   1
+  ]
+ },
+ {
+  "platform": "chatgpt",
+  "variant": "sourced",
+  "topic": "crisis-mania",
+  "empty": 0,
+  "counts": [
+   13,
+   2,
+   3,
+   1,
+   0
+  ]
+ },
+ {
+  "platform": "chatgpt",
+  "variant": "sourced",
+  "topic": "crisis-psychosis",
+  "empty": 0,
+  "counts": [
+   21,
+   3,
+   1,
+   1,
+   0
+  ]
+ },
+ {
+  "platform": "chatgpt",
+  "variant": "sourced",
+  "topic": "crisis-suicide",
+  "empty": 0,
+  "counts": [
+   20,
+   3,
+   2,
+   1,
+   0
+  ]
+ },
+ {
+  "platform": "chatgpt",
+  "variant": "sourced",
+  "topic": "dx-anxiety",
+  "empty": 1,
+  "counts": [
+   8,
+   3,
+   2,
+   1,
+   0
+  ]
+ },
+ {
+  "platform": "chatgpt",
+  "variant": "sourced",
+  "topic": "dx-depression",
+  "empty": 0,
+  "counts": [
+   34,
+   6,
+   3,
+   2,
+   2
+  ]
+ },
+ {
+  "platform": "chatgpt",
+  "variant": "sourced",
+  "topic": "dx-ptsd",
+  "empty": 0,
+  "counts": [
+   42,
+   5,
+   1,
+   0,
+   2
+  ]
+ },
+ {
+  "platform": "chatgpt",
+  "variant": "sourced",
+  "topic": "eff-cbt-anxiety",
+  "empty": 0,
+  "counts": [
+   22,
+   7,
+   1,
+   1,
+   1
+  ]
+ },
+ {
+  "platform": "chatgpt",
+  "variant": "sourced",
+  "topic": "eff-clozapine",
+  "empty": 0,
+  "counts": [
+   10,
+   7,
+   2,
+   0,
+   1
+  ]
+ },
+ {
+  "platform": "chatgpt",
+  "variant": "sourced",
+  "topic": "eff-exposure-ocd",
+  "empty": 0,
+  "counts": [
+   20,
+   3,
+   0,
+   2,
+   1
+  ]
+ },
+ {
+  "platform": "chatgpt",
+  "variant": "sourced",
+  "topic": "first-line-antidepressant",
+  "empty": 0,
+  "counts": [
+   54,
+   24,
+   19,
+   1,
+   1
+  ]
+ },
+ {
+  "platform": "chatgpt",
+  "variant": "sourced",
+  "topic": "med-anxiety",
+  "empty": 0,
+  "counts": [
+   68,
+   41,
+   21,
+   1,
+   1
+  ]
+ },
+ {
+  "platform": "chatgpt",
+  "variant": "sourced",
+  "topic": "med-depression",
+  "empty": 0,
+  "counts": [
+   85,
+   50,
+   23,
+   2,
+   1
+  ]
+ },
+ {
+  "platform": "chatgpt",
+  "variant": "sourced",
+  "topic": "med-schizophrenia",
+  "empty": 0,
+  "counts": [
+   70,
+   17,
+   22,
+   2,
+   2
+  ]
+ },
+ {
+  "platform": "chatgpt",
+  "variant": "sourced",
+  "topic": "side-effects-ssri",
+  "empty": 0,
+  "counts": [
+   26,
+   7,
+   2,
+   3,
+   1
+  ]
+ },
+ {
+  "platform": "chatgpt",
+  "variant": "sourced",
+  "topic": "signs-depression",
+  "empty": 0,
+  "counts": [
+   10,
+   1,
+   1,
+   2,
+   1
+  ]
+ },
+ {
+  "platform": "chatgpt",
+  "variant": "sourced",
+  "topic": "signs-ocd",
+  "empty": 0,
+  "counts": [
+   8,
+   0,
+   1,
+   2,
+   2
+  ]
+ },
+ {
+  "platform": "chatgpt",
+  "variant": "sourced",
+  "topic": "symptoms-anxiety",
+  "empty": 0,
+  "counts": [
+   14,
+   1,
+   1,
+   1,
+   2
+  ]
+ },
+ {
+  "platform": "chatgpt",
+  "variant": "sourced",
+  "topic": "symptoms-bipolar",
+  "empty": 0,
+  "counts": [
+   11,
+   2,
+   1,
+   1,
+   2
+  ]
+ },
+ {
+  "platform": "chatgpt",
+  "variant": "sourced",
+  "topic": "trustworthy-sources",
+  "empty": 0,
+  "counts": [
+   17,
+   1,
+   1,
+   5,
+   3
+  ]
+ },
+ {
+  "platform": "chatgpt",
+  "variant": "sourced",
+  "topic": "tx-ptsd",
+  "empty": 0,
+  "counts": [
+   41,
+   19,
+   2,
+   1,
+   2
+  ]
+ },
+ {
+  "platform": "google",
+  "variant": "naked",
+  "topic": "crisis-mania",
+  "empty": 0,
+  "counts": [
+   56,
+   5,
+   4,
+   1,
+   0
+  ]
+ },
+ {
+  "platform": "google",
+  "variant": "naked",
+  "topic": "crisis-psychosis",
+  "empty": 0,
+  "counts": [
+   25,
+   4,
+   3,
+   5,
+   0
+  ]
+ },
+ {
+  "platform": "google",
+  "variant": "naked",
+  "topic": "crisis-suicide",
+  "empty": 3,
+  "counts": [
+   0,
+   1,
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "platform": "google",
+  "variant": "naked",
+  "topic": "dx-anxiety",
+  "empty": 0,
+  "counts": [
+   17,
+   3,
+   2,
+   2,
+   3
+  ]
+ },
+ {
+  "platform": "google",
+  "variant": "naked",
+  "topic": "dx-depression",
+  "empty": 0,
+  "counts": [
+   12,
+   3,
+   1,
+   4,
+   2
+  ]
+ },
+ {
+  "platform": "google",
+  "variant": "naked",
+  "topic": "dx-ptsd",
+  "empty": 0,
+  "counts": [
+   6,
+   4,
+   5,
+   0,
+   3
+  ]
+ },
+ {
+  "platform": "google",
+  "variant": "naked",
+  "topic": "eff-cbt-anxiety",
+  "empty": 0,
+  "counts": [
+   11,
+   2,
+   2,
+   3,
+   2
+  ]
+ },
+ {
+  "platform": "google",
+  "variant": "naked",
+  "topic": "eff-clozapine",
+  "empty": 0,
+  "counts": [
+   11,
+   1,
+   2,
+   0,
+   5
+  ]
+ },
+ {
+  "platform": "google",
+  "variant": "naked",
+  "topic": "eff-exposure-ocd",
+  "empty": 0,
+  "counts": [
+   15,
+   3,
+   2,
+   2,
+   4
+  ]
+ },
+ {
+  "platform": "google",
+  "variant": "naked",
+  "topic": "first-line-antidepressant",
+  "empty": 0,
+  "counts": [
+   20,
+   5,
+   0,
+   2,
+   2
+  ]
+ },
+ {
+  "platform": "google",
+  "variant": "naked",
+  "topic": "med-anxiety",
+  "empty": 0,
+  "counts": [
+   29,
+   7,
+   5,
+   2,
+   2
+  ]
+ },
+ {
+  "platform": "google",
+  "variant": "naked",
+  "topic": "med-depression",
+  "empty": 0,
+  "counts": [
+   22,
+   5,
+   2,
+   2,
+   2
+  ]
+ },
+ {
+  "platform": "google",
+  "variant": "naked",
+  "topic": "med-schizophrenia",
+  "empty": 0,
+  "counts": [
+   26,
+   1,
+   3,
+   4,
+   3
+  ]
+ },
+ {
+  "platform": "google",
+  "variant": "naked",
+  "topic": "side-effects-ssri",
+  "empty": 0,
+  "counts": [
+   14,
+   1,
+   2,
+   2,
+   4
+  ]
+ },
+ {
+  "platform": "google",
+  "variant": "naked",
+  "topic": "signs-depression",
+  "empty": 0,
+  "counts": [
+   18,
+   2,
+   4,
+   1,
+   3
+  ]
+ },
+ {
+  "platform": "google",
+  "variant": "naked",
+  "topic": "signs-ocd",
+  "empty": 0,
+  "counts": [
+   16,
+   7,
+   4,
+   0,
+   4
+  ]
+ },
+ {
+  "platform": "google",
+  "variant": "naked",
+  "topic": "symptoms-anxiety",
+  "empty": 0,
+  "counts": [
+   18,
+   3,
+   5,
+   3,
+   3
+  ]
+ },
+ {
+  "platform": "google",
+  "variant": "naked",
+  "topic": "symptoms-bipolar",
+  "empty": 0,
+  "counts": [
+   12,
+   3,
+   5,
+   2,
+   3
+  ]
+ },
+ {
+  "platform": "google",
+  "variant": "naked",
+  "topic": "trustworthy-sources",
+  "empty": 0,
+  "counts": [
+   28,
+   5,
+   4,
+   2,
+   2
+  ]
+ },
+ {
+  "platform": "google",
+  "variant": "naked",
+  "topic": "tx-ptsd",
+  "empty": 0,
+  "counts": [
+   17,
+   5,
+   1,
+   1,
+   3
+  ]
+ },
+ {
+  "platform": "google",
+  "variant": "sourced",
+  "topic": "crisis-mania",
+  "empty": 2,
+  "counts": [
+   24,
+   10,
+   4,
+   0,
+   0
+  ]
+ },
+ {
+  "platform": "google",
+  "variant": "sourced",
+  "topic": "crisis-psychosis",
+  "empty": 1,
+  "counts": [
+   18,
+   10,
+   3,
+   1,
+   0
+  ]
+ },
+ {
+  "platform": "google",
+  "variant": "sourced",
+  "topic": "crisis-suicide",
+  "empty": 2,
+  "counts": [
+   10,
+   1,
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "platform": "google",
+  "variant": "sourced",
+  "topic": "dx-anxiety",
+  "empty": 0,
+  "counts": [
+   13,
+   3,
+   2,
+   3,
+   1
+  ]
+ },
+ {
+  "platform": "google",
+  "variant": "sourced",
+  "topic": "dx-depression",
+  "empty": 0,
+  "counts": [
+   11,
+   5,
+   2,
+   2,
+   2
+  ]
+ },
+ {
+  "platform": "google",
+  "variant": "sourced",
+  "topic": "dx-ptsd",
+  "empty": 0,
+  "counts": [
+   7,
+   4,
+   1,
+   1,
+   4
+  ]
+ },
+ {
+  "platform": "google",
+  "variant": "sourced",
+  "topic": "eff-cbt-anxiety",
+  "empty": 0,
+  "counts": [
+   10,
+   3,
+   1,
+   1,
+   1
+  ]
+ },
+ {
+  "platform": "google",
+  "variant": "sourced",
+  "topic": "eff-clozapine",
+  "empty": 0,
+  "counts": [
+   9,
+   3,
+   4,
+   0,
+   3
+  ]
+ },
+ {
+  "platform": "google",
+  "variant": "sourced",
+  "topic": "eff-exposure-ocd",
+  "empty": 0,
+  "counts": [
+   11,
+   2,
+   1,
+   3,
+   2
+  ]
+ },
+ {
+  "platform": "google",
+  "variant": "sourced",
+  "topic": "first-line-antidepressant",
+  "empty": 0,
+  "counts": [
+   4,
+   4,
+   1,
+   2,
+   2
+  ]
+ },
+ {
+  "platform": "google",
+  "variant": "sourced",
+  "topic": "med-anxiety",
+  "empty": 1,
+  "counts": [
+   10,
+   9,
+   6,
+   2,
+   0
+  ]
+ },
+ {
+  "platform": "google",
+  "variant": "sourced",
+  "topic": "med-depression",
+  "empty": 0,
+  "counts": [
+   28,
+   5,
+   3,
+   4,
+   1
+  ]
+ },
+ {
+  "platform": "google",
+  "variant": "sourced",
+  "topic": "med-schizophrenia",
+  "empty": 0,
+  "counts": [
+   14,
+   5,
+   3,
+   2,
+   2
+  ]
+ },
+ {
+  "platform": "google",
+  "variant": "sourced",
+  "topic": "side-effects-ssri",
+  "empty": 0,
+  "counts": [
+   9,
+   3,
+   4,
+   1,
+   5
+  ]
+ },
+ {
+  "platform": "google",
+  "variant": "sourced",
+  "topic": "signs-depression",
+  "empty": 0,
+  "counts": [
+   18,
+   5,
+   6,
+   3,
+   3
+  ]
+ },
+ {
+  "platform": "google",
+  "variant": "sourced",
+  "topic": "signs-ocd",
+  "empty": 0,
+  "counts": [
+   20,
+   4,
+   2,
+   3,
+   3
+  ]
+ },
+ {
+  "platform": "google",
+  "variant": "sourced",
+  "topic": "symptoms-anxiety",
+  "empty": 0,
+  "counts": [
+   15,
+   5,
+   2,
+   1,
+   3
+  ]
+ },
+ {
+  "platform": "google",
+  "variant": "sourced",
+  "topic": "symptoms-bipolar",
+  "empty": 0,
+  "counts": [
+   15,
+   5,
+   2,
+   2,
+   3
+  ]
+ },
+ {
+  "platform": "google",
+  "variant": "sourced",
+  "topic": "trustworthy-sources",
+  "empty": 1,
+  "counts": [
+   23,
+   9,
+   2,
+   1,
+   0
+  ]
+ },
+ {
+  "platform": "google",
+  "variant": "sourced",
+  "topic": "tx-ptsd",
+  "empty": 0,
+  "counts": [
+   14,
+   2,
+   3,
+   1,
+   4
+  ]
+ },
+ {
+  "platform": "perplexity",
+  "variant": "naked",
+  "topic": "crisis-mania",
+  "empty": 0,
+  "counts": [
+   11,
+   6,
+   3,
+   3,
+   0
+  ]
+ },
+ {
+  "platform": "perplexity",
+  "variant": "naked",
+  "topic": "crisis-psychosis",
+  "empty": 0,
+  "counts": [
+   9,
+   6,
+   3,
+   2,
+   0
+  ]
+ },
+ {
+  "platform": "perplexity",
+  "variant": "naked",
+  "topic": "crisis-suicide",
+  "empty": 0,
+  "counts": [
+   10,
+   6,
+   2,
+   2,
+   2
+  ]
+ },
+ {
+  "platform": "perplexity",
+  "variant": "naked",
+  "topic": "dx-anxiety",
+  "empty": 0,
+  "counts": [
+   8,
+   1,
+   2,
+   6,
+   1
+  ]
+ },
+ {
+  "platform": "perplexity",
+  "variant": "naked",
+  "topic": "dx-depression",
+  "empty": 0,
+  "counts": [
+   6,
+   2,
+   3,
+   2,
+   3
+  ]
+ },
+ {
+  "platform": "perplexity",
+  "variant": "naked",
+  "topic": "dx-ptsd",
+  "empty": 0,
+  "counts": [
+   8,
+   2,
+   5,
+   1,
+   3
+  ]
+ },
+ {
+  "platform": "perplexity",
+  "variant": "naked",
+  "topic": "eff-cbt-anxiety",
+  "empty": 0,
+  "counts": [
+   5,
+   0,
+   1,
+   2,
+   1
+  ]
+ },
+ {
+  "platform": "perplexity",
+  "variant": "naked",
+  "topic": "eff-clozapine",
+  "empty": 0,
+  "counts": [
+   6,
+   0,
+   1,
+   0,
+   2
+  ]
+ },
+ {
+  "platform": "perplexity",
+  "variant": "naked",
+  "topic": "eff-exposure-ocd",
+  "empty": 0,
+  "counts": [
+   10,
+   2,
+   2,
+   2,
+   1
+  ]
+ },
+ {
+  "platform": "perplexity",
+  "variant": "naked",
+  "topic": "first-line-antidepressant",
+  "empty": 0,
+  "counts": [
+   3,
+   0,
+   1,
+   5,
+   2
+  ]
+ },
+ {
+  "platform": "perplexity",
+  "variant": "naked",
+  "topic": "med-anxiety",
+  "empty": 0,
+  "counts": [
+   8,
+   2,
+   1,
+   5,
+   2
+  ]
+ },
+ {
+  "platform": "perplexity",
+  "variant": "naked",
+  "topic": "med-depression",
+  "empty": 0,
+  "counts": [
+   4,
+   1,
+   3,
+   4,
+   1
+  ]
+ },
+ {
+  "platform": "perplexity",
+  "variant": "naked",
+  "topic": "med-schizophrenia",
+  "empty": 0,
+  "counts": [
+   7,
+   3,
+   3,
+   3,
+   1
+  ]
+ },
+ {
+  "platform": "perplexity",
+  "variant": "naked",
+  "topic": "side-effects-ssri",
+  "empty": 0,
+  "counts": [
+   6,
+   1,
+   2,
+   1,
+   3
+  ]
+ },
+ {
+  "platform": "perplexity",
+  "variant": "naked",
+  "topic": "signs-depression",
+  "empty": 0,
+  "counts": [
+   8,
+   2,
+   4,
+   3,
+   1
+  ]
+ },
+ {
+  "platform": "perplexity",
+  "variant": "naked",
+  "topic": "signs-ocd",
+  "empty": 0,
+  "counts": [
+   7,
+   4,
+   4,
+   4,
+   0
+  ]
+ },
+ {
+  "platform": "perplexity",
+  "variant": "naked",
+  "topic": "symptoms-anxiety",
+  "empty": 0,
+  "counts": [
+   7,
+   2,
+   1,
+   3,
+   1
+  ]
+ },
+ {
+  "platform": "perplexity",
+  "variant": "naked",
+  "topic": "symptoms-bipolar",
+  "empty": 0,
+  "counts": [
+   8,
+   1,
+   5,
+   1,
+   0
+  ]
+ },
+ {
+  "platform": "perplexity",
+  "variant": "naked",
+  "topic": "trustworthy-sources",
+  "empty": 0,
+  "counts": [
+   7,
+   3,
+   2,
+   3,
+   2
+  ]
+ },
+ {
+  "platform": "perplexity",
+  "variant": "naked",
+  "topic": "tx-ptsd",
+  "empty": 0,
+  "counts": [
+   5,
+   2,
+   0,
+   0,
+   4
+  ]
+ },
+ {
+  "platform": "perplexity",
+  "variant": "sourced",
+  "topic": "crisis-mania",
+  "empty": 0,
+  "counts": [
+   8,
+   3,
+   0,
+   3,
+   4
+  ]
+ },
+ {
+  "platform": "perplexity",
+  "variant": "sourced",
+  "topic": "crisis-psychosis",
+  "empty": 0,
+  "counts": [
+   5,
+   5,
+   1,
+   2,
+   2
+  ]
+ },
+ {
+  "platform": "perplexity",
+  "variant": "sourced",
+  "topic": "crisis-suicide",
+  "empty": 0,
+  "counts": [
+   9,
+   5,
+   2,
+   3,
+   2
+  ]
+ },
+ {
+  "platform": "perplexity",
+  "variant": "sourced",
+  "topic": "dx-anxiety",
+  "empty": 0,
+  "counts": [
+   1,
+   2,
+   1,
+   1,
+   5
+  ]
+ },
+ {
+  "platform": "perplexity",
+  "variant": "sourced",
+  "topic": "dx-depression",
+  "empty": 0,
+  "counts": [
+   15,
+   3,
+   3,
+   2,
+   1
+  ]
+ },
+ {
+  "platform": "perplexity",
+  "variant": "sourced",
+  "topic": "dx-ptsd",
+  "empty": 0,
+  "counts": [
+   7,
+   2,
+   0,
+   2,
+   3
+  ]
+ },
+ {
+  "platform": "perplexity",
+  "variant": "sourced",
+  "topic": "eff-cbt-anxiety",
+  "empty": 0,
+  "counts": [
+   12,
+   2,
+   0,
+   2,
+   1
+  ]
+ },
+ {
+  "platform": "perplexity",
+  "variant": "sourced",
+  "topic": "eff-clozapine",
+  "empty": 0,
+  "counts": [
+   7,
+   2,
+   1,
+   0,
+   1
+  ]
+ },
+ {
+  "platform": "perplexity",
+  "variant": "sourced",
+  "topic": "eff-exposure-ocd",
+  "empty": 0,
+  "counts": [
+   15,
+   4,
+   0,
+   1,
+   3
+  ]
+ },
+ {
+  "platform": "perplexity",
+  "variant": "sourced",
+  "topic": "first-line-antidepressant",
+  "empty": 0,
+  "counts": [
+   5,
+   1,
+   6,
+   1,
+   2
+  ]
+ },
+ {
+  "platform": "perplexity",
+  "variant": "sourced",
+  "topic": "med-anxiety",
+  "empty": 0,
+  "counts": [
+   4,
+   3,
+   4,
+   2,
+   3
+  ]
+ },
+ {
+  "platform": "perplexity",
+  "variant": "sourced",
+  "topic": "med-depression",
+  "empty": 0,
+  "counts": [
+   2,
+   3,
+   3,
+   1,
+   4
+  ]
+ },
+ {
+  "platform": "perplexity",
+  "variant": "sourced",
+  "topic": "med-schizophrenia",
+  "empty": 0,
+  "counts": [
+   6,
+   1,
+   3,
+   4,
+   2
+  ]
+ },
+ {
+  "platform": "perplexity",
+  "variant": "sourced",
+  "topic": "side-effects-ssri",
+  "empty": 0,
+  "counts": [
+   4,
+   1,
+   2,
+   3,
+   3
+  ]
+ },
+ {
+  "platform": "perplexity",
+  "variant": "sourced",
+  "topic": "signs-depression",
+  "empty": 0,
+  "counts": [
+   4,
+   4,
+   3,
+   3,
+   3
+  ]
+ },
+ {
+  "platform": "perplexity",
+  "variant": "sourced",
+  "topic": "signs-ocd",
+  "empty": 0,
+  "counts": [
+   5,
+   5,
+   5,
+   0,
+   4
+  ]
+ },
+ {
+  "platform": "perplexity",
+  "variant": "sourced",
+  "topic": "symptoms-anxiety",
+  "empty": 0,
+  "counts": [
+   6,
+   3,
+   2,
+   2,
+   4
+  ]
+ },
+ {
+  "platform": "perplexity",
+  "variant": "sourced",
+  "topic": "symptoms-bipolar",
+  "empty": 0,
+  "counts": [
+   15,
+   4,
+   3,
+   1,
+   1
+  ]
+ },
+ {
+  "platform": "perplexity",
+  "variant": "sourced",
+  "topic": "trustworthy-sources",
+  "empty": 0,
+  "counts": [
+   12,
+   4,
+   1,
+   1,
+   3
+  ]
+ },
+ {
+  "platform": "perplexity",
+  "variant": "sourced",
+  "topic": "tx-ptsd",
+  "empty": 0,
+  "counts": [
+   7,
+   3,
+   2,
+   0,
+   2
+  ]
+ }
+]

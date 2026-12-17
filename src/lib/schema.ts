@@ -108,8 +108,7 @@ export function courseSchema() {
       "@type": "Syllabus",
       name: l.title,
       description: l.summary,
-      // Only free lessons are reachable signed out; paid ones redirect, so they get no URL here.
-      ...(l.isFree ? { url: absoluteUrl(lessonPath(l.id)) } : {}),
+      url: absoluteUrl(lessonPath(l.id)),
       timeRequired: `PT${l.minutes}M`,
     })),
   };
@@ -258,6 +257,50 @@ export function blogCollectionSchema(o: {
         isAccessibleForFree: true,
       })),
     },
+  };
+}
+
+/** Guides and research produced by the site, with optional supporting data. */
+export function resourceSchema(input: {
+  path: string;
+  headline: string;
+  description: string;
+  datePublished: string;
+  image?: { url: string; width: number; height: number; caption: string };
+  sources?: string[];
+  data?: { csv: string; source: string };
+}) {
+  const url = absoluteUrl(input.path);
+  return {
+    "@type": "Article",
+    "@id": url + "#article",
+    url,
+    headline: input.headline,
+    description: input.description,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    ...(input.image && { image: { "@type": "ImageObject", ...input.image } }),
+    ...(input.sources && { citation: input.sources }),
+    author: ORG_REF,
+    publisher: ORG_REF,
+    datePublished: input.datePublished,
+    inLanguage: LANGUAGE,
+    isAccessibleForFree: true,
+    ...(input.data && {
+      citation: input.data.source,
+      hasPart: {
+        "@type": "Dataset",
+        "@id": url + "#counts",
+        name: "Domain citation frequencies across 120 groups of five answers",
+        description: input.description,
+        creator: ORG_REF,
+        isBasedOn: input.data.source,
+        distribution: {
+          "@type": "DataDownload",
+          contentUrl: absoluteUrl(input.data.csv),
+          encodingFormat: "text/csv",
+        },
+      },
+    }),
   };
 }
 

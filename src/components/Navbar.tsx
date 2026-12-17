@@ -8,7 +8,7 @@ import { SITE } from "@/lib/site";
 import { useAuthModal } from "@/components/AuthModal";
 import BrandMark from "@/components/BrandMark";
 
-export default function Navbar() {
+export default function Navbar({ lightHero = false }: { lightHero?: boolean } = {}) {
   const { data: session } = useSession();
   const { openAuthModal } = useAuthModal();
   const pathname = usePathname();
@@ -18,6 +18,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -30,24 +31,19 @@ export default function Navbar() {
   return (
     <nav
       // enter-down: CSS slide-in on load (was a framer-motion animate)
-      className={`enter-down lg:fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      className={`${isHome ? "home-nav" : ""} enter-down lg:fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled || menuOpen
           ? "bg-obsidian/95 backdrop-blur-xl shadow-lg shadow-black/20"
-          : // Transparent over the homepage's dark media hero: pin the dark-theme
-            // tokens so the links stay light even in light mode. Only where the bar
-            // floats over the hero (lg:fixed): on a phone it stands above it, on the
-            // page's own background, where light-on-cream could not be read.
-            // The scrim is a soft dark band behind the bar, so the links read over the brightest frames of the video.
-            `bg-transparent${isHome ? " lg:hero-media lg:nav-scrim" : ""}`
+          : `bg-transparent${isHome && !lightHero ? " hero-media" : ""}`
       }`}
     >
-      <div className="max-w-[1600px] mx-auto px-6 md:px-8 lg:px-4 xl:px-8 2xl:px-16">
+      <div className={isHome ? "home-width" : "max-w-[1600px] mx-auto px-6 md:px-8 lg:px-4 xl:px-8 2xl:px-16"}>
         <div className="flex items-center justify-between h-20 md:h-[5.25rem] relative">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 md:gap-3 group min-w-0 shrink-0">
             {/* The favicon motif: a search bar split by a gold seam */}
             <BrandMark className="w-9 h-9 md:w-10 md:h-10 transition-transform duration-300 group-hover:scale-110" />
-            <span className="font-display text-[1.65rem] md:text-[2rem] lg:text-[1.65rem] xl:text-[2rem] tracking-wide text-sand-100 group-hover:text-cyan-400 transition-colors truncate">
+            <span className="nav-wordmark font-display text-[1.65rem] md:text-[2rem] lg:text-[1.65rem] xl:text-[2rem] tracking-wide text-sand-100 group-hover:text-cyan-400 transition-colors truncate">
               {SITE.name}
             </span>
           </Link>

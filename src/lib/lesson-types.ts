@@ -124,6 +124,8 @@ export type LessonContent = {
 };
 
 export type LessonMeta = {
+  /** ISO date of a substantive page change after the illustrated syllabus release. */
+  updatedAt?: string;
   id: string;
   order: number;
   title: string;

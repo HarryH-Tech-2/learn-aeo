@@ -167,15 +167,15 @@ export default function PricingSection({ headingAs: Heading = "h2" }: { headingA
         </Suspense>
 
         <div className="text-center mb-14">
-          <div className="reveal inline-flex items-center gap-3 mb-6">
-            <span className="h-px w-12 bg-gold-700" />
-            <span className="font-body text-xs tracking-[0.3em] uppercase text-gold-500">Pricing</span>
-            <span className="h-px w-12 bg-gold-700" />
-          </div>
-          <Heading className="reveal font-display text-4xl md:text-5xl lg:text-6xl font-light text-sand-100 mb-6" style={reveal(0.1, { y: 30 })}>
-            Get cited by
-            <br />
-            <span className="text-gradient-gold font-medium">AI search</span>
+          {Heading === "h1" && (
+            <div className="reveal inline-flex items-center gap-3 mb-6">
+              <span className="h-px w-12 bg-gold-700" />
+              <span className="font-body text-xs tracking-[0.3em] uppercase text-gold-500">Pricing</span>
+              <span className="h-px w-12 bg-gold-700" />
+            </div>
+          )}
+          <Heading className={Heading === "h1" ? "reveal font-display text-4xl md:text-5xl lg:text-6xl font-light text-sand-100 mb-6" : "reveal home-heading mb-5"} style={reveal(0.1, { y: 30 })}>
+            {Heading === "h1" ? <>Get cited by<br /><span className="text-gradient-gold font-medium">AI search</span></> : freeCourse ? "Start learning for free" : "Choose your plan"}
           </Heading>
           <p className="reveal font-body text-base md:text-lg text-sand-400 max-w-xl mx-auto font-light leading-relaxed" style={reveal(0.2)}>
             {freeCourse

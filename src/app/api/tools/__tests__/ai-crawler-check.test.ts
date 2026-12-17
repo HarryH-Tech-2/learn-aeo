@@ -31,6 +31,15 @@ describe("POST /api/tools/ai-crawler-check", () => {
     expect(safeFetchText).not.toHaveBeenCalled();
   });
 
+  it("evaluates the specific audited page on its own origin without proposing site-wide changes", async () => {
+    safeFetchText.mockResolvedValue({ ok: true, status: 200, text: "User-agent: *\nDisallow: /drafts/", truncated: false });
+    const res = await post({ domain: "http://example.com/drafts/one", checkPage: true });
+    expect(safeFetchText).toHaveBeenCalledWith("http://example.com/robots.txt");
+    const body = await res.json();
+    expect(body.crawlers[0].allowed).toBe(false);
+    expect(body.fixes).toBe("");
+  });
+
   it("422s when the domain resolves somewhere private", async () => {
     safeFetchText.mockResolvedValue({ ok: false, error: "blocked" });
     expect((await post({ domain: "internal.example.com" })).status).toBe(422);

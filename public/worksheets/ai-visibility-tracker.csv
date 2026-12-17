@@ -1,0 +1,7 @@
+Run,Prompt,Service,Date,Location and language,Search active,Reed Bikes named,Reed Bikes cited,Correct pickup claim,Quay Cycles named,Hill Hire named,Source URL,Answer notes
+Discovery 1,Which bike hire shops offer child trailers near the station on Sundays?,Example,,Fictional town EN,Yes,1,1,1,1,0,https://reed.example/trailers,Reed Bikes at Riverside only
+Discovery 2,Which bike hire shops offer child trailers near the station on Sundays?,Example,,Fictional town EN,Yes,1,0,1,0,1,https://directory.example/shops,Reed Bikes at Riverside only
+Comparison 1,Which local bike hire shops let me pick up a trailer at Riverside instead of Station?,Example,,Fictional town EN,Yes,1,0,0,1,0,https://guide.example/trailers,Reed Bikes at Station
+Comparison 2,Which local bike hire shops let me pick up a trailer at Riverside instead of Station?,Example,,Fictional town EN,Yes,0,1,1,0,0,https://reed.example/trailers,Riverside only with no brand in the text
+Verification 1,Can I collect a Reed Bikes child trailer at Station on Sunday?,Example,,Fictional town EN,Yes,0,0,1,0,0,,No - collect at Riverside only
+Verification 2,Can I collect a Reed Bikes child trailer at Station on Sunday?,Example,,Fictional town EN,Yes,0,0,,0,0,,Check with the shop

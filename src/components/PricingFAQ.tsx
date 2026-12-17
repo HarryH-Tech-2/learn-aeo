@@ -4,8 +4,7 @@
  * The pricing page's FAQ, with FAQPage schema. Prices are read from src/lib/plans.ts (formatPlanPrice), never
  * typed here, so they always match the cards and Stripe.
  */
-import { useState } from "react";
-import { reveal } from "@/components/reveal";
+import FaqList from "@/components/FaqList";
 import { useFreeCourseGuest } from "@/components/useFreeCourseGuest";
 import { PLANS, formatPlanPrice } from "@/lib/plans";
 import { LESSON_CATALOG } from "@/lib/lesson-catalog";
@@ -66,45 +65,14 @@ const PAID_ONLY = new Set(["Is Lifetime really a one-time payment?", "How does t
 const FREE_FAQ = { question: "Is the course really free?", answer: "For you, the whole course is free: make an account and every live lesson, and the certificate when you finish, open on it, with nothing to pay." };
 
 export default function PricingFAQ() {
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
   const freeGuest = useFreeCourseGuest();
   const shown = freeGuest ? [FREE_FAQ, ...faqs.filter((f) => !PAID_ONLY.has(f.question))] : faqs;
 
   return (
-    <div className="is-inview">
-      <h2 className="font-display text-2xl md:text-3xl font-semibold text-sand-100 mb-6 text-center">
-        Frequently Asked Questions
-      </h2>
-      <div className="space-y-3">
-        {shown.map((faq, i) => (
-          <div
-            key={i}
-            className="border border-gold-700/15 bg-obsidian-light/50 overflow-hidden"
-          >
-            <button
-              onClick={() => setOpenFaq(openFaq === i ? null : i)}
-              className="w-full flex items-center justify-between p-5 text-left group"
-            >
-              <span className="font-body text-base font-medium text-sand-200 group-hover:text-gold-400 transition-colors pr-4">
-                {faq.question}
-              </span>
-              <span className={`flex-shrink-0 text-gold-600 text-lg transition-transform duration-200 ${openFaq === i ? "rotate-45" : ""}`}>
-                +
-              </span>
-            </button>
-            {openFaq === i && (
-              <div className="reveal" style={reveal(0, { y: -6, dur: 0.3 })}>
-                <div className="px-5 pb-5 pt-0">
-                  <p className="font-body text-base text-sand-400 font-light leading-relaxed">
-                    {faq.answer}
-                  </p>
-                </div>
-              </div>
-            )}
-          </div>
-        ))}
-      </div>
+    <section id="faq">
+      <h2 className="faq-heading">Frequently asked questions</h2>
+      <FaqList items={shown} />
       <JsonLd data={faqSchema(faqs, absoluteUrl("/pricing"))} />
-    </div>
+    </section>
   );
 }

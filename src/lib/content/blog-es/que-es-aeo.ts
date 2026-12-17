@@ -57,9 +57,9 @@ Si ya haces SEO, conoces la mayor parte de la base. La diferencia está en el re
 
 No. AEO es una etiqueta de la industria, no un estándar, y cada proveedor o agencia la usa de forma un poco distinta. También verás [GEO](/glossary/geo) (optimización para motores generativos), [LLMO](/glossary/llmo) (*large language model optimization*) y AIO para ideas que se superponen; el glosario de Conductor describe el LLMO como "esencialmente sinónimo de Generative Engine Optimization (GEO)" (traducción propia).
 
-Los buscadores, en general, ni siquiera usan el término. La documentación de Google habla de "funciones de IA" en la Búsqueda. Microsoft usa varias etiquetas a la vez. Una publicación de Microsoft Advertising de octubre de 2025 dice: "Ya sea que lo llames GEO, AIO o SEO, hay algo que no ha cambiado: la visibilidad lo es todo".
+Los buscadores, en general, ni siquiera usan el término. La [documentación de Google](https://developers.google.com/search/docs/appearance/ai-features) habla de "funciones de IA" en la Búsqueda. Microsoft usa varias etiquetas a la vez. Una publicación de Microsoft Advertising de octubre de 2025 dice: "Ya sea que lo llames GEO, AIO o SEO, hay algo que no ha cambiado: la visibilidad lo es todo".
 
-La única definición formal viene de la investigación. El artículo de 2023 "GEO: Generative Engine Optimization", de Aggarwal et al. (aceptado en KDD 2024), presenta su método como "el primer paradigma novedoso para ayudar a los creadores de contenido a mejorar la visibilidad de su contenido en las respuestas de los motores generativos". Eso define GEO para los experimentos del artículo. No es una definición de AEO, y nadie puede reclamar una.
+La única definición formal viene de la investigación. El artículo de 2023 "[GEO: Generative Engine Optimization](https://arxiv.org/abs/2311.09735)", de Aggarwal et al. (aceptado en KDD 2024), presenta su método como "el primer paradigma novedoso para ayudar a los creadores de contenido a mejorar la visibilidad de su contenido en las respuestas de los motores generativos". Eso define GEO para los experimentos del artículo. No es una definición de AEO, y nadie puede reclamar una.
 
 Así que, cuando alguien te diga lo que "es" el AEO, tómalo como su definición de trabajo. La nuestra está al inicio de esta página.
 
@@ -148,7 +148,7 @@ Empieza por las revisiones que podrían dejarte fuera por completo:
 
 - Confirma que tus páginas clave estén indexadas y puedan mostrar un fragmento en Google.
 - Verifica que tu robots.txt no bloquee a los rastreadores de búsqueda con IA por los que quieres que te citen.
-- Elige diez preguntas que hacen tus compradores y revisa qué páginas cita hoy cada motor para ellas.
+- Elige [diez preguntas que hacen tus compradores](/aeo-for-b2b) y revisa qué páginas cita hoy cada motor para ellas.
 - Reescribe el inicio de tus páginas más importantes para que la respuesta vaya primero y se sostenga por sí sola.
 
 Después decide hasta dónde quieres llegar. Si estás comparando los términos, nuestro artículo sobre [AEO vs SEO vs GEO](/es/blog/aeo-vs-seo-vs-geo) los pone lado a lado.`,

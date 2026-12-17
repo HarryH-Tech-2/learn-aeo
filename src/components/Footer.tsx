@@ -2,6 +2,8 @@ import Link from "next/link";
 import { SITE } from "@/lib/site";
 import BrandMark from "@/components/BrandMark";
 import FooterNewsletter from "@/components/FooterNewsletter";
+import FooterHorizon from "@/components/FooterHorizon";
+import { researchPath } from "@/lib/industry-guides";
 import { TOOLS, toolPath } from "@/lib/tools";
 import { FIRST_LESSON_PATH } from "@/lib/lesson-catalog";
 
@@ -30,6 +32,8 @@ const GROUPS = [
     title: "Learn",
     links: [
       { href: "/blog", label: "Blog" },
+      { href: "/course#industry-guides", label: "Industry guides" },
+      { href: researchPath, label: "AI citation research" },
       { href: "/glossary", label: "AEO glossary" },
       { href: "/blog/what-is-aeo", label: "What is AEO?" },
       { href: "/blog/how-to-optimize-for-aeo", label: "How to optimize for AEO" },
@@ -51,15 +55,15 @@ const GROUPS = [
 export default function Footer() {
   return (
     // Always dark, in both themes (hero-media pins the dark tokens).
-    <footer className="site-footer hero-media relative overflow-hidden">
-      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 pt-12 md:pt-14">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,24rem)_1fr] lg:gap-20 xl:gap-28">
+    <footer id="footer" className="site-footer hero-media relative overflow-hidden">
+      <div className="footer-content relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pt-12 md:pt-16">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,30%)_1fr] lg:gap-14 xl:gap-24">
           <div>
             <Link href="/" className="inline-flex items-center gap-3">
-              <BrandMark className="w-10 h-10" />
-              <span className="font-display text-3xl text-sand-100">{SITE.name}</span>
+              <BrandMark className="w-11 h-11 rounded-xl ring-1 ring-blue-300/25" />
+              <span className="text-[1.7rem] font-bold tracking-tight text-white">{SITE.name}</span>
             </Link>
-            <p className="font-body text-lg text-sand-300 mt-3 max-w-sm leading-relaxed">
+            <p className="text-base text-sand-200 mt-4 max-w-md leading-relaxed text-pretty">
               Learn how ChatGPT, Perplexity and Google AI Overviews pick their sources, and how to become one.
             </p>
             <div className="mt-6">
@@ -67,16 +71,16 @@ export default function Footer() {
             </div>
           </div>
 
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-8 md:flex md:justify-between md:gap-x-10">
+          <nav aria-label="Footer" className="columns-2 gap-x-5 md:flex md:justify-between md:gap-x-6 md:pt-2">
             {GROUPS.map((g) => (
-              <div key={g.title}>
-                <h2 className="font-display text-lg font-bold text-sand-100 mb-3">{g.title}</h2>
+              <div key={g.title} className="break-inside-avoid max-md:even:pt-8">
+                <h2 className="text-[.78rem] uppercase tracking-[.14em] font-bold text-gold-400 mb-4">{g.title}</h2>
                 <ul className="space-y-2">
                   {g.links.map((l) => (
                     <li key={l.href}>
                       <Link
                         href={l.href}
-                        className="font-body text-[1.05rem] text-sand-300 hover:text-gold-300 transition-colors"
+                        className="text-[.94rem] text-sand-200 hover:text-cyan-400 transition-colors"
                       >
                         {l.label}
                       </Link>
@@ -88,12 +92,16 @@ export default function Footer() {
           </nav>
         </div>
 
-        <div className="mt-10 md:mt-12 pb-20 md:pb-28 flex flex-wrap items-center justify-between gap-4 border-t border-gold-500/15 pt-6">
-          <p className="font-body text-base text-sand-400">
+        <div className="mt-10 flex items-center gap-2 sm:gap-5 border-t border-gold-500/20 pt-5 text-xs min-[360px]:text-sm">
+          <p className="text-sand-300 mr-auto">
             &copy; {new Date().getFullYear()} {SITE.name}
           </p>
-          <a href="#top" className="font-body text-base text-sand-300 hover:text-gold-300 transition-colors">
+          <FooterHorizon />
+          <a href="#top" className="inline-flex items-center gap-2 font-semibold text-gold-300 hover:text-cyan-400 transition-colors">
             Back to top
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M8 14V2m-5 5 5-5 5 5" />
+            </svg>
           </a>
         </div>
       </div>

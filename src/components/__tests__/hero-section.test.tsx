@@ -6,7 +6,7 @@ vi.mock("@/components/AuthModal", () => ({ useAuthModal: () => ({ openAuthModal:
 
 import { renderToStaticMarkup } from "react-dom/server";
 import HeroSection from "@/components/HeroSection";
-import { LESSON_CATALOG } from "@/lib/lesson-catalog";
+import { LESSON_CATALOG, courseParts } from "@/lib/lesson-catalog";
 
 describe("HeroSection server render", () => {
   const html = renderToStaticMarkup(<HeroSection />);
@@ -28,13 +28,33 @@ describe("HeroSection server render", () => {
     expect(html).not.toMatch(/home-hero-copy[^"]*\bhidden\b/);
   });
 
-  it("shows the mock cited answer as one labeled picture, with no canvas", () => {
+  it("keeps the globe still and offers a pause button for the four orbiting icons", () => {
+    expect(html).toContain("/hero/globe.webp");
+    expect(html).toContain("example citation");
+    expect(html.match(/class="engine-logo /g)).toHaveLength(4);
+    expect(html).toContain('aria-label="Pause icon movement"');
+    expect(html).not.toMatch(/<canvas|<video/);
+  });
+
+  it("links each part of the course in the learning path preview", () => {
+    const path = renderToStaticMarkup(<HeroSection variant="path" />);
+    for (const { number, part } of courseParts()) {
+      expect(path).toContain(`href="#part-${number}"`);
+      expect(path).toContain(part.title);
+    }
+  });
+
+  it("links the example answer to its three sources", () => {
+    const html = renderToStaticMarkup(<HeroSection variant="answer" />);
     expect(html).toContain("hero-answer");
-    expect(html).toMatch(/role="img" aria-label="An AI answer that cites three sources/);
+    expect(html).toContain('href="/glossary/brand-mention"');
+    expect(html).toContain('href="/glossary/citation"');
+    expect(html).toContain('href="/tools/share-of-voice-tracker"');
     expect(html).not.toMatch(/<canvas/);
   });
 
   it("plays a silent, decorative background clip that has a poster and is skipped for reduced motion", () => {
+    const html = renderToStaticMarkup(<HeroSection variant="answer" />);
     expect(html).toMatch(/<div class="home-hero-backdrop" aria-hidden="true"><video[^>]*\bmuted=""[^>]*\bposter="\/hero\/flow-poster\.webp"/);
     expect(html).toMatch(/<source src="\/hero\/flow\.webm"[^>]*media="\(prefers-reduced-motion: no-preference\)"/);
     expect(html).toMatch(/<source src="\/hero\/flow\.mp4"[^>]*media="\(prefers-reduced-motion: no-preference\)"/);
@@ -42,6 +62,6 @@ describe("HeroSection server render", () => {
 
   it("lists the course facts from the catalog", () => {
     expect(html).toContain(`${LESSON_CATALOG.length} lessons`);
-    expect(html).toContain("Lesson 1 is free");
+    expect(html).toContain("Start lesson 1 free");
   });
 });

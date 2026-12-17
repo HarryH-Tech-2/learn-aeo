@@ -193,10 +193,10 @@ describe("one place for JSON-LD", () => {
 });
 
 describe("SEO audit (2026-10-30)", () => {
-  it("links syllabus sections only where a signed-out crawler can follow: the free lessons", () => {
+  it("links each live syllabus section to its public lesson or preview", () => {
     for (const s of courseSchema().syllabusSections) {
       const lesson = LESSON_CATALOG.find((l) => l.title === s.name)!;
-      expect("url" in s, s.name).toBe(lesson.isFree);
+      expect(s.url).toBe(`${SITE.url}/lessons/${lesson.id}`);
     }
   });
 

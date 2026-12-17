@@ -20,7 +20,7 @@ export function ToolCard({ tool }: { tool: ToolMeta }) {
     </>
   );
   return live ? (
-    <Link href={toolPath(tool.slug)} className="card-ancient block p-6 hover:border-gold-500/40">
+    <Link href={toolPath(tool.slug)} className={`card-ancient block p-6 hover:border-gold-500/40 ${tool.slug === "aeo-website-audit" ? "sm:col-span-2 border-blue-400/50" : ""}`}>
       {inner}
     </Link>
   ) : (
@@ -34,16 +34,11 @@ export default function ToolsSection() {
     <section id="tools" className="relative py-20">
       <InView className="max-w-5xl mx-auto px-6 lg:px-8" margin="-100px">
         <div className="text-center mb-12">
-          <div className="reveal inline-flex items-center gap-3 mb-6">
-            <span className="h-px w-12 bg-gold-700" />
-            <span className="font-body text-xs tracking-[0.3em] uppercase text-gold-500">Free tools</span>
-            <span className="h-px w-12 bg-gold-700" />
-          </div>
           <h2
-            className="reveal font-display text-4xl md:text-5xl font-light text-sand-100 mb-4"
+            className="reveal home-heading mb-4"
             style={reveal(0.1, { y: 30 })}
           >
-            Check your own site <span className="text-gradient-gold font-medium">for free</span>
+            Free AEO Tools
           </h2>
           <p className="reveal font-body text-sand-400 max-w-2xl mx-auto" style={reveal(0.15)}>
             Small tools for the jobs the course teaches. No sign-in needed.
@@ -51,7 +46,7 @@ export default function ToolsSection() {
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           {TOOLS.map((tool, i) => (
-            <div key={tool.slug} className="reveal" style={reveal(0.2 + i * 0.05, { dur: 0.5 })}>
+            <div key={tool.slug} className={`reveal ${tool.slug === "aeo-website-audit" ? "sm:col-span-2" : ""}`} style={reveal(0.2 + i * 0.05, { dur: 0.5 })}>
               <ToolCard tool={tool} />
             </div>
           ))}

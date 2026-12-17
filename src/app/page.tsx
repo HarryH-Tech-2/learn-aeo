@@ -11,6 +11,8 @@ export const metadata: Metadata = pageMetadata({
   path: "/",
 });
 
-export default function Home() {
-  return <HomePage />;
+// Preview the alternatives locally without making the production homepage dynamic.
+export default async function Home({ searchParams }: { searchParams: Promise<{ hero?: string }> }) {
+  const hero = process.env.NODE_ENV === "development" ? (await searchParams).hero : undefined;
+  return <HomePage hero={hero === "answer" || hero === "path" ? hero : "globe"} />;
 }

@@ -62,7 +62,7 @@ El resto de este artículo explica cada fila y las partes que realmente cambian.
 
 El SEO es la práctica que ya conoces: lograr que las páginas sean rastreables, indexables, relevantes y confiables para que se posicionen en los resultados de búsqueda. Aquí importa porque la búsqueda con IA se construye sobre el mismo índice.
 
-La documentación de Google sobre funciones de IA dice que, para ser un enlace de apoyo en AI Overviews (los resúmenes generados por IA de Google) o en el Modo IA (AI Mode), "una página debe estar indexada y ser apta para mostrarse en la Búsqueda de Google con un fragmento" (traducción propia). Y agrega: "Las prácticas recomendadas de SEO siguen siendo relevantes para las funciones de IA de la Búsqueda de Google". Si una página falla en SEO, normalmente también queda fuera de la carrera por las respuestas de IA en Google.
+La [documentación de Google sobre funciones de IA](https://developers.google.com/search/docs/appearance/ai-features) dice que, para ser un enlace de apoyo en AI Overviews (los resúmenes generados por IA de Google) o en el Modo IA (AI Mode), "una página debe estar indexada y ser apta para mostrarse en la Búsqueda de Google con un fragmento" (traducción propia). Y agrega: "Las prácticas recomendadas de SEO siguen siendo relevantes para las funciones de IA de la Búsqueda de Google". Si una página falla en SEO, normalmente también queda fuera de la carrera por las respuestas de IA en Google.
 
 ## ¿Qué es AEO?
 
@@ -72,7 +72,7 @@ AEO no tiene una definición oficial ni un organismo de estándares que la respa
 
 ## ¿Qué es GEO?
 
-GEO, la optimización para motores generativos, tiene un origen más claro. Viene del artículo "GEO: Generative Engine Optimization" de Pranjal Aggarwal, Vishvak Murahari y colegas, publicado por primera vez en arXiv en noviembre de 2023 y aceptado en KDD 2024.
+GEO, la optimización para motores generativos, tiene un origen más claro. Viene del artículo "[GEO: Generative Engine Optimization](https://arxiv.org/abs/2311.09735)" de Pranjal Aggarwal, Vishvak Murahari y colegas, publicado por primera vez en arXiv en noviembre de 2023 y aceptado en KDD 2024.
 
 El artículo pone nombre a los sistemas que estudia: "Llamamos a estos sistemas motores generativos (GE) porque buscan información y generan respuestas multimodales" a partir de múltiples fuentes. Describe GEO como "el primer paradigma novedoso para ayudar a los creadores de contenido a mejorar la visibilidad de su contenido en las respuestas de los motores generativos".
 
@@ -131,7 +131,7 @@ Aprende el trabajo, no la sigla. Si ya sabes SEO, tienes la base. Lo que se suma
 
 Lo que no deberías hacer es perseguir trucos que se venden bajo cualquiera de estos nombres. Las políticas de spam de Google consideran spam los intentos de manipular "las respuestas de IA generativa en la Búsqueda de Google", y entre las prácticas que abarcan incluyen el encubrimiento (*cloaking*), el texto oculto y el relleno de palabras clave. De todos modos, el artículo sobre GEO encontró que el relleno de palabras clave ofrecía "poca o ninguna mejora".
 
-Llámalo AEO, GEO o simplemente SEO. El trabajo es el mismo: ser la fuente más clara y confiable para las preguntas que hacen tus compradores, y asegurarte de que todos los motores puedan llegar a ella.`,
+Llámalo AEO, GEO o simplemente SEO. El trabajo es el mismo: ser la fuente más clara y confiable para [las preguntas que hacen tus compradores](/aeo-for-b2b), y asegurarte de que todos los motores puedan llegar a ella.`,
   sources: [
     {
       title: "Optimizing your website for generative AI features on Google Search",

@@ -12,7 +12,7 @@ import { isBuyIntent } from "@/lib/checkout-return";
 // NextAuth's ?verify=true / ?error=EmailSignin round-trips, and direct links.
 export default function GetStartedContent() {
   return (
-    <Suspense>
+    <Suspense fallback={<div className="min-h-80" aria-busy="true" />}>
       <GetStartedInner />
     </Suspense>
   );
@@ -55,7 +55,7 @@ function GetStartedInner() {
   }
 
   return (
-    <div className="flex-1 flex items-center justify-center relative overflow-hidden py-16">
+    <div className="flex items-center justify-center relative min-w-0 py-4">
       {/* Background */}
       <div className="absolute inset-0 bg-gradient-to-b from-obsidian via-obsidian-light to-obsidian" />
       <div
@@ -71,7 +71,7 @@ function GetStartedInner() {
         initial={{ opacity: 0, y: 30, scale: 0.95 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        className="relative w-full max-w-md mx-6"
+        className="relative w-full max-w-md"
       >
         {/* Card border glow */}
         <div className="absolute -inset-px bg-gradient-to-b from-gold-500/20 via-transparent to-gold-500/20 blur-sm" />

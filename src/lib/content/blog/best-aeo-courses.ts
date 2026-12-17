@@ -55,19 +55,19 @@ Below are five options, in no particular order. Each description uses only what 
 
 ### Ahrefs: Answer Engine Optimization (AEO) Course
 
-Ahrefs Academy's course page lists 12 video lessons "In 5 modules", with a total length of 1h 26m. The teacher is Sam Oh, listed as "VP of Marketing at Ahrefs". The page says: "No sign-up required, and absolutely free of charge." The page also links to a 50-question exam under "Get Ahrefs certified".
+[Ahrefs Academy's course page](https://ahrefs.com/academy/aeo-course) lists 12 video lessons "In 5 modules", with a total length of 1h 26m. The teacher is Sam Oh, listed as "VP of Marketing at Ahrefs". The page says: "No sign-up required, and absolutely free of charge." The page also links to a 50-question exam under "Get Ahrefs certified".
 
 After an introductory lesson, the four named modules are How AI Search Works, AEO Strategy, AEO Execution and Measuring AEO. Lesson topics include how AI search engines work, prompt research, brand mentions, YouTube, robots.txt, [GPTBot](/glossary/gptbot) and [llms.txt](/glossary/llms-txt), and tracking AI traffic in GA4 and Ahrefs Web Analytics. The page shows no course publish or update date.
 
 ### Semrush Academy: AI Visibility Essentials with Semrush
 
-Semrush Academy's page lists 20 lessons, each with one video, running 1 to 8 minutes each. The instructor is Rita Cidre, described as "the Head of Academy at Semrush". The page says "Enroll for free" and offers a certificate after a final assessment.
+[Semrush Academy's page](https://www.semrush.com/academy/courses/ai-visibility-essentials-with-semrush/) lists 20 lessons, each with one video, running 1 to 8 minutes each. The instructor is Rita Cidre, described as "the Head of Academy at Semrush". The page says "Enroll for free" and offers a certificate after a final assessment.
 
-The lessons mix strategy, expert and walkthrough videos. Topics include traditional SEO versus AI SEO, share of voice and brand perception, prompt research, third-party [brand mentions](/glossary/brand-mention), making content easy for AI to understand and technical SEO for AI systems. Several walkthroughs use Semrush's own tools, such as its AI Visibility Toolkit and Site Audit. The page shows no course date.
+The lessons mix strategy, expert and walkthrough videos. Topics include traditional SEO versus AI SEO, [share of voice](/tools/share-of-voice-tracker) and brand perception, prompt research, third-party [brand mentions](/glossary/brand-mention), making content easy for AI to understand and technical SEO for AI systems. Several walkthroughs use Semrush's own tools, such as its AI Visibility Toolkit and Site Audit. The page shows no course date.
 
 ### Edureka on Coursera: Generative Engine Content Optimization
 
-This course is offered by Edureka on Coursera and is part of a Generative Engine Optimization ([GEO](/glossary/geo)) Specialization. The page lists it as self-paced, beginner level, and "8 hours to complete", in five modules with 17 assignments.
+This course is offered by [Edureka on Coursera](https://www.coursera.org/learn/generative-engine-content-optimization) and is part of a Generative Engine Optimization ([GEO](/glossary/geo)) Specialization. The page lists it as self-paced, beginner level, and "8 hours to complete", in five modules with 17 assignments.
 
 The modules are Content Creation Workflow with AI, On-Page Optimization for GEO (No-Code), Off-Page Authority & Distribution, a project to build an AI-optimized content asset, and a wrap-up assessment. On price, the page shows an "Enroll for free" button and says the course is "Included with Coursera Plus". Its FAQ says that to access course materials and assignments and to earn a certificate, "you'll need to purchase the Certificate experience when you enroll in a course." No price for that was shown on the page.
 

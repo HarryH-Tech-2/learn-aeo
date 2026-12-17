@@ -106,7 +106,7 @@ User-agent: GPTBot
 Disallow: /
 \`\`\`
 
-Under the robots.txt standard, RFC 9309, "Crawlers MUST use case-insensitive matching to find the group that matches the product token." If no group names the crawler, it follows your \`User-agent: *\` group. So a blanket \`Disallow: /\` under \`*\` also blocks OAI-SearchBot unless you give it its own group.
+Under the robots.txt standard, [RFC 9309](https://www.rfc-editor.org/rfc/rfc9309.html), "Crawlers MUST use case-insensitive matching to find the group that matches the product token." If no group names the crawler, it follows your \`User-agent: *\` group. So a blanket \`Disallow: /\` under \`*\` also blocks OAI-SearchBot unless you give it its own group.
 
 ### 2. Check what sits in front of robots.txt
 
@@ -114,7 +114,7 @@ RFC 9309 also says robots.txt rules "are not a form of access authorization." A 
 
 ### 3. Give the change a day, then verify
 
-Because OpenAI says robots.txt changes can take about 24 hours to apply, check your server logs for OAI-SearchBot requests after that window rather than right away. OpenAI notes that when its crawlers fetch robots.txt, it may add a "robots.txt" marker to the user-agent string, which helps you spot those requests.
+Because OpenAI says robots.txt changes can take about 24 hours to apply, [check your server logs](/tools/ai-bot-log-analyzer) for OAI-SearchBot requests after that window rather than right away. OpenAI notes that when its crawlers fetch robots.txt, it may add a "robots.txt" marker to the user-agent string, which helps you spot those requests.
 
 ### 4. Make the page worth citing
 

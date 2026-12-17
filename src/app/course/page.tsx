@@ -1,5 +1,8 @@
+import FaqList from "@/components/FaqList";
 import type { Metadata } from "next";
 import Link from "next/link";
+import LessonDiagram from "@/components/lesson/LessonDiagram";
+import IndustryLinks from "@/components/IndustryLinks";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
@@ -153,8 +156,8 @@ export default function CoursePage() {
                         Lesson {l.order}
                       </p>
                       <h4 className="font-display text-xl font-bold text-sand-100 mb-2">
-                        {l.isFree ? (
-                          <Link href={lessonPath(l.id)} className="hover:text-cyan-400 transition-colors">{l.title}</Link>
+                        {l.status === "live" ? (
+                          <Link href={lessonPath(l.id)} className="text-gold-500 underline underline-offset-4 decoration-gold-500/30 hover:decoration-current">{l.title}</Link>
                         ) : (
                           l.title
                         )}
@@ -164,9 +167,10 @@ export default function CoursePage() {
                         <span>{LEVEL_LABEL[l.level] ?? l.level}</span>
                         <span aria-hidden="true">·</span>
                         <span>{l.minutes} min</span>
-                        {l.isFree && <span className="course-free-tag">Free</span>}
+                        {l.status === "live" && <span className="course-free-tag">{l.isFree ? "Free lesson" : "Preview available"}</span>}
                       </p>
                     </div>
+                    <LessonDiagram order={l.order} compact />
                   </li>
                 ))}
               </ol>
@@ -216,6 +220,8 @@ export default function CoursePage() {
         </p>
       </section>
 
+      <IndustryLinks />
+
       {/* Author */}
       <section aria-labelledby="author" className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-center">
         <h2 id="author" className="font-display text-2xl font-bold text-sand-100 mb-4">Who writes it</h2>
@@ -227,18 +233,8 @@ export default function CoursePage() {
 
       {/* FAQ */}
       <section aria-labelledby="faq" className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <h2 id="faq" className="font-display text-3xl md:text-4xl font-bold text-sand-100 mb-8 text-center">Questions</h2>
-        <div className="space-y-3">
-          {FAQS.map((f) => (
-            <details key={f.question} className="card-ancient p-5 group">
-              <summary className="font-display text-lg font-bold text-sand-100 cursor-pointer list-none flex justify-between gap-4">
-                {f.question}
-                <span aria-hidden="true" className="text-cyan-400 transition-transform group-open:rotate-45">+</span>
-              </summary>
-              <p className="font-body text-base text-sand-300 leading-relaxed mt-3">{f.answer}</p>
-            </details>
-          ))}
-        </div>
+        <h2 id="faq" className="faq-heading">Frequently asked questions</h2>
+        <FaqList items={FAQS} />
       </section>
 
       {/* Closing CTA */}

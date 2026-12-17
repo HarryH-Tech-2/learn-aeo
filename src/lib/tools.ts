@@ -13,6 +13,13 @@ export type ToolMeta = {
 
 export const TOOLS: readonly ToolMeta[] = [
   {
+    slug: "aeo-website-audit",
+    name: "AEO Website Audit",
+    summary: "Check one page for AI search access, clear answers and structured data, then download a report with practical fixes.",
+    kind: "server",
+    status: "live",
+  },
+  {
     slug: "ai-crawler-checker",
     name: "AI Crawler Checker",
     summary: "Enter a domain to see which AI crawlers and AI user agents its robots.txt allows or blocks, with the lines to fix it.",
@@ -62,6 +69,7 @@ export function toolPath(slug: string): string {
 
 /** Further reading for each tool page: glossary terms and blog posts that explain what it checks (paths). */
 export const TOOL_RELATED: Readonly<Record<string, readonly string[]>> = {
+  "aeo-website-audit": ["/glossary/robots-txt", "/glossary/structured-data", "/blog/how-to-optimize-for-aeo"],
   "ai-crawler-checker": [
     "/glossary/robots-txt",
     "/glossary/gptbot",

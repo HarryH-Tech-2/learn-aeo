@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import GetStartedContent from "./GetStartedContent";
 import { PLANS, formatPlanPrice } from "@/lib/plans";
-import { LESSON_CATALOG, courseParts } from "@/lib/lesson-catalog";
+import { LESSON_CATALOG, lessonPath } from "@/lib/lesson-catalog";
 import { pageMetadata } from "@/lib/seo";
 
 const FIRST = LESSON_CATALOG[0];
@@ -19,37 +20,23 @@ export default function GetStartedPage() {
   return (
     <main className="grain-overlay min-h-screen flex flex-col">
       <Navbar />
-      {/* Server-rendered SEO content — visible to crawlers, visually hidden for users who see the form */}
-      <section className="sr-only" aria-hidden="false">
-        <h1>Start learning answer engine optimization: lesson 1 free</h1>
-        <p>
-          Sign in with Google or your email address and start lesson 1, {FIRST.title}, straight away. When you&apos;re
-          ready, unlock the rest of the course for a single payment of {formatPlanPrice(PLANS.lifetime, "USD")}, pay
-          {formatPlanPrice(PLANS.yearly, "USD")} a year or {formatPlanPrice(PLANS.monthly, "USD")} a month. Every plan includes every lesson, and any new ones added later.
-        </p>
-        <h2>The {LESSON_CATALOG.length} lessons</h2>
-        {courseParts().map(({ part, number, lessons }) => (
-          <div key={part.title}>
-            <h3>
-              Part {number}: {part.title}
-            </h3>
-            <ul>
-              {lessons.map((l) => (
-                <li key={l.id}>
-                  Lesson {l.order}: {l.title}
-                  {l.status === "coming-soon" ? " (coming soon)" : l.isFree ? " (free)" : ""}. {l.summary}
-                </li>
-              ))}
-            </ul>
+      <div className="mx-auto max-w-6xl w-full px-5 lg:px-8 pt-6 lg:pt-36 pb-16 grid items-center gap-8 lg:grid-cols-2">
+        <section>
+          <p className="font-semibold text-gold-500 mb-3">Free first lesson · {FIRST.minutes} minutes</p>
+          <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-sand-100">Start learning answer engine optimization</h1>
+          <p className="mt-5 text-lg text-sand-300">Already know SEO? Follow a question from search to a cited answer, then practice telling a brand mention from a citation.</p>
+          <Link className="inline-block mt-4 text-gold-500 underline underline-offset-4" href={lessonPath(FIRST.id)}>Preview lesson 1 · {FIRST.title}</Link>
+        </section>
+        <GetStartedContent />
+        <section className="lg:col-span-2 border-t border-sand-500/25 pt-6 text-sand-300">
+          <h2 className="text-xl font-bold text-sand-100">What comes after lesson 1?</h2>
+          <p className="mt-2 max-w-3xl">The full course includes {LESSON_CATALOG.length} lessons with exercises, audits and a certificate when you pass every audit. Explore the syllabus and compare current prices before choosing a plan.</p>
+          <div className="flex gap-6 mt-4 text-gold-500 underline underline-offset-4">
+            <Link href="/course#syllabus">Explore all lessons</Link>
+            <Link href="/pricing">Compare plans</Link>
           </div>
-        ))}
-        <h2>Who it is for</h2>
-        <p>
-          Marketers who know SEO basics and want their pages cited by ChatGPT, Perplexity, Google AI Overviews and other
-          AI search tools.
-        </p>
-      </section>
-      <GetStartedContent />
+        </section>
+      </div>
       <Footer />
     </main>
   );

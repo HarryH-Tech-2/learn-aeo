@@ -1,62 +1,70 @@
 "use client";
 
-import { FIRST_LESSON_PATH, LESSON_CATALOG, TOTAL_MINUTES } from "@/lib/lesson-catalog";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
-import type { CSSProperties } from "react";
+import { FIRST_LESSON_PATH, LESSON_CATALOG, TOTAL_MINUTES, courseParts } from "@/lib/lesson-catalog";
 import { trackEvent } from "@/lib/analytics";
 import { useAuthModal } from "@/components/AuthModal";
 import HeroAnswer from "@/components/home/HeroAnswer";
 import HeroBackdrop from "@/components/home/HeroBackdrop";
+import SearchGlobe from "@/components/home/SearchGlobe";
 
-/** Course facts under the buttons, all from the catalog. */
-const FACTS = [
-  `${LESSON_CATALOG.length} lessons`,
-  `About ${Math.round(TOTAL_MINUTES / 60)} hours`,
-  "Certificate on completion",
-  "Lesson 1 is free",
+export type HeroVariant = "globe" | "answer" | "path";
+
+const facts = [
+  { icon: "M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14", label: `${LESSON_CATALOG.length} lessons` },
+  { icon: "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 6v6l4 2", label: `${Math.floor(TOTAL_MINUTES / 60)}h ${TOTAL_MINUTES % 60}m` },
+  { icon: "M19 9A7 7 0 1 1 5 9a7 7 0 1 1 14 0M8 15l-1 7 5-3 5 3-1-7", label: "Certificate on completion" },
 ];
 
-/**
- * The homepage hero: a dark band in both themes (hero-media pins the dark tokens, and the navbar floats over it
- * from `lg` up). A looping abstract clip plays behind it (HeroBackdrop). Copy on the left, a mock cited AI answer
- * (HeroAnswer) on the right; stacked on small screens. The copy is plain server HTML: the headline, who the course is for, the free first lesson and the way in to the
- * curriculum never wait on JavaScript.
- */
-export default function HeroSection() {
+function Icon({ path }: { path: string }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d={path} />
+    </svg>
+  );
+}
+
+function CoursePath() {
+  return (
+    <ol className="hero-path">
+      {courseParts().map(({ number, part, lessons }) => (
+        <li key={part.title}>
+          <a href={`#part-${number}`}>
+            <span>0{number}</span>
+            <strong>{part.title}</strong>
+            <small>{lessons.reduce((total, lesson) => total + lesson.minutes, 0)} min</small>
+            <Icon path="M6 18 18 6M7 6h11v11" />
+          </a>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+export default function HeroSection({ variant = "globe" }: { variant?: HeroVariant }) {
   const { data: session } = useSession();
   const { openAuthModal } = useAuthModal();
 
   return (
-    <section className="home-hero hero-media relative overflow-hidden bg-[#04060d]">
-      <HeroBackdrop />
-
-      <div className="home-hero-grid relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className={`home-hero relative overflow-hidden ${variant === "path" ? "hero-light" : "hero-media"}`}>
+      {variant === "answer" && <HeroBackdrop />}
+      <div className="home-hero-grid home-width relative">
         <div className="home-hero-copy">
-          <p className="font-body text-xs sm:text-sm uppercase tracking-[0.2em] text-cyan-400 mb-5">
-            An AEO course for marketers who know SEO
-          </p>
-          {/* Visible at first paint (no opacity fade): Chrome ignores opacity-0 text for LCP. */}
-          <h1 className="hero-title font-display text-4xl sm:text-5xl lg:text-6xl font-light leading-[1.05] mb-6 tracking-tight">
-            <span className="text-sand-100">Learn answer engine</span>{" "}
-            <span className="text-gradient-gold font-medium">optimization</span>
+          <h1 className="hero-title">
+            {variant === "answer" ? <>How AI chooses <span>what to cite</span></>
+              : variant === "path" ? <>From SEO to <span>AI search</span></>
+              : <>Answer engine <span>optimization</span></>}
           </h1>
-
-          <p
-            className="enter-up hero-subtitle font-body text-base sm:text-lg md:text-xl max-w-xl mb-8 leading-relaxed font-normal"
-            style={{ "--enter-delay": "0.15s" } as CSSProperties}
-          >
-            See how ChatGPT, Perplexity and Google AI Overviews choose the sources they cite, then work on the pages,
-            crawler rules and passages that decide whether one of them is yours.
+          <p className="hero-subtitle">
+            {variant === "globe"
+              ? "In this course for marketers, learn how ChatGPT, Perplexity and Google AI Overviews choose sources and how to make your content easier to find, trust and cite."
+              : "Build on your SEO skills with a hands-on course in answer engine optimization. Audit your site, write citable passages and measure your visibility in AI answers."}
           </p>
-
-          <div
-            className="enter-up home-hero-actions flex flex-col sm:flex-row items-center gap-4 sm:gap-5"
-            style={{ "--enter-delay": "0.3s" } as CSSProperties}
-          >
+          <div className="home-hero-actions">
             {session ? (
               <Link href="/dashboard" className="hero-cta">
-                <span className="hero-cta-label">Continue the course</span>
+                Continue the course <Icon path="M4 12h16m-7-7 7 7-7 7" />
               </Link>
             ) : (
               <button
@@ -67,31 +75,22 @@ export default function HeroSection() {
                 }}
                 className="hero-cta"
               >
-                <span className="hero-cta-label">Start lesson 1</span>
+                Start lesson 1 free <Icon path="M4 12h16m-7-7 7 7-7 7" />
               </button>
             )}
-            <a
-              href="#lessons"
-              className="hero-cta-secondary"
-            >
-              See the curriculum
+            <a href="#lessons" className="hero-cta-secondary">
+              <Icon path="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5" />
+              View curriculum
             </a>
           </div>
-
-          <ul className="enter-up home-hero-facts" style={{ "--enter-delay": "0.45s" } as CSSProperties}>
-            {FACTS.map((f) => (
-              <li key={f}>{f}</li>
-            ))}
+          <ul className="home-hero-facts">
+            {facts.map(({ icon, label }) => <li key={label}><Icon path={icon} />{label}</li>)}
           </ul>
         </div>
-
-        <div className="enter-up home-hero-visual" style={{ "--enter-delay": "0.25s" } as CSSProperties}>
-          <HeroAnswer />
+        <div className="home-hero-visual">
+          {variant === "globe" ? <SearchGlobe /> : variant === "path" ? <CoursePath /> : <HeroAnswer />}
         </div>
       </div>
-
-      {/* The foot of the hero: an eased fade into the page background, in either theme (.home-hero-fade). */}
-      <div className="home-hero-fade" aria-hidden="true" />
     </section>
   );
 }

@@ -40,10 +40,16 @@ describe("decorative animations wait for load (SEO audit 2026-10-30)", () => {
     vi.useRealTimers();
   });
 
-  it("the stylesheet pauses the infinite decorative animations until then", () => {
+  it("waits for load and visibility before animating the globe and footer", () => {
     const css = readFileSync(join(process.cwd(), "src/styles/globals.css"), "utf8");
-    for (const sel of [".text-gradient-gold", ".card-shine::after"]) {
-      expect(css, sel).toContain(`html.js:not(.anim-ready) ${sel}`);
-    }
+    expect(css).toContain('html.anim-ready [data-orbiting="true"] .engine-logo');
+    expect(css).toContain('html.anim-ready .footer-horizon[data-moving="true"] .footer-signal');
+  });
+
+  it("keeps the page background and headings still", () => {
+    const layout = readFileSync(join(process.cwd(), "src/app/layout.tsx"), "utf8");
+    const css = readFileSync(join(process.cwd(), "src/styles/globals.css"), "utf8");
+    expect(layout).not.toContain("ParticleField");
+    expect(css).not.toMatch(/\.(?:grain-overlay::before|text-gradient-gold)\s*\{[^}]*animation\s*:/);
   });
 });

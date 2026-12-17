@@ -57,9 +57,9 @@ Se você já faz SEO, conhece quase toda a base. Muda o resultado buscado. O SEO
 
 Não. AEO é um rótulo do mercado, não um padrão, e cada fornecedor ou agência o usa de um jeito um pouco diferente. Você também vai ver [GEO](/glossary/geo) (otimização para mecanismos generativos), [LLMO](/glossary/llmo) (*large language model optimization*, otimização para grandes modelos de linguagem) e AIO usados para ideias que se sobrepõem. O glossário da Conductor chama o LLMO de "essencialmente sinônimo de Generative Engine Optimization (GEO)" (tradução nossa).
 
-Os buscadores quase não usam o termo. A documentação do Google fala em "recursos de IA" na Pesquisa. A Microsoft usa vários rótulos lado a lado. Um post do Microsoft Advertising de outubro de 2025 diz: "Seja qual for o nome, GEO, AIO ou SEO, uma coisa não mudou: visibilidade é tudo."
+Os buscadores quase não usam o termo. A [documentação do Google](https://developers.google.com/search/docs/appearance/ai-features) fala em "recursos de IA" na Pesquisa. A Microsoft usa vários rótulos lado a lado. Um post do Microsoft Advertising de outubro de 2025 diz: "Seja qual for o nome, GEO, AIO ou SEO, uma coisa não mudou: visibilidade é tudo."
 
-A única definição formal vem da pesquisa acadêmica. O artigo de 2023 "GEO: Generative Engine Optimization", de Aggarwal et al. (aceito na KDD 2024), chama seu método de "o primeiro paradigma novo para ajudar criadores de conteúdo a melhorar a visibilidade do seu conteúdo nas respostas de mecanismos generativos". Isso define o GEO para os experimentos do artigo. Não é uma definição de AEO, e ninguém pode reivindicar uma.
+A única definição formal vem da pesquisa acadêmica. O artigo de 2023 "[GEO: Generative Engine Optimization](https://arxiv.org/abs/2311.09735)", de Aggarwal et al. (aceito na KDD 2024), chama seu método de "o primeiro paradigma novo para ajudar criadores de conteúdo a melhorar a visibilidade do seu conteúdo nas respostas de mecanismos generativos". Isso define o GEO para os experimentos do artigo. Não é uma definição de AEO, e ninguém pode reivindicar uma.
 
 Então, quando alguém disser o que o AEO "é", trate como a definição de trabalho dessa pessoa. A nossa está no topo desta página.
 
@@ -148,7 +148,7 @@ Comece pelo que pode tirar você do jogo de vez:
 
 - Confirme que suas páginas principais estão indexadas e podem exibir um snippet no Google.
 - Verifique se o robots.txt não bloqueia os rastreadores de busca com IA pelos quais você quer ser citado.
-- Escolha dez perguntas que seus compradores fazem e veja quais páginas cada mecanismo cita para elas hoje.
+- Escolha [dez perguntas que seus compradores fazem](/aeo-for-b2b) e veja quais páginas cada mecanismo cita para elas hoje.
 - Reescreva a abertura das suas páginas mais importantes para que a resposta venha primeiro e se sustente sozinha.
 
 Depois, decida até onde ir. Se está comparando os termos, nosso post sobre [AEO vs SEO vs GEO](/pt/blog/aeo-vs-seo-vs-geo) coloca os três lado a lado.`,

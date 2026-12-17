@@ -57,7 +57,7 @@ Não dá para otimizar para "visibilidade em IA" de forma genérica, só para pe
 Bons lugares para encontrá-las:
 
 - **Google Search Console.** O relatório de Desempenho mostra as consultas que já fazem seu site aparecer. Consultas mais longas, em formato de pergunta, são as melhores candidatas.
-- **Bing Webmaster Tools.** O relatório AI Performance lista as consultas de embasamento (*grounding queries*), "as frases-chave que a IA usou ao recuperar o conteúdo referenciado em respostas geradas por IA" (tradução nossa).
+- **Bing Webmaster Tools.** O [relatório AI Performance](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/) lista as consultas de embasamento (*grounding queries*), "as frases-chave que a IA usou ao recuperar o conteúdo referenciado em respostas geradas por IA" (tradução nossa).
 - **Vendas e suporte.** Perguntas de ligações de vendas, chamados de suporte e avaliações, nas palavras do próprio cliente.
 
 Anote cada prompt exatamente como ele é e dê a ele um ID. Mantenha o arquivo com número de versão e, quando adicionar ou reformular um prompt, registre a data e o motivo. Um conjunto de prompts que muda o tempo todo torna sem sentido qualquer comparação posterior.
@@ -71,7 +71,7 @@ Rode cada prompt em cada mecanismo que importa para você e registre o que volta
 - Quais URLs são citadas e se alguma é sua. No ChatGPT, "selecione Fontes, quando disponível, para ver as fontes citadas e outros links relevantes".
 - Qualquer coisa que a resposta diga de errado sobre você, como um preço antigo.
 
-Rode cada prompt mais de uma vez. As respostas variam: a documentação da Microsoft sobre os modelos da OpenAI que ela hospeda diz que, "se você fizer a mesma pergunta várias vezes a um modelo de Chat Completion do Azure OpenAI, provavelmente vai receber uma resposta diferente". Uma única captura de tela é uma anedota, não uma linha de base.
+[Rode cada prompt mais de uma vez](/research/repeat-ai-citations). As respostas variam: a [documentação da Microsoft](https://learn.microsoft.com/en-us/azure/foundry-classic/openai/how-to/reproducible-output) sobre os modelos da OpenAI que ela hospeda diz que, "se você fizer a mesma pergunta várias vezes a um modelo de Chat Completion do Azure OpenAI, provavelmente vai receber uma resposta diferente". Uma única captura de tela é uma anedota, não uma linha de base.
 
 Do registro saem três números: taxa de menção, taxa de [citação](/glossary/citation) e [share of voice em IA](/glossary/ai-share-of-voice). Uma planilha resolve. Nosso [Share of Voice Tracker](/tools/share-of-voice-tracker) gratuito também: cole as respostas e ele conta menções e citações de cada marca e salva cada rodada para você comparar depois.
 

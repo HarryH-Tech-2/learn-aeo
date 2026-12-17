@@ -19,6 +19,7 @@ vi.mock("@/lib/lesson-catalog", async (importOriginal) => {
 import { absoluteUrl } from "@/lib/site";
 import { LESSON_CATALOG, lessonPath } from "@/lib/lesson-catalog";
 import { GLOSSARY } from "@/lib/glossary";
+import { guides, guideImage } from "@/lib/industry-guides";
 
 type PageModule = { metadata?: Metadata; generateMetadata?: (a: { params: Promise<Record<string, string>> }) => Promise<Metadata> };
 
@@ -35,6 +36,8 @@ const PUBLIC: [string, string, () => Promise<PageModule>][] = [
   ["/terms", "terms", () => import("@/app/terms/page")],
   ["/blog", "blog", () => import("@/app/blog/page")],
   ["/tools", "tools hub", () => import("@/app/tools/page")],
+  ["/tools/aeo-website-audit", "website audit", () => import("@/app/tools/aeo-website-audit/page")],
+  ["/research/repeat-ai-citations", "citation research", () => import("@/app/research/repeat-ai-citations/page")],
   ["/tools/ai-crawler-checker", "AI Crawler Checker", () => import("@/app/tools/ai-crawler-checker/page")],
   ["/tools/llms-txt-generator", "llms.txt Generator", () => import("@/app/tools/llms-txt-generator/page")],
   ["/tools/schema-generator", "Schema Generator", () => import("@/app/tools/schema-generator/page")],
@@ -86,6 +89,18 @@ describe("public page metadata", () => {
       const m = await mod.generateMetadata!({ params: Promise.resolve({ id: l.id }) });
       expectPublic(m, lessonPath(l.id));
       if (l.status === "coming-soon") expect((m.robots as { index: boolean }).index).toBe(false);
+    }
+  }, IMPORT_TIMEOUT);
+
+  it("each industry guide has a canonical and its own social image", async () => {
+    const mod = await import("@/app/[guide]/page");
+    expect(mod.dynamicParams).toBe(false);
+    expect(mod.generateStaticParams()).toEqual(guides.map(g => ({ guide: g.slug })));
+    for (const g of guides) {
+      const m = await mod.generateMetadata({ params: Promise.resolve({ guide: g.slug }) });
+      expectPublic(m, "/" + g.slug);
+      expect(m.openGraph?.images).toMatchObject([{ url: guideImage(g.slug), width: 1200, height: 630 }]);
+      expect(m.twitter?.images).toContain(guideImage(g.slug));
     }
   }, IMPORT_TIMEOUT);
 

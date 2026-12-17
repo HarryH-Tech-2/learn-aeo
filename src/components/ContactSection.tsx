@@ -10,7 +10,7 @@ export default function ContactSection() {
     <section id="contact" className="relative py-20">
       <InView className="max-w-5xl mx-auto px-6 lg:px-8">
         <div className="text-center mb-10">
-          <h2 className="reveal font-display text-4xl md:text-5xl font-light text-sand-100 mb-4" style={reveal(0.1, { y: 30 })}>
+          <h2 className="reveal home-heading mb-4" style={reveal(0.1, { y: 30 })}>
             Write to us
           </h2>
           <p className="reveal font-body text-sand-400 font-light max-w-xl mx-auto" style={reveal(0.2)}>

@@ -4,6 +4,7 @@ import { TOOLS, toolPath } from "@/lib/tools";
 describe("TOOLS catalog", () => {
   it("lists the tools in order, with clean unique slugs", () => {
     expect(TOOLS.map((t) => t.slug)).toEqual([
+      "aeo-website-audit",
       "ai-crawler-checker",
       "llms-txt-generator",
       "schema-generator",
@@ -16,7 +17,7 @@ describe("TOOLS catalog", () => {
   });
 
   it("marks the server-side fetchers and the client-side builders", () => {
-    expect(TOOLS.map((t) => t.kind)).toEqual(["server", "client", "client", "server", "client", "client"]);
+    expect(TOOLS.map((t) => t.kind)).toEqual(["server", "server", "client", "client", "server", "client", "client"]);
   });
 
   it("has a one-sentence summary for each tool", () => {

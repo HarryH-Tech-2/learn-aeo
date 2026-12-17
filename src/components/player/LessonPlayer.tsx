@@ -25,6 +25,7 @@ import { XP_REWARDS } from "@/lib/gamification";
 import { trackEvent } from "@/lib/analytics";
 import UpgradePanel from "@/components/lesson/UpgradePanel";
 import type { OfferData } from "@/components/OfferBanner";
+import LessonDiagram from "@/components/lesson/LessonDiagram";
 import ConceptCard from "./ConceptCard";
 import QuestionCard from "./QuestionCard";
 import ExampleDissect from "./ExampleDissect";
@@ -332,6 +333,7 @@ export default function LessonPlayer({ lesson, onXP, onAuditComplete, upgrade, n
               <h2 className={HEADING}>{lesson.title}</h2>
             </header>
             <p className={`${PROSE} text-lg text-sand-200`}>{content.intro}</p>
+            <LessonDiagram order={lesson.order} />
             <div className="space-y-3">
               <p className={`${PROSE} text-sm text-sand-300`}>
                 It comes in {content.groups.length} short parts, then a hands-on finish. You can stop after any part:

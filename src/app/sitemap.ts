@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/site";
+import { guideDate, guideImage, guides, researchPath } from "@/lib/industry-guides";
 import { blogPosts, type BlogPost } from "@/lib/blog-posts";
 import { LESSONS } from "@/lib/lessons";
 import { TOOLS, toolPath, type ToolMeta } from "@/lib/tools";
@@ -11,11 +12,8 @@ import { LOCALES, hreflangFor, translatedPostPath, translatedPosts, type Transla
 // signal. Bump a date when those pages are substantively edited.
 // Marketing and legal pages: Learn AEO copy (Plans 3–5).
 const SITE_LASTMOD = new Date("2026-11-04");
-// The home page: the hero and the course in parts.
-const HOME_LASTMOD = new Date("2026-10-30");
-// The lesson catalog and lessons 1–8 (all live).
-const LESSONS_LASTMOD = new Date("2026-10-30");
-// Tool pages go live in Plan 6; bump when one changes.
+// The illustrated syllabus, all 12 public diagrams, industry guides, research and audit.
+const DISCOVERY_UPDATE = new Date("2026-12-17");
 const TOOLS_LASTMOD = new Date("2026-10-28");
 // The glossary index. Each term page is dated by the day its sources were last checked.
 const GLOSSARY_LASTMOD = new Date("2026-10-28");
@@ -45,7 +43,7 @@ export function buildSitemap({
   const staticPages: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
-      lastModified: HOME_LASTMOD,
+      lastModified: DISCOVERY_UPDATE,
       changeFrequency: "monthly",
       priority: 1,
     },
@@ -63,7 +61,7 @@ export function buildSitemap({
     },
     {
       url: `${baseUrl}/course`,
-      lastModified: SITE_LASTMOD,
+      lastModified: DISCOVERY_UPDATE,
       changeFrequency: "monthly",
       priority: 0.9,
     },
@@ -81,7 +79,7 @@ export function buildSitemap({
     },
     {
       url: `${baseUrl}/get-started`,
-      lastModified: SITE_LASTMOD,
+      lastModified: DISCOVERY_UPDATE,
       changeFrequency: "monthly",
       priority: 0.9,
     },
@@ -123,7 +121,7 @@ export function buildSitemap({
     .filter((lesson) => lesson.status === "live")
     .map((lesson) => ({
       url: `${baseUrl}/lessons/${lesson.id}`,
-      lastModified: LESSONS_LASTMOD,
+      lastModified: lesson.updatedAt ? new Date(lesson.updatedAt) : DISCOVERY_UPDATE,
       changeFrequency: "monthly" as const,
       priority: 0.8,
     }));
@@ -133,14 +131,14 @@ export function buildSitemap({
   const toolPages: MetadataRoute.Sitemap = liveTools
     .map((t) => ({
       url: `${baseUrl}${toolPath(t.slug)}`,
-      lastModified: TOOLS_LASTMOD,
+      lastModified: t.slug === "aeo-website-audit" ? DISCOVERY_UPDATE : TOOLS_LASTMOD,
       changeFrequency: "monthly" as const,
       priority: 0.8,
     }));
 
   // The /tools hub, once there is a tool to list.
   const toolsHub: MetadataRoute.Sitemap = liveTools.length
-    ? [{ url: `${baseUrl}/tools`, lastModified: TOOLS_LASTMOD, changeFrequency: "monthly", priority: 0.8 }]
+    ? [{ url: `${baseUrl}/tools`, lastModified: DISCOVERY_UPDATE, changeFrequency: "monthly", priority: 0.8 }]
     : [];
 
   // The glossary index and one page per term (src/lib/glossary.ts).
@@ -151,7 +149,15 @@ export function buildSitemap({
       ]
     : [];
 
-  return [...staticPages, ...blogIndexPages, ...blogPages, ...lessonPages, ...toolsHub, ...toolPages, ...glossaryPages];
+  const resources = [
+    { url: baseUrl + researchPath, lastModified: DISCOVERY_UPDATE },
+    ...guides.map(g => ({
+      url: baseUrl + "/" + g.slug,
+      lastModified: new Date(guideDate),
+      images: [baseUrl + guideImage(g.slug)],
+    })),
+  ];
+  return [...staticPages, ...resources, ...blogIndexPages, ...blogPages, ...lessonPages, ...toolsHub, ...toolPages, ...glossaryPages];
 }
 
 /**

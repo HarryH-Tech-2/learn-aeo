@@ -53,7 +53,7 @@ You can't optimize for "AI visibility" in general, only for particular questions
 Good places to find them:
 
 - **Google Search Console.** The Performance report shows the queries that already bring up your site. Longer, question-shaped queries are the best candidates.
-- **Bing Webmaster Tools.** Its AI Performance report lists grounding queries, "the key phrases the AI used when retrieving content that was referenced in AI-generated answers."
+- **Bing Webmaster Tools.** Its [AI Performance report](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/) lists grounding queries, "the key phrases the AI used when retrieving content that was referenced in AI-generated answers."
 - **Sales and support.** Questions from sales calls, support tickets and reviews, in the customer's own words.
 
 Write each prompt down exactly and give it an ID. Keep the file under a version number, and when you add or reword a prompt, note the date and why. A changing prompt set makes every later comparison meaningless.
@@ -67,7 +67,7 @@ Run every prompt in each engine you care about and log what comes back. For each
 - Which URLs are cited, and whether any are yours. In ChatGPT, "Select Sources, when available, to view cited sources and other relevant links."
 - Anything the answer gets wrong about you, such as an old price.
 
-Run each prompt more than once. Answers vary: Microsoft's documentation for the OpenAI models it hosts says that "if you ask an Azure OpenAI Chat Completion model the same question multiple times you're likely to get a different response." A single screenshot is an anecdote, not a baseline.
+[Run each prompt more than once](/research/repeat-ai-citations). Answers vary: [Microsoft's documentation](https://learn.microsoft.com/en-us/azure/foundry-classic/openai/how-to/reproducible-output) for the OpenAI models it hosts says that "if you ask an Azure OpenAI Chat Completion model the same question multiple times you're likely to get a different response." A single screenshot is an anecdote, not a baseline.
 
 From the log you get three numbers: mention rate, [citation](/glossary/citation) rate and [AI share of voice](/glossary/ai-share-of-voice). A spreadsheet works. So does our free [Share of Voice Tracker](/tools/share-of-voice-tracker): paste in the answers and it counts mentions and citations for each brand and saves each run so you can compare later.
 
@@ -135,7 +135,7 @@ Some popular tactics don't belong on the list. Google says "You don't need to cr
 
 Be wary, too, of anyone who promises citations. No one controls what an AI engine writes. What you control is whether the engines can reach your pages, whether those pages answer clearly, what others say about you, and whether you measure it honestly.
 
-If you'd like to work through this process with exercises and a full audit of your own site, that's what the [Learn AEO course](/course) is for.`,
+To try the process on one URL, use the [AEO audit checklist and worked example](/blog/aeo-audit-checklist). For exercises and a full audit of your own site, follow the [Learn AEO course](/course).`,
   sources: [
     {
       title: "AI features and your website",
