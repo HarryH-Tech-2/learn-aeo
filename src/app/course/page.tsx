@@ -19,7 +19,7 @@ import { AUTHOR } from "@/lib/author";
 export const metadata: Metadata = pageMetadata({
   title: "AEO course: answer engine optimization training",
   description:
-    `An online AEO course for marketers who know SEO: ${LESSON_CATALOG.length} hands-on lessons on how AI search picks sources, citable writing, schema and measurement.`,
+    `Online AEO course for marketers who know SEO: ${LESSON_CATALOG.length} hands-on lessons on how AI search picks sources, schema and measurement. Certificate included.`,
   path: "/course",
 });
 
@@ -51,7 +51,30 @@ const HOW = [
   { step: "Audit", body: "Each lesson ends with an audit that tests what you learned. Pass every audit to earn your certificate." },
 ];
 
+/** "$100 as one payment, $60 per year or $10 per month", from the plan catalog. */
+const PRICE_LIST = (() => {
+  const parts = PLAN_IDS.map((id) => {
+    const p = PLANS[id];
+    return `${formatPlanPrice(p, "USD")} ${p.mode === "payment" ? "as one payment" : planPeriodLabel(p)}`;
+  });
+  return parts.length > 1 ? `${parts.slice(0, -1).join(", ")} or ${parts[parts.length - 1]}` : parts[0];
+})();
+
 const FAQS = [
+  {
+    question: "How much does the AEO course cost?",
+    answer: `Lesson 1 is free. Full access is ${PRICE_LIST}. Every plan unlocks all ${LESSON_CATALOG.length} lessons and the certificate.`,
+  },
+  {
+    question: "Do I get an AEO certification?",
+    answer:
+      "Yes. Pass the audit at the end of every lesson and you can download a certificate with your name and a public link anyone can use to verify it.",
+  },
+  {
+    question: "Does it cover GEO as well as AEO?",
+    answer:
+      "Yes. Generative engine optimization (GEO) and answer engine optimization (AEO) are two labels for mostly the same work: getting your pages used and cited by AI search tools like ChatGPT, Perplexity and Google AI Overviews. The course teaches that work, whichever name you use.",
+  },
   {
     question: "Do I need to know SEO first?",
     answer:
@@ -97,13 +120,13 @@ export default function CoursePage() {
             <span aria-hidden="true">/</span>
             <span className="text-sand-400">Course</span>
           </nav>
-          <p className="font-body text-xs sm:text-sm uppercase tracking-[0.25em] text-cyan-400 mb-5">The AEO course</p>
+          <p className="font-body text-xs sm:text-sm uppercase tracking-[0.25em] text-cyan-400 mb-5">Online, self-paced, with a certificate</p>
           <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-sand-100 leading-[1.05] mb-6">
-            Get your brand into <span className="text-gradient-gold">AI answers</span>
+            The AEO course: get your brand into <span className="text-gradient-gold">AI answers</span>
           </h1>
           <p className="font-body text-lg md:text-xl text-sand-300 leading-relaxed max-w-3xl mx-auto mb-10">
-            {LESSON_CATALOG.length} interactive lessons on answer engine optimization for marketers who already know SEO: how ChatGPT,
-            Perplexity and Google AI Overviews choose their sources, and the work that makes one of them yours.
+            {LESSON_CATALOG.length} interactive lessons on answer engine optimization (AEO, also called GEO) for marketers who already
+            know SEO: how ChatGPT, Perplexity and Google AI Overviews choose their sources, and the work that makes one of them yours.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link href={FIRST_LESSON_PATH} className="btn-primary px-8 py-3.5">

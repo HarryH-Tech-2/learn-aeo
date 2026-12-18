@@ -69,6 +69,10 @@ export default function BlogContent({ posts }: { posts: BlogSummary[] }) {
               <Link href="/blog/what-is-aeo" className="text-gold-400 underline underline-offset-2 hover:text-gold-300">
                 what answer engine optimization is and how it works
               </Link>
+              . Want it step by step, with exercises and a certificate? Take the{" "}
+              <Link href="/course" className="text-gold-400 underline underline-offset-2 hover:text-gold-300">
+                AEO course
+              </Link>
               .
             </p>
           </div>

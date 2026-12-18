@@ -86,6 +86,8 @@ export default function FeaturesSection() {
         </div>
         <p className="text-sand-400 text-center mt-5">
           New to AEO? <Link href="/blog/what-is-aeo" className="text-gold-400 underline underline-offset-2">Read how answer engine optimization works</Link>
+          {" "}or{" "}
+          <Link href="/course" className="text-gold-400 underline underline-offset-2">see the full AEO course syllabus</Link>
         </p>
       </div>
     </section>

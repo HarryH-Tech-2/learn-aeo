@@ -108,13 +108,13 @@ export function toInternalPath(href: string): string {
 
 /**
  * Every post links, in its body, to the page that turns a reader into a
- * learner: the free first lesson. It was "discovered, not indexed" in Search
+ * learner: the free first lesson, plus the course page (/course) as the target for "AEO course" searches. It was "discovered, not indexed" in Search
  * Console while the posts that should link to it were indexed, so the link
  * has to sit in the prose, not the footer. It goes in after the first section (before the second `## `);
  * a post with a single section gets it at the end.
  */
 export const IN_BODY_LINKS_MD =
-  `**Try it as you read:** [take the free first lesson](${FIRST_LESSON_PATH}) and see how ChatGPT and other AI search tools choose their sources.`;
+  `**Try it as you read:** [take the free first lesson](${FIRST_LESSON_PATH}) and see how ChatGPT and other AI search tools choose their sources. It's lesson 1 of our [AEO course](/course), which ends with a certificate.`;
 
 export function withInBodyLinks(md: string, links = IN_BODY_LINKS_MD): string {
   if (md.includes(links)) return md;

@@ -81,7 +81,7 @@ There are no exercises or certificate. It suits you if you want the primary sour
 
 ### Learn AEO
 
-[Learn AEO](/course) is an online AEO course for marketers who already know SEO basics. It has twelve lessons, all live: how answer engines choose sources, making your site reachable by AI, writing citable content, structured data and entities, authority beyond your site, platform playbooks, measuring AI visibility, running an AEO program, and four advanced playbooks on products and shopping, local businesses and reviews, video and images, and fixing what AI gets wrong about your brand.
+Learn AEO is an online [AEO course](/course) for marketers who already know SEO basics. It has twelve lessons, all live: how answer engines choose sources, making your site reachable by AI, writing citable content, structured data and entities, authority beyond your site, platform playbooks, measuring AI visibility, running an AEO program, and four advanced playbooks on products and shopping, local businesses and reviews, video and images, and fixing what AI gets wrong about your brand.
 
 Each lesson is interactive, with short checks, a hands-on exercise and an audit, and each concept lists the sources it relies on with the date they were checked. Lessons are listed at 20 to 35 minutes each.
 
