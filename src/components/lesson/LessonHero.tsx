@@ -12,7 +12,7 @@ const LEVEL: Record<string, string> = { beginner: "Beginner", intermediate: "Int
 export default function LessonHero({ lesson, breadcrumb = true }: { lesson: LessonMeta; breadcrumb?: boolean }) {
   const badge = BADGE_DEFINITIONS.find((b) => b.criteria === `complete:${lesson.id}`);
   return (
-    <header className="lesson-hero mx-auto max-w-3xl mb-8">
+    <header className="lesson-hero mx-auto max-w-3xl mb-8" data-compact={lesson.order === 1}>
       <div aria-hidden="true" className="lesson-hero-glow" />
       <div className="relative flex flex-col sm:flex-row gap-5 sm:items-center">
         {badge && (

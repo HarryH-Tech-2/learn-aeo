@@ -28,10 +28,12 @@ describe("HeroSection server render", () => {
     expect(html).not.toMatch(/home-hero-copy[^"]*\bhidden\b/);
   });
 
-  it("keeps the globe still and offers a pause button for the four orbiting icons", () => {
+  it("keeps the globe still and offers a pause button for all eight orbiting icons", () => {
     expect(html).toContain("/hero/globe.webp");
     expect(html).toContain("example citation");
-    expect(html.match(/class="engine-logo /g)).toHaveLength(4);
+    expect(html.match(/class="engine-logo /g)).toHaveLength(8);
+    expect(html).toContain("Meta Muse");
+    expect(html).toContain("ChatGPT Dots");
     expect(html).toContain('aria-label="Pause icon movement"');
     expect(html).not.toMatch(/<canvas|<video/);
   });

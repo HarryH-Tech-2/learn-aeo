@@ -8,7 +8,7 @@ import { useAuthModal } from "@/components/AuthModal";
 import Navbar from "@/components/Navbar";
 import { LESSON_CATALOG } from "@/lib/lesson-catalog";
 import { fetchJson } from "@/lib/fetch-json";
-import { CERTIFICATE } from "@/lib/certificate";
+import { CERTIFICATE, fitName } from "@/lib/certificate";
 import { canExportCertificate, formatIssued, linkedInAddUrl, printedName } from "@/lib/certificate-issue";
 
 type IssuedCertificate = { code: string; name: string; issuedAt: string; url: string };
@@ -18,7 +18,7 @@ export default function CertificateContent() {
   const { openAuthModal } = useAuthModal();
   const [allCompleted, setAllCompleted] = useState<boolean | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [imageDataUrl, setImageDataUrl] = useState<string | null>(null);
+  const [image, setImage] = useState<{ url: string; name: string; record: IssuedCertificate | null } | null>(null);
   // The issued record (code, date, verification URL), from POST /api/certificate.
   const [cert, setCert] = useState<IssuedCertificate | null>(null);
   const [copied, setCopied] = useState(false);
@@ -87,7 +87,10 @@ export default function CertificateContent() {
   // What the canvas draws: the issued record's name (so the PNG matches /verify), or the typed
   // name as a preview while it is unsaved (export is blocked until it is saved).
   const drawnName = printedName(unsaved ? null : cert, userName);
-  const exportable = canExportCertificate({ cert, unsaved, imageReady: !!imageDataUrl });
+  const imageDataUrl = image?.url;
+  const exportable = canExportCertificate({
+    cert, unsaved, imageReady: image?.record === cert && image.name === drawnName,
+  });
 
   useEffect(() => {
     if (allCompleted && canvasRef.current) {
@@ -101,34 +104,28 @@ export default function CertificateContent() {
         canvas.height = img.height;
         ctx.drawImage(img, 0, 0);
 
-        // Draw the user's name centered on the template's gold name line (CERTIFICATE, shared
-        // with the dashboard preview).
         ctx.textAlign = "center";
         ctx.fillStyle = CERTIFICATE.nameColor;
-        // (a long name is set smaller until it fits the line)
-        let size = Math.round(img.width * CERTIFICATE.nameSize);
-        const maxWidth = img.width * CERTIFICATE.nameMaxWidth;
-        do {
-          ctx.font = `${size}px ${CERTIFICATE.nameFont}`;
-        } while (ctx.measureText(drawnName).width > maxWidth && --size > 12);
-        ctx.fillText(drawnName, img.width * CERTIFICATE.nameX, img.height * CERTIFICATE.nameY);
+        ctx.font = `${CERTIFICATE.nameSize}px ${CERTIFICATE.nameFont}`;
+        ctx.font = `${fitName(ctx.measureText(drawnName).width)}px ${CERTIFICATE.nameFont}`;
+        ctx.fillText(drawnName, CERTIFICATE.nameX, CERTIFICATE.nameY, CERTIFICATE.nameMaxWidth);
 
         // The issue date and verification URL, once the record exists.
         if (cert) {
-          ctx.font = `${Math.round(img.width * CERTIFICATE.metaSize)}px ${CERTIFICATE.metaFont}`;
+          ctx.font = `${CERTIFICATE.metaSize}px ${CERTIFICATE.metaFont}`;
           ctx.fillStyle = CERTIFICATE.metaColor;
-          ctx.fillText(`Issued ${formatIssued(new Date(cert.issuedAt))}`, img.width / 2, img.height * CERTIFICATE.dateY);
-          ctx.fillStyle = CERTIFICATE.urlColor;
-          ctx.fillText(`Verify: ${cert.url.replace(/^https?:\/\//, "")}`, img.width / 2, img.height * CERTIFICATE.urlY);
+          ctx.fillText(formatIssued(new Date(cert.issuedAt)), CERTIFICATE.dateX, CERTIFICATE.metaY);
+          ctx.fillText(cert.url.replace(/^https?:\/\//, ""), CERTIFICATE.urlX, CERTIFICATE.metaY, CERTIFICATE.metaMaxWidth);
         }
 
-        setImageDataUrl(canvas.toDataURL("image/png"));
+        setImage({ url: canvas.toDataURL("image/png"), name: drawnName, record: cert });
       };
       img.src = CERTIFICATE.src;
+      return () => { img.onload = null; };
     }
   }, [allCompleted, drawnName, cert]);
 
-  if (status === "loading" || allCompleted === null) {
+  if (status === "loading" || (session && allCompleted === null)) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
@@ -238,12 +235,11 @@ export default function CertificateContent() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="relative"
         >
-          <div className="absolute -inset-px bg-gradient-to-b from-gold-500/30 via-gold-500/10 to-gold-500/30 blur-sm" />
-          <div className="relative border border-gold-700/30 overflow-hidden bg-obsidian-light">
+          <div className="overflow-hidden rounded-sm bg-white shadow-xl">
             {imageDataUrl ? (
               <img
                 src={imageDataUrl}
-                alt="Learn AEO Certificate"
+                alt={`Learn AEO certificate of completion in Answer Engine Optimization for ${drawnName}`}
                 className="w-full h-auto"
               />
             ) : (

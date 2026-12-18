@@ -8,6 +8,7 @@ import BeforeAfterPredict from "./BeforeAfterPredict";
 import { FanOutExplorer, GateSimulator, Walkthrough } from "./InteractiveExamples";
 import ConfidenceCheck from "./ConfidenceCheck";
 import ConceptQuiz from "./ConceptQuiz";
+import { AnswerExperiment, SearchSequence } from "./AnswerExperiment";
 import type { Confidence } from "@/lib/concept-confidence";
 import { conceptBeats, type Beat } from "@/lib/concept-beats";
 import { BeatDots, BeatReveal, PitfallReveal } from "./BeatParts";
@@ -68,6 +69,7 @@ function Section({ title, children, tone = "plain" }: { title: string; children:
 
 type Props = {
   concept: Concept;
+  examplesFirst?: boolean;
   eyebrow?: string;
   /** The learner's own "got it / not sure" rating; the check shows only when onConfidence is given. */
   confidence?: Confidence;
@@ -81,9 +83,9 @@ type Props = {
   onShowAll?: () => void;
 };
 
-export default function ConceptCard({ concept, eyebrow, confidence, onConfidence, shown, onShowAll }: Props) {
+export default function ConceptCard({ concept, examplesFirst, eyebrow, confidence, onConfidence, shown, onShowAll }: Props) {
   const { id, term, summary, whyItMatters, example, pitfall, sources, quiz } = concept;
-  const beats = conceptBeats(concept);
+  const beats = conceptBeats(concept, examplesFirst);
   const stepped = shown !== undefined;
   const count = stepped ? Math.max(1, Math.min(shown, beats.length)) : beats.length;
 
@@ -104,16 +106,6 @@ export default function ConceptCard({ concept, eyebrow, confidence, onConfidence
   function renderBeat(beat: Beat): ReactNode {
     switch (beat.kind) {
       case "idea":
-        return (
-          <div className="space-y-7">
-            <p className="key-idea max-w-[68ch] font-sans text-lg font-semibold leading-snug text-sand-100">
-              <span className="key-idea-label">Key idea</span>
-              {summary}
-            </p>
-            {markdown(beat.markdown)}
-            {beat.why && why}
-          </div>
-        );
       case "explain":
         return beat.why ? (
           <div className="space-y-7">
@@ -126,6 +118,8 @@ export default function ConceptCard({ concept, eyebrow, confidence, onConfidence
       case "quiz":
         return quiz ? <ConceptQuiz key={quiz.id} question={quiz} conceptId={id} /> : null;
       case "example":
+        if (example?.kind === "answer") return <AnswerExperiment example={example} />;
+        if (example?.kind === "walkthrough" && examplesFirst) return <SearchSequence example={example} conceptId={id} />;
         if (example?.kind === "code") return <CodeBlock language={example.language} code={example.code} caption={example.caption} />;
         if (example?.kind === "before-after") return <BeforeAfterPredict example={example} conceptId={id} />;
         if (example?.kind === "walkthrough") return <Walkthrough example={example} conceptId={id} />;
@@ -169,6 +163,11 @@ export default function ConceptCard({ concept, eyebrow, confidence, onConfidence
           </div>
         )}
       </header>
+
+      <p className="key-idea max-w-[68ch] font-sans text-lg font-semibold leading-snug text-sand-100">
+        <span className="key-idea-label">Key idea</span>
+        {summary}
+      </p>
 
       {beats.slice(0, count).map((beat, i) => (
         <BeatReveal key={i} fresh={stepped && i > 0 && i === count - 1}>

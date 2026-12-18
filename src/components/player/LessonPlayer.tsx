@@ -26,6 +26,7 @@ import { trackEvent } from "@/lib/analytics";
 import UpgradePanel from "@/components/lesson/UpgradePanel";
 import type { OfferData } from "@/components/OfferBanner";
 import LessonDiagram from "@/components/lesson/LessonDiagram";
+import { AnswerExperiment } from "./AnswerExperiment";
 import ConceptCard from "./ConceptCard";
 import QuestionCard from "./QuestionCard";
 import ExampleDissect from "./ExampleDissect";
@@ -270,7 +271,9 @@ export default function LessonPlayer({ lesson, onXP, onAuditComplete, upgrade, n
   // the card is whole, then moves on. A card already read in this sitting opens whole when revisited.
   const [beatsShown, setBeatsShown] = useState(1);
   const [readCards, setReadCards] = useState<ReadonlySet<number>>(() => new Set());
-  const beatsTotal = step.kind === "concept" ? conceptBeats(content.groups[step.group].concepts[step.concept]).length : 0;
+  const beatsTotal = step.kind === "concept"
+    ? conceptBeats(content.groups[step.group].concepts[step.concept], content.examplesFirst).length
+    : 0;
   const moreBeats = step.kind === "concept" && !readCards.has(index) && beatsShown < beatsTotal;
   const showWholeCard = () => setBeatsShown(beatsTotal);
 
@@ -326,18 +329,19 @@ export default function LessonPlayer({ lesson, onXP, onAuditComplete, upgrade, n
       case "intro":
         return (
           <article className="space-y-6">
-            <header className="space-y-2">
-              <p className={EYEBROW}>
-                Lesson {lesson.order} · {lesson.level} · about {lesson.minutes} minutes
-              </p>
-              <h2 className={HEADING}>{lesson.title}</h2>
-            </header>
+            {!content.warmup && (
+              <header className="space-y-2">
+                <p className={EYEBROW}>
+                  Lesson {lesson.order} · {lesson.level} · about {lesson.minutes} minutes
+                </p>
+                <h2 className={HEADING}>{lesson.title}</h2>
+              </header>
+            )}
             <p className={`${PROSE} text-lg text-sand-200`}>{content.intro}</p>
-            <LessonDiagram order={lesson.order} />
+            {content.warmup ? <AnswerExperiment example={content.warmup} /> : <LessonDiagram order={lesson.order} />}
             <div className="space-y-3">
               <p className={`${PROSE} text-sm text-sand-300`}>
-                It comes in {content.groups.length} short parts, then a hands-on finish. You can stop after any part:
-                your place is saved to your account.
+                Work through {content.groups.length} short parts, then put them into practice. Your account saves your place.
               </p>
               <ol className="max-w-[68ch] space-y-1.5 font-sans text-sm text-sand-300">
                 {content.groups.map((g, i) => (
@@ -353,6 +357,12 @@ export default function LessonPlayer({ lesson, onXP, onAuditComplete, upgrade, n
                   <span>An exercise, a real-world example and a short audit</span>
                 </li>
               </ol>
+              {content.warmup && (
+                <details>
+                  <summary className={`cursor-pointer text-sm font-semibold text-cyan-400 ${FOCUS}`}>View or download the lesson diagram</summary>
+                  <LessonDiagram order={lesson.order} />
+                </details>
+              )}
             </div>
           </article>
         );
@@ -361,6 +371,7 @@ export default function LessonPlayer({ lesson, onXP, onAuditComplete, upgrade, n
         return (
           <ConceptCard
             concept={group.concepts[s.concept]}
+            examplesFirst={content.examplesFirst}
             eyebrow={`${group.title} · ${s.concept + 1} of ${group.concepts.length}`}
             confidence={confidence[group.concepts[s.concept].id]}
             onConfidence={(c) => rateConcept(group.concepts[s.concept].id, c)}

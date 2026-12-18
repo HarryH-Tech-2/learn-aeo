@@ -10,6 +10,7 @@ import { absoluteUrl } from "@/lib/site";
 import { breadcrumbSchema, courseSchema, faqSchema } from "@/lib/schema";
 import { FIRST_LESSON_PATH, LESSON_CATALOG, lessonPath } from "@/lib/lesson-catalog";
 import { CERTIFICATE } from "@/lib/certificate";
+import CertificateDetails from "@/components/CertificateDetails";
 
 // /aeo-certification: what the Learn AEO certificate is, how to earn it, and what it does and doesn't prove.
 // Searchers ask for "answer engine optimization certification"; this answers them plainly. Lesson names and counts
@@ -117,16 +118,19 @@ export default function AeoCertificationPage() {
 
       <section aria-label="The certificate" className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
         <figure>
-          <Image
-            src={CERTIFICATE.src}
-            alt="The Learn AEO certificate of completion, with space for the learner's name, the issue date and a verification link"
-            width={2000}
-            height={1414}
-            sizes="(min-width: 896px) 832px, 100vw"
-            className="w-full h-auto rounded-xl border border-gold-700/30 shadow-2xl"
-          />
+          <div className="relative overflow-hidden rounded-sm shadow-xl">
+            <Image
+              src={CERTIFICATE.src}
+              alt="Sample Learn AEO certificate of completion with the learner's name, issue date and verification link"
+              width={CERTIFICATE.width}
+              height={CERTIFICATE.height}
+              sizes="(min-width: 896px) 832px, 100vw"
+              className="w-full h-auto"
+            />
+            <CertificateDetails name="Alex Morgan" sample />
+          </div>
           <figcaption className="font-body text-sm text-sand-400 text-center mt-3">
-            The certificate, before your name, issue date and verification link are added.
+            Sample certificate. Yours will show your name, issue date and personal verification link.
           </figcaption>
         </figure>
       </section>

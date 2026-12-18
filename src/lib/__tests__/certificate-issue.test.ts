@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { LESSON_CATALOG } from "@/lib/lesson-catalog";
+import { CERTIFICATE, fitName } from "@/lib/certificate";
 import {
   CERT_CODE_PATTERN,
   allLessonsComplete,
@@ -14,6 +15,13 @@ import {
 } from "@/lib/certificate-issue";
 
 const allDone = () => LESSON_CATALOG.map((l) => ({ lessonId: l.id, completed: true }));
+
+describe("certificate layout", () => {
+  it("keeps short names at the design size and shrinks longer ones to the rule", () => {
+    expect(fitName(330)).toBe(CERTIFICATE.nameSize);
+    expect(fitName(CERTIFICATE.nameMaxWidth * 2)).toBe(CERTIFICATE.nameSize / 2);
+  });
+});
 
 describe("certificate codes", () => {
   it("makes codes that match the pattern", () => {

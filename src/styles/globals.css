@@ -1583,10 +1583,14 @@ nav .nav-wordmark {
   padding: 2.2%;
   border-radius: 26%;
 }
-.engine-chat { top: 24%; left: 20%; padding: 1.75%; }
-.engine-google { top: 27%; left: 85%; }
-.engine-perplexity { top: 73%; left: 14%; padding: 2.5%; }
-.engine-claude { top: 80%; left: 78%; }
+.engine-chat { top: 22%; left: 22%; padding: 1.75%; --phase: -60s; }
+.engine-muse { top: 11%; left: 50%; --phase: -72s; background: #f7fbff; padding: 1.5%; }
+.engine-google { top: 22%; left: 78%; --phase: -84s; }
+.engine-gemini { top: 50%; left: 89%; --phase: 0s; padding: 1.7%; }
+.engine-claude { top: 78%; left: 78%; --phase: -12s; }
+.engine-dots { top: 89%; left: 50%; --phase: -24s; padding: 1.25%; }
+.engine-perplexity { top: 78%; left: 22%; padding: 2.5%; --phase: -36s; }
+.engine-microsoft { top: 50%; left: 11%; --phase: -48s; padding: 2.65%; }
 .globe-control { display: none; }
 
 /* Counter-rotate the tiles to keep them upright. The two scales turn the
@@ -1605,13 +1609,8 @@ nav .nav-wordmark {
       top: 50%;
       left: 50%;
       backdrop-filter: none;
-      animation: engine-orbit 96s linear infinite paused;
+      animation: engine-orbit 96s linear var(--phase) infinite paused;
     }
-    /* Start a quarter turn apart, in the same quadrants as the still artwork. */
-    html.js .engine-chat { animation-delay: -60s; }
-    html.js .engine-google { animation-delay: -84s; }
-    html.js .engine-perplexity { animation-delay: -36s; }
-    html.js .engine-claude { animation-delay: -12s; }
     html.anim-ready [data-orbiting="true"] .engine-logo { animation-play-state: running; }
     html.js .globe-control {
       display: grid;
@@ -2462,6 +2461,13 @@ html:not(.light) .dash-tab-indicator {
   border-radius: 999px;
   background: radial-gradient(circle, color-mix(in srgb, var(--rt-cyan-400) 22%, transparent), transparent 65%);
   pointer-events: none;
+}
+.lesson-hero[data-compact="true"] { padding: 1.25rem; margin-bottom: 1rem; }
+.lesson-hero[data-compact="true"] h1 { font-size: clamp(1.5rem, 4vw, 2.15rem); }
+@media (max-width: 639px) {
+  .lesson-hero[data-compact="true"] .lesson-hero-badge { position: absolute; top: 0; right: 0; width: 36px; height: 36px; }
+  .lesson-hero[data-compact="true"] nav { margin-right: 42px; margin-bottom: 16px; }
+  .lesson-hero[data-compact="true"] p { font-size: .95rem; }
 }
 .lesson-hero-badge {
   width: 5.5rem;

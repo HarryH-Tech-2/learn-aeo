@@ -20,6 +20,7 @@ import BadgeShelf from "@/components/BadgeShelf";
 import { planById, PLANS } from "@/lib/plans";
 import { fetchJson } from "@/lib/fetch-json";
 import { CERTIFICATE } from "@/lib/certificate";
+import CertificateDetails from "@/components/CertificateDetails";
 
 type Progress = {
   lessons: Record<string, { started: boolean; bestScore: number | null; completed: boolean }>;
@@ -287,7 +288,6 @@ function DashboardInner() {
                   ? "border-sand-500/30 shadow-lg shadow-black/10"
                   : "border-sand-500/20"
               }`}
-              style={{ containerType: "inline-size" }}
             >
               <img
                 src={CERTIFICATE.src}
@@ -300,24 +300,7 @@ function DashboardInner() {
                 style={{ imageRendering: "auto" }}
               />
 
-              {/* Recipient name on the template's name line (CERTIFICATE, shared with the canvas
-                  render on /certificate). Sized with container-query units so it scales. */}
-              <span
-                aria-hidden="true"
-                className={`absolute whitespace-nowrap pointer-events-none select-none transition-opacity duration-500 ${
-                  allCompleted ? "opacity-100" : "opacity-60"
-                }`}
-                style={{
-                  left: `${CERTIFICATE.nameX * 100}%`,
-                  top: `${CERTIFICATE.nameY * 100}%`,
-                  transform: "translate(-50%, -100%)",
-                  fontFamily: CERTIFICATE.nameFont,
-                  fontSize: `${CERTIFICATE.nameSize * 100}cqw`,
-                  color: CERTIFICATE.nameColor,
-                }}
-              >
-                {session.user?.name || "Learner"}
-              </span>
+              <CertificateDetails name={session.user?.name || "Learner"} />
 
               {/* Locked overlay */}
               {!allCompleted && (

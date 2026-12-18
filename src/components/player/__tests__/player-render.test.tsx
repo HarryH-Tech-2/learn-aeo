@@ -273,6 +273,22 @@ describe("ConceptCard hands-on examples", () => {
 });
 
 describe("Lesson 1 content", () => {
+  it("puts an interactive example on the first screen of every lesson 1 concept", async () => {
+    const { LESSON_1 } = await import("@/lib/content/lesson-1");
+    const { AnswerExperiment } = await import("@/components/player/AnswerExperiment");
+    const intro = renderToStaticMarkup(<AnswerExperiment example={LESSON_1.warmup!} />);
+    expect(intro.match(/aria-pressed="false"/g)).toHaveLength(2);
+    expect(intro).toContain('role="status"');
+    for (const concept of LESSON_1.groups.flatMap(group => group.concepts)) {
+      const html = renderToStaticMarkup(
+        <ConceptCard concept={concept} examplesFirst={LESSON_1.examplesFirst} shown={1} />
+      );
+      expect(html, concept.id).toContain("Key idea");
+      expect(html, concept.id).toContain("<button");
+      expect(html, concept.id).not.toContain("Why it matters");
+    }
+  });
+
   it("renders every concept, question and the example without throwing", async () => {
     const { LESSON_1 } = await import("@/lib/content/lesson-1");
     const ExampleDissect = (await import("@/components/player/ExampleDissect")).default;

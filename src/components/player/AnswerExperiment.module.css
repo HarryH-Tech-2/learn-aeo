@@ -1,0 +1,117 @@
+.lab {
+  container-type: inline-size;
+  padding: clamp(14px, 3vw, 24px);
+  background: linear-gradient(145deg, #f5f9ff, #e9f1ff);
+  border: 1px solid #ccdff9;
+  border-radius: 18px;
+  font-size: .96rem;
+  line-height: 1.5;
+  color: #182f54;
+  overflow-wrap: anywhere;
+}
+.label, .answerLabel {
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #195bc5;
+}
+.title {
+  margin-top: .2rem;
+  font-size: 1.24rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -.02em;
+}
+.hint { margin-top: .4rem; color: #465e80; }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+.choice, .stage {
+  border-radius: 12px;
+  border: 1px solid #bdcfea;
+  background: white;
+  padding: 14px;
+  text-align: left;
+  box-shadow: 0 3px 7px #234b8610;
+}
+.choice { display: flex; flex-direction: column; gap: 8px; }
+.choice:hover { border-color: #6899f2; }
+.choice[aria-pressed="true"] {
+  border-color: #2465ea;
+  box-shadow: 0 0 0 1px #2465ea, 0 4px 16px #235fb21c;
+}
+.choice strong, .answerLabel { display: flex; align-items: center; gap: 8px; }
+.choice strong span {
+  background: #eaf2ff;
+  color: #1c53ae;
+  font-size: .82rem;
+  padding: 3px 8px;
+  border-radius: 7px;
+}
+.choice[aria-pressed="true"] strong span, .advance, .timeline button[data-filled="true"] {
+  background: #205eda;
+  color: white;
+}
+.wires { display: block; width: 100%; height: 29px; fill: none; stroke: #b2c9ed; }
+.wires path[data-active="true"] { stroke: #2465ea; stroke-width: 2; }
+.answer {
+  background: radial-gradient(ellipse at 10% 0%, #1a4074, #0c2042 85%);
+  color: white;
+  padding: 16px;
+  border-radius: 12px;
+}
+.answerLabel { color: #a6d8ff; letter-spacing: .06em; }
+.answer p, .stage p { margin-top: .5rem; }
+.source { display: inline-block; color: #8bf1d5; font-size: .87rem; font-weight: 600; }
+.feedback { color: #c9ddfa; font-size: .9rem; }
+.timeline {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  margin: 20px 0 16px;
+}
+.timeline::before, .timeline > span {
+  content: "";
+  background: #ccdbf4;
+  height: 3px;
+  position: absolute;
+  inset: calc(50% - 1.5px) 22px auto;
+}
+.timeline > span { background: #2465ea; transform-origin: left; }
+.timeline button {
+  z-index: 1;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  background: white;
+  border: 1px solid #bdcfea;
+  font-weight: 700;
+}
+.timeline button[aria-current] { box-shadow: 0 0 0 5px #2465ea26; }
+.stage strong { color: #1a55b7; font-size: 1.1rem; }
+.pages { display: flex; gap: 1%; margin-bottom: 12px; }
+.pages svg { flex: 1; min-width: 0; max-width: 24px; color: #c9d6e8; transform: scale(.83); }
+.pages svg[data-selected="true"] { color: #2465ea; transform: none; }
+.excerpt { white-space: pre-line; padding: 12px; border-radius: 8px; background: #edf5ff; }
+.advance { margin-top: 14px; padding: 11px 18px; border-radius: 30px; font-weight: 600; }
+.advance:hover, .timeline button:hover { box-shadow: 0 0 0 3px #2465ea33; }
+
+@container (max-width: 430px) {
+  .choices { grid-template-columns: 1fr; gap: 9px; margin-bottom: 12px; }
+  .choice { padding: 10px 12px; gap: 4px; }
+  .wires { display: none; }
+  .lab .title { font-size: 1.08rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pages svg { transition: color .32s, transform .32s; animation: reveal .3s ease-out backwards; }
+  .timeline > span { transition: transform .38s ease-out; }
+  .wires path[data-active="true"] { stroke-dasharray: 1; animation: trace .36s ease-out; }
+  .appear, .source { animation: reveal .32s ease-out backwards; }
+  .answer .appear { animation-delay: .18s; }
+  .source { animation-delay: .4s; }
+  .choice { transition: transform .18s, box-shadow .18s; }
+  .choice:active { transform: scale(.98); }
+  .timeline button[aria-current] { animation: pulse .55s ease-out; }
+}
+@keyframes trace { from { stroke-dashoffset: 1; } }
+@keyframes reveal { from { opacity: 0; transform: translateY(8px); } }
+@keyframes pulse { from { box-shadow: 0 0 0 0 #2465ea80; } }

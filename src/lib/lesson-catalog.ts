@@ -6,9 +6,10 @@ import type { LessonMeta } from "./lesson-types";
 export const LESSON_CATALOG: readonly LessonMeta[] = [
   {
     id: "how-answer-engines-choose-sources",
+    updatedAt: "2026-12-18",
     order: 1,
     title: "How answer engines choose sources",
-    summary: "See how AI answers get built, and why they are not ten blue links.",
+    summary: "Choose a source, compare AI answers and trace each citation back to the page that earned it.",
     description:
       "Follow a question from the prompt to the finished answer: retrieval, grounding and query fan-out. You will learn the difference between being cited and being mentioned, and how an AI answer differs from a results page you already know how to win.",
     level: "beginner",

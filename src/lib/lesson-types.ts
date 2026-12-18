@@ -32,7 +32,7 @@ export type BeforeAfterExample = { kind: "before-after"; before: string; after: 
 export type WalkthroughExample = {
   kind: "walkthrough";
   title: string;
-  steps: { label: string; text: string; /** Shown in a monospace box under the text. */ code?: string }[];
+  steps: { label: string; text: string; code?: string; /** Pages still in play at this stage. */ pages?: number }[];
   /** Shown once the last step is open. */
   note?: string;
 };
@@ -53,7 +53,22 @@ export type FanOutExample = {
   /** Shown once every search has been run. */
   note: string;
 };
-export type ConceptExample = CodeExample | BeforeAfterExample | WalkthroughExample | GatesExample | FanOutExample;
+/** Compare what two different inputs would do to the same answer. */
+type AnswerChoice = {
+  label: string;
+  passage: string;
+  response: string;
+  citation?: string;
+  feedback: string;
+};
+export type AnswerExample = {
+  kind: "answer";
+  question: string;
+  instruction: string;
+  choices: [AnswerChoice, AnswerChoice];
+};
+
+export type ConceptExample = CodeExample | BeforeAfterExample | WalkthroughExample | GatesExample | FanOutExample | AnswerExample;
 
 export type Concept = {
   id: string;
@@ -116,6 +131,8 @@ export type DissectExample = {
 
 export type LessonContent = {
   intro: string;
+  warmup?: AnswerExample;
+  examplesFirst?: boolean;
   outro: string;
   groups: ConceptGroup[];
   exercise: SignatureExercise;

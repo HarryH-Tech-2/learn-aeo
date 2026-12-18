@@ -134,7 +134,28 @@ const BING_COPILOT_SEARCH: Source = {
 
 export const LESSON_1: LessonContent = {
   intro:
-    "Ask an AI search tool a question and you get a single written answer, with a short list of sources attached. Before you work on getting your pages onto that list, you need to see how the list gets made.",
+    "You’re the answer engine. Which page would you cite?",
+  examplesFirst: true,
+  warmup: {
+    kind: "answer",
+    question: "Can clients approve work on Brightdesk’s free plan?",
+    instruction: "Pick a passage from this fictional site. Then try the other one.",
+    choices: [
+      {
+        label: "Homepage",
+        passage: "Bring your whole team together and make client feedback effortless.",
+        response: "I can’t tell whether approvals are available for free.",
+        feedback: "This page mentions feedback. It leaves out who can approve work and which plan includes it."
+      },
+      {
+        label: "Plan comparison",
+        passage: "Every Brightdesk plan, including Free, lets clients approve work.",
+        response: "Yes. Clients can approve work on Brightdesk’s free plan.",
+        citation: "brightdesk.example/plans",
+        feedback: "The plan and the feature appear together. The answer can cite that sentence as evidence."
+      }
+    ]
+  },
 
   outro:
     "You now have the model the rest of the course builds on: an engine retrieves pages from an index, grounds its answer in a few passages, and cites the ones it relied on. Lesson 2 is next, where you make sure the bots doing that retrieving can actually reach your site.",
@@ -150,9 +171,9 @@ export const LESSON_1: LessonContent = {
           term: "Answer engine",
           summary: "A search product that reads pages for the user and writes a response, with links to its sources.",
           explanation:
-            "A classic results page hands the user ten links and leaves the reading to them. An answer engine does the reading itself and writes a response, then attaches links to the pages it drew on.\n\nYou already know the main ones. Google's AI Overviews and AI Mode surface links alongside the AI response, and Google says AI Mode gives \"a comprehensive AI-powered response with links to supporting websites\". Microsoft says Copilot Search \"cites its sources prominently\". Perplexity says each answer \"includes numbered citations linking to the original sources\". ChatGPT search and Claude's web search work the same way: search, read, write, cite.",
+            "On a classic results page, you open the links and compare the tools yourself. An answer engine can do that comparison for you. Follow the source links to check where each claim came from.\n\nGoogle’s AI Overviews, Copilot Search, Perplexity, ChatGPT search and Claude’s web search all show supporting links. Google says a page needs to be **indexed and eligible for a search snippet** to appear as a link in AI Overviews.",
           whyItMatters:
-            "The user may never scroll a list of results. Your visibility comes down to one question: is your page among the handful of sources attached to the answer?",
+            "Three pages came up in the search above. Only two got a link that the reader could follow.",
           example: {
             "kind": "walkthrough",
             "title": "What an answer engine does with one question",
@@ -164,16 +185,19 @@ export const LESSON_1: LessonContent = {
               },
               {
                 "label": "Search",
+                "pages": 3,
                 "text": "The engine runs one or more searches against an index of the web and gets back a set of pages.",
                 "code": "brightdesk.example/features\nreviews.example/agency-project-tools\nnorthwind.example/pricing"
               },
               {
                 "label": "Read",
+                "pages": 2,
                 "text": "It reads those pages and picks out the passages that answer the question.",
                 "code": "\"Client approval is included on every Brightdesk plan.\"\n\"Northwind Planner costs less per user for teams under 20.\""
               },
               {
                 "label": "Write and cite",
+                "pages": 2,
                 "text": "It writes one response in its own words and attaches a link to each page it took a claim from.",
                 "code": "Brightdesk includes client approval on every plan [1].\nNorthwind Planner is cheaper per user for small teams [2].\n\n[1] brightdesk.example/features\n[2] reviews.example/agency-project-tools"
               }
@@ -194,13 +218,28 @@ export const LESSON_1: LessonContent = {
           whyItMatters:
             "Citations can send clicks and show that your page was trusted as evidence. Mentions shape what people think of you, but they send no traffic. Track the two separately, or you will misread your results.",
           example: {
-            kind: "code",
-            language: "text",
-            caption: "A made-up answer, for illustration",
-            code: "Q: Which project tool suits a ten-person design agency?\n\nA: Brightdesk and Northwind Planner are both common picks.\n   Brightdesk includes client approval on every plan [1].\n   Northwind Planner is cheaper per user for small teams [2].\n\nSources:\n[1] brightdesk.example/features\n[2] reviews.example/agency-project-tools",
+            kind: "answer",
+            question: "Who gets the link when the answer mentions Northwind Planner?",
+            instruction: "Switch the source behind the same claim and follow the citation.",
+            choices: [
+              {
+                label: "Independent review",
+                passage: "For ten users, Northwind Planner costs £90 per month.",
+                response: "Northwind Planner costs £90 a month for ten users.",
+                citation: "reviews.example/agency-tools",
+                feedback: "Northwind gets a mention. The review site gets the citation and the chance to earn a click."
+              },
+              {
+                label: "Northwind pricing",
+                passage: "Northwind Planner’s ten-user plan costs £90 a month.",
+                response: "Northwind Planner costs £90 a month for ten users.",
+                citation: "northwind.example/pricing",
+                feedback: "Northwind gets both the mention and the citation. The words in the answer stayed the same."
+              }
+            ]
           },
           pitfall:
-            "Counting every brand mention as a win. In the example above, Northwind Planner is named twice but never cited. The review site earned that citation.",
+            "Counting a brand name as a citation. Check the destination of the link before you count it.",
           sources: [OPENAI_WEB_SEARCH, CLAUDE_WEB_SEARCH],
         },
         {
@@ -279,10 +318,24 @@ export const LESSON_1: LessonContent = {
           whyItMatters:
             "Only retrieval can produce a citation to the current version of your page. Training influence is diffuse, slow to change and impossible to link to. OpenAI also says each robots.txt setting is \"independent of the others\", so you can opt out of training and stay in search.",
           example: {
-            kind: "code",
-            language: "text",
-            caption: "User-agent strings as published by OpenAI and Perplexity (version numbers may change)",
-            code: "# OpenAI search crawler (ChatGPT search)\nMozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36; compatible; OAI-SearchBot/1.4; +https://openai.com/searchbot\n\n# OpenAI training crawler\nMozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.4; +https://openai.com/gptbot\n\n# Perplexity search crawler\nMozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)",
+            kind: "answer",
+            question: "Can ChatGPT search use your new pricing page?",
+            instruction: "Try each crawler policy. Assume the page is indexed and answers the question.",
+            choices: [
+              {
+                label: "Allow search",
+                passage: "Allow OAI-SearchBot and block GPTBot.",
+                response: "Brightdesk Standard costs £12 per user per month when billed annually.",
+                citation: "brightdesk.example/pricing",
+                feedback: "Blocking the training crawler still leaves this page eligible for search. This is one possible answer."
+              },
+              {
+                label: "Allow training",
+                passage: "Allow GPTBot and block OAI-SearchBot.",
+                response: "I can’t confirm the new price from Brightdesk’s pricing page.",
+                feedback: "GPTBot can collect material for training. Giving it access doesn’t let the search crawler retrieve this page."
+              }
+            ]
           },
           pitfall:
             "Blocking every AI bot at once to stop training. OpenAI states that sites opted out of OAI-SearchBot \"will not be shown in ChatGPT search answers, though can still appear as navigational links\".",
@@ -308,16 +361,19 @@ export const LESSON_1: LessonContent = {
               },
               {
                 "label": "Retrieve",
+                "pages": 2,
                 "text": "The retriever searches the index and returns the passages that best match the question. Nothing has been written yet.",
                 "code": "Passage 1 (larkfieldtea.example/delivery):\n\"Larkfield Tea delivers UK orders in 2 to 4 working days.\"\n\nPassage 2 (larkfieldtea.example/returns):\n\"Unopened tea can be returned within 30 days.\""
               },
               {
                 "label": "Augment",
+                "pages": 2,
                 "text": "The retrieved passages are placed in front of the generator together with the question. This is the only route by which your page reaches the model at answer time.",
                 "code": "Context: [Passage 1] [Passage 2]\nQuestion: How long does Larkfield Tea take to deliver in the UK?"
               },
               {
                 "label": "Generate",
+                "pages": 1,
                 "text": "The generator writes the answer from that context. It used Passage 1, so Passage 1 is the one that can be cited.",
                 "code": "A: UK orders arrive in 2 to 4 working days [1].\n\n[1] larkfieldtea.example/delivery"
               }
@@ -338,10 +394,24 @@ export const LESSON_1: LessonContent = {
           whyItMatters:
             "Anthropic says Claude searches when a request depends on information that is \"current, changing, or outside its training data\". Questions about prices, policies and recent releases fit that description, so they are your best chance of being cited.",
           example: {
-            "kind": "code",
-            "language": "text",
-            "caption": "A made-up question, answered two ways",
-            "code": "Q: What does Larkfield Tea charge for UK delivery?\n\nAnswered from training only (no search):\n  Larkfield Tea charges around £3.50 for UK delivery.\n  (No sources. The figure is whatever the model last saw.)\n\nGrounded (searched first):\n  UK delivery costs £3.95, and is free on orders over £30 [1].\n\n  [1] larkfieldtea.example/delivery"
+            kind: "answer",
+            question: "What does Larkfield Tea charge for UK delivery?",
+            instruction: "Compare an answer from memory with one that uses the latest policy.",
+            choices: [
+              {
+                label: "Use memory",
+                passage: "The model learned last year’s rate of £3.50.",
+                response: "UK delivery costs around £3.50.",
+                feedback: "This figure is out of date. There’s no source here for the customer to check."
+              },
+              {
+                label: "Search first",
+                passage: "The shop now charges £3.95 and waives the fee on orders over £30.",
+                response: "UK delivery is £3.95, or free if you spend over £30.",
+                citation: "larkfieldtea.example/delivery",
+                feedback: "The current price and the exception both come from the linked page. The reader can check both claims."
+              }
+            ]
           },
           pitfall:
             "Assuming every prompt triggers a search. Broad, stable questions may be answered from training alone, with no citations for anyone to win.",
@@ -505,21 +575,25 @@ export const LESSON_1: LessonContent = {
             "steps": [
               {
                 "label": "Several searches run",
+                "pages": 20,
                 "text": "A fan-out sends several searches, and each one returns its own results.",
                 "code": "4 searches, about 5 results each"
               },
               {
                 "label": "The pool",
+                "pages": 14,
                 "text": "Some pages come back for more than one search. With the repeats removed, the engine has a pool of candidate pages that is wider than one results page.",
                 "code": "about 14 different pages"
               },
               {
                 "label": "Reading",
+                "pages": 6,
                 "text": "The model reads passages from the pool. Many repeat each other, or do not answer the question.",
                 "code": "passages from 6 pages are worth a close read"
               },
               {
                 "label": "Citations",
+                "pages": 3,
                 "text": "Only the pages the answer actually relied on are shown as sources.",
                 "code": "3 pages are cited"
               }

@@ -54,7 +54,7 @@ export function explanationChunks(markdown: string): string[] {
   return chunks;
 }
 
-export function conceptBeats(concept: Concept): Beat[] {
+export function conceptBeats(concept: Concept, examplesFirst = false): Beat[] {
   const [first = "", ...rest] = explanationChunks(concept.explanation);
   const last = rest.length;
   const beats: Beat[] = [
@@ -62,7 +62,10 @@ export function conceptBeats(concept: Concept): Beat[] {
     ...rest.map((markdown, i): Beat => ({ kind: "explain", markdown, why: i === last - 1 })),
   ];
   if (concept.quiz) beats.push({ kind: "quiz" });
-  if (concept.example) beats.push({ kind: "example" });
+  if (concept.example) {
+    if (examplesFirst) beats.unshift({ kind: "example" });
+    else beats.push({ kind: "example" });
+  }
   beats.push({ kind: "wrap" });
   return beats;
 }
