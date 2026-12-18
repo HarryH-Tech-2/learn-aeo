@@ -204,8 +204,29 @@ const PPLX_SHOPPING_PAYPAL: Source = {
 };
 
 export const LESSON_9: LessonContent = {
-  intro:
-    "People don't only ask AI assistants questions, they buy things. AI assistants now answer shopping questions with product cards, prices, review summaries and, on some platforms, a buy button. In this lesson you learn where those products come from: the markup on your pages, the feeds you send to Google, Microsoft and OpenAI, your reviews, and how accurate your prices and stock are. You'll also meet the new checkout protocols that let an assistant complete the purchase.",
+  intro: "A shopper wants the blue mug today. Check the offer before recommending it.",
+  examplesFirst: true,
+  warmup: {
+    kind: "answer",
+    activity: "Product feed",
+    question: "Can I order the blue 12 oz mug for $18?",
+    instruction: "The store lists it at $18 in stock. Compare the two feeds.",
+    choices: [
+      {
+        label: "Blue variant",
+        passage: "SKU B12 · Blue · 12 oz · $18 · In stock",
+        response: "The blue mug is listed at $18 and available to order.",
+        citation: "vale.example/mugs/blue-12",
+        feedback: "The ID, color, size, price and stock all match the product page.",
+      },
+      {
+        label: "Red variant",
+        passage: "SKU R12 · Red · 12 oz · $18 · In stock",
+        response: "I can confirm that price and stock only for the red mug.",
+        feedback: "A shared product name and price can hide a variant mismatch. Check the SKU.",
+      },
+    ],
+  },
 
   outro:
     "You now know how ChatGPT, Google's AI Mode and Gemini, Copilot and Perplexity find products, which markup makes a product page a merchant listing, which feeds to send and what they need, why a price that drifts out of date costs you, and what the checkout protocols ask of a merchant. The common thread: one accurate product record, published the same way on your page and in every feed.",
@@ -217,6 +238,15 @@ export const LESSON_9: LessonContent = {
       concepts: [
         {
           id: "c-chatgpt-products",
+          example: {
+            kind: "walkthrough",
+            title: "Read a product card like a shopper",
+            steps: [
+              { label: "Product", text: "Match the size and color in the request before comparing prices.", code: "Vale jacket · Medium · Navy" },
+              { label: "Reviews", text: "A reviewer says the sleeves run long. Keep that opinion separate from the garment measurements.", code: "Sleeve length · 34 in" },
+              { label: "Merchant", text: "Compare the same variant across stores. One costs less before shipping and more after it.", code: "Store A · $62 + $8 delivery\nStore B · $66 delivered" },
+            ],
+          },
           quiz: {"kind": "choice", "id": "cq-chatgpt-products", "prompt": "When several shops sell the same item, which of these does OpenAI list as a factor in how ChatGPT ranks the merchants?", "options": ["Whether the shop is the maker or primary seller of the item", "How much the shop spends on OpenAI partnerships", "How long the shop's product title is", "Whether the shop paid for a sponsored slot"], "answer": 0, "explanation": "OpenAI says merchants are ranked on factors like availability, price, quality and whether they are the maker or primary seller. Product results aren't ads and aren't influenced by OpenAI partnerships."},
           term: "ChatGPT product results",
           summary: "For shopping questions ChatGPT can show product cards with prices, review summaries and a list of merchants; OpenAI says these results are not ads.",
@@ -230,6 +260,12 @@ export const LESSON_9: LessonContent = {
         },
         {
           id: "c-shopping-graph",
+          example: {
+            kind: "before-after",
+            before: "Update the product photo and assume the old feed will sort itself out.",
+            after: "Update the product record in Merchant Center and compare it with the live page.",
+            note: "Both sources can supply product details. Keep the merchant record current.",
+          },
           quiz: {"kind": "blank", "id": "cq-shopping-graph", "prompt": "Complete how Google's AI shopping answers get their product facts.", "text": "Shopping answers in AI Mode combine Gemini models with the ___, which merchants feed through ___.", "answers": ["Shopping Graph", "Merchant Center"], "distractors": ["Knowledge Graph", "Search Console"], "explanation": "The Shopping Graph is Google's store of product listings, and a Merchant Center feed (including free listings) is the direct way to get your products into it."},
           term: "Google's Shopping Graph in AI Mode and Gemini",
           summary: "Google's AI shopping answers in AI Mode and the Gemini app draw on the Shopping Graph, which merchants feed through Merchant Center.",
@@ -243,6 +279,12 @@ export const LESSON_9: LessonContent = {
         },
         {
           id: "c-perplexity-copilot",
+          example: {
+            kind: "before-after",
+            before: "Assume the same feed submission covers every shopping assistant.",
+            after: "Check how each assistant receives merchant data before planning a submission.",
+            note: "Merchant programs and submission routes vary across platforms.",
+          },
           quiz: {"kind": "match", "id": "cq-perplexity-copilot", "prompt": "Match each item to what the card says about it.", "pairs": [{"term": "Perplexity's November 2025 checkout", "definition": "Powered by PayPal, with retailers as the merchant of record"},{"term": "Perplexity Merchant Program", "definition": "A free way for large retailers to share product specs"},{"term": "Microsoft Copilot", "definition": "Uses web information plus a Microsoft Merchant Center feed"}], "explanation": "Perplexity announced a free merchant program and later PayPal-powered checkout; Microsoft says Copilot draws on the web and the merchant's Microsoft Merchant Center feed."},
           term: "Perplexity and Microsoft Copilot",
           summary: "Perplexity and Copilot answer shopping questions too, drawing on the web plus merchant data: a merchant program and PayPal checkout at Perplexity, Microsoft Merchant Center feeds at Copilot.",
@@ -290,6 +332,12 @@ export const LESSON_9: LessonContent = {
       concepts: [
         {
           id: "c-snippet-vs-merchant",
+          example: {
+            kind: "before-after",
+            before: "Treat a review blog with no checkout as the seller.",
+            after: "Use the review page for product snippets and the store page for merchant listings.",
+            note: "The ability to buy on the page determines which merchant features are relevant.",
+          },
           quiz: {"kind": "choice", "id": "cq-snippet-vs-merchant", "prompt": "What does a merchant listing require that a product snippet doesn't?", "options": ["An Offer with a price greater than zero", "An editorial review of the product", "Links to other sites that sell the product", "A page where people can't buy the product"], "answer": 0, "explanation": "Merchant listings need an Offer because the merchant has to be the seller, and unlike product snippets they require a price above zero."},
           term: "Product snippet or merchant listing",
           summary: "Google has two classes of product markup: product snippets for pages that review or describe products, and merchant listings for pages where people can buy.",
@@ -322,6 +370,12 @@ export const LESSON_9: LessonContent = {
         },
         {
           id: "c-reviews-ratings",
+          example: {
+            kind: "before-after",
+            before: "Assign all reviews for the brand to its newest kettle.",
+            after: "Match reviews to the kettle’s product identifier.",
+            note: "A buyer checking a kettle needs evidence about that product.",
+          },
           quiz: {"kind": "blank", "id": "cq-reviews-ratings", "prompt": "Complete Google's advice for getting reviews matched to the right product in Merchant Center.", "text": "Reviews are matched to products mainly by identifier, so use globally unique product identifiers such as ___.", "answers": ["GTINs"], "distractors": ["page URLs", "product titles", "star ratings"], "explanation": "Merchant Center matches reviews to products mainly by identifier, and Google names GTINs as the globally unique identifiers to use."},
           term: "Reviews and ratings",
           summary: "Ratings reach AI shopping answers through page markup, Merchant Center's product ratings, feeds and reviews on other sites; identifiers decide whether they get matched to your product.",
@@ -402,6 +456,12 @@ export const LESSON_9: LessonContent = {
       concepts: [
         {
           id: "c-merchant-center-feed",
+          example: {
+            kind: "before-after",
+            before: "Keep a sale price in the feed after the sale ends.",
+            after: "Refresh the feed and verify that page, markup and checkout show the same price.",
+            note: "A stale feed can contradict an otherwise accurate product page.",
+          },
           quiz: {"kind": "choice", "id": "cq-merchant-center-feed", "prompt": "What does Google say is required to appear in the Google Shopping tab?", "options": ["Participation in Google Merchant Center", "Merchant listing markup on the page alone", "Turning on Google Business Profile", "Submitting the page in Search Console"], "answer": 0, "explanation": "Google says participation in Google Merchant Center is required to appear in the Shopping tab. Markup alone doesn't get you there."},
           term: "Google Merchant Center feeds",
           summary: "A Merchant Center feed tells Google about every product directly, including data that isn't on your pages; Google recommends using it alongside markup.",
@@ -434,6 +494,12 @@ export const LESSON_9: LessonContent = {
         },
         {
           id: "c-microsoft-merchant-center",
+          example: {
+            kind: "before-after",
+            before: "Treat a feed sent to another platform as proof Microsoft has it.",
+            after: "Check the product record and feed status in Microsoft Merchant Center.",
+            note: "Check the destination that supplies the shopping experience you’re investigating.",
+          },
           quiz: {"kind": "blank", "id": "cq-microsoft-merchant-center", "prompt": "Complete Microsoft's split between feeds and UCP.", "text": "Feeds primarily enable ___, while UCP enables ___.", "answers": ["discovery", "transactions"], "distractors": ["ranking", "advertising", "reviews"], "explanation": "Microsoft says feeds get products showing up in AI responses (discovery), while UCP handles the purchase (transactions)."},
           term: "Microsoft Merchant Center for Copilot",
           summary: "Copilot uses the web and Microsoft Merchant Center feeds for organic product results; Microsoft calls a UCP-ready feed the first step.",
@@ -447,6 +513,15 @@ export const LESSON_9: LessonContent = {
         },
         {
           id: "c-identifiers-variants",
+          example: {
+            kind: "walkthrough",
+            title: "Keep two sizes in the same product family",
+            steps: [
+              { label: "Group", text: "Use a single group for this style of trail shoe.", code: "Group · TRAIL" },
+              { label: "Size 8", text: "Give the smaller variant a stable item ID and its own availability.", code: "TRAIL-8 · In stock" },
+              { label: "Size 9", text: "Use a different ID for size 9. Its stock can change without changing the smaller shoe.", code: "TRAIL-9 · Sold out" },
+            ],
+          },
           quiz: {"kind": "choice", "id": "cq-identifiers-variants", "prompt": "One of Larkfield's teas has no GTIN. What does OpenAI's spec say to do?", "options": ["Don't invent a value to replace the missing GTIN", "Make up a 13-digit number with a valid check digit", "Reuse the GTIN of a similar product", "Put the price in the ID instead"], "answer": 0, "explanation": "OpenAI's spec says not to invent a value to replace a missing GTIN. It also says never to reuse an item ID or put price in an offer ID."},
           term: "Identifiers and variants",
           summary: "Stable IDs, real GTINs and grouped variants let every platform tell your products apart and attach the right reviews and offers to each.",
@@ -526,6 +601,15 @@ export const LESSON_9: LessonContent = {
         },
         {
           id: "c-availability",
+          example: {
+            kind: "walkthrough",
+            title: "Follow the last jacket through checkout",
+            steps: [
+              { label: "Feed", text: "At 9 a.m. the merchant reports one jacket in stock." },
+              { label: "Store", text: "At 9:05 a customer buys it. The page and markup switch to sold out." },
+              { label: "Checkout", text: "An earlier answer still offers the jacket. A fresh stock check stops the order and the merchant refreshes the feed." },
+            ],
+          },
           quiz: {"kind": "choice", "id": "cq-availability", "prompt": "When a shopper buys inside Google's AI Mode through its checkout protocol, whose job does Google say real-time inventory checks are?", "options": ["The merchant's, as merchant of record", "Google's", "The shopper's", "The feed provider's"], "answer": 0, "explanation": "Google's checkout protocol FAQ says that as the merchant of record, it is your responsibility to perform real-time inventory checks."},
           term: "Availability and stock",
           summary: "Stock status must match across feed, page and markup, and if checkout happens inside an assistant, you still check stock in real time.",
@@ -539,6 +623,12 @@ export const LESSON_9: LessonContent = {
         },
         {
           id: "c-agentic-checkout",
+          example: {
+            kind: "before-after",
+            before: "Accept the price from a saved chat when placing the order.",
+            after: "Have the merchant check current stock and price before confirming the order.",
+            note: "A conversation can outlast a promotion or the last item in stock.",
+          },
           quiz: {"kind": "choice", "id": "cq-agentic-checkout", "prompt": "Which merchants does Microsoft say are eligible for Copilot Checkout for now?", "options": ["Only English-language merchants who sell to US buyers", "Only merchants on Shopify or Etsy", "Any merchant on Google's UCP waitlist", "Only merchants selling in Europe"], "answer": 0, "explanation": "Microsoft says that for now only English-language merchants who sell to US buyers are eligible for Copilot Checkout."},
           term: "Agentic checkout protocols",
           summary: "OpenAI and Stripe's ACP, Google's UCP, Microsoft's Copilot Checkout and Perplexity's PayPal checkout let shoppers buy inside an assistant, with the merchant as merchant of record.",

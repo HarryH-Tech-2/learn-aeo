@@ -163,8 +163,29 @@ const SCHEMA_VIDEOOBJECT: Source = {
 };
 
 export const LESSON_11: LessonContent = {
-  intro:
-    "Not every answer is text: AI answers can show a video, a product photo or a still from a how-to, with a link back to whoever published it. In this lesson you learn what Google, YouTube and OpenAI actually document about pictures and video in search and AI answers, and you set up Larkfield Tea's first brewing video and product photos so they can be found, understood and credited.",
+  intro: "A viewer wants one moment in your brewing video. Help them find it.",
+  examplesFirst: true,
+  warmup: {
+    kind: "answer",
+    activity: "Video chapters",
+    question: "Where does Larkfield Tea show how to pour the water?",
+    instruction: "Try two chapter lists from the same video.",
+    choices: [
+      {
+        label: "Specific chapters",
+        passage: "0:00 Weigh the tea\n0:40 Heat the water\n1:20 Pour slowly",
+        response: "Skip to 1:20 for the pouring technique.",
+        citation: "larkfield.example/brew",
+        feedback: "A descriptive timestamp takes the viewer straight to the action.",
+      },
+      {
+        label: "Generic chapters",
+        passage: "0:00 Introduction\n0:40 Part two\n1:20 Part three",
+        response: "I can see three sections, but none tells me where to find the pour.",
+        feedback: "The timings are identical. Only the labels changed.",
+      },
+    ],
+  },
 
   outro:
     "You now know that pictures and video in AI answers run on the same documented basics as image and video search: a real watch page, fetchable files, VideoObject and key moments, a clear YouTube title, description, chapters and captions, and images in plain HTML with useful alt text and, where it fits, license metadata. None of it is a trick for one AI tool, which is exactly why it keeps working as the tools change.",
@@ -176,6 +197,15 @@ export const LESSON_11: LessonContent = {
       concepts: [
         {
           id: "c-media-ai-features",
+          example: {
+            kind: "walkthrough",
+            title: "Pair each part of a brewing guide with a useful format",
+            steps: [
+              { label: "Identify", text: "Show the shape of the tea leaves in a close-up photo with descriptive alt text." },
+              { label: "Demonstrate", text: "Film the slow pour so viewers can follow the movement." },
+              { label: "Explain", text: "Write the temperature and steeping time beside the video so people can check the numbers at a glance." },
+            ],
+          },
           quiz: {"kind": "blank", "id": "cq-media-ai-features", "prompt": "Complete what Google's AI guide says about image and video best practices.", "text": "If you're already following our image SEO best practices and video SEO documentation, you're already optimizing for ___ search.", "answers": ["generative AI"], "distractors": ["voice", "local", "paid"], "explanation": "Google says its image and video SEO guidance already covers its generative AI features, and there's no special schema.org markup to add."},
           term: "Images and video in Google's AI features",
           summary: "Google says its AI features can bring in images and video, and that its existing image and video best practices are how you optimize for that.",
@@ -189,6 +219,12 @@ export const LESSON_11: LessonContent = {
         },
         {
           id: "c-youtube-on-google",
+          example: {
+            kind: "before-after",
+            before: "Count only views on our website when assessing search visibility.",
+            after: "Check the embedded video page and the YouTube watch page separately.",
+            note: "People can find the same video through either URL.",
+          },
           quiz: {"kind": "choice", "id": "cq-youtube-on-google", "prompt": "How can you see how people find your YouTube content through Google?", "options": ["Add your channel to Search Console as a platform property", "Read Google's published figures on YouTube videos in AI Overviews", "Open the AI Overviews view in Search Console's platform report", "Add VideoObject markup to your YouTube channel page"], "answer": 0, "explanation": "Search Console platform properties show how people find your YouTube content on Google Search, Discover and News. Google doesn't publish how often YouTube appears in AI Overviews, and the guide doesn't describe an AI Overviews view."},
           term: "YouTube and embedded video on Google",
           summary: "A video embedded from YouTube can be indexed on your page and on YouTube, and Search Console can now show how your YouTube content is found on Google.",
@@ -202,6 +238,15 @@ export const LESSON_11: LessonContent = {
         },
         {
           id: "c-ai-mode-lens",
+          example: {
+            kind: "walkthrough",
+            title: "Start a search with a photo of a teapot",
+            steps: [
+              { label: "Photo", text: "A shopper photographs a glass pot with a metal basket." },
+              { label: "Identify", text: "The visible clues suggest a removable tea infuser. The maker’s mark is hidden." },
+              { label: "Search", text: "Look for matching infuser shapes and care instructions. The shape alone can’t establish the exact model." },
+            ],
+          },
           quiz: {"kind": "order", "id": "cq-ai-mode-lens", "prompt": "Put a photo search in AI Mode in order.", "items": ["You snap or upload a photo and ask a question about it", "Lens identifies each object in the image", "AI Mode issues multiple queries about the image and the objects in it", "AI Mode answers with links to dive deeper"], "explanation": "The photo starts the search, but the answer is built from ordinary searches about what's in it, which is why pages that clearly name your products matter."},
           term: "Searching with a photo: Lens in AI Mode",
           summary: "AI Mode can take a photo as the question: Lens identifies the objects, then AI Mode searches about them and answers with links.",
@@ -215,6 +260,12 @@ export const LESSON_11: LessonContent = {
         },
         {
           id: "c-assistant-images",
+          example: {
+            kind: "before-after",
+            before: "An assistant used our picture because it prefers square images.",
+            after: "The image links to our guide. We recorded the source and left the selection reason open.",
+            note: "You can verify the destination link. A single result can’t reveal a ranking rule.",
+          },
           quiz: {"kind": "choice", "id": "cq-assistant-images", "prompt": "What does OpenAI's help page document about images in ChatGPT search answers?", "options": ["You can select an image to view its source", "How ChatGPT chooses which images to show", "That images always come from the brand's own site", "That images are never shown in answers"], "answer": 0, "explanation": "OpenAI says you can select an image in a response to view its source, but it doesn't explain how images are chosen."},
           term: "Images in ChatGPT answers",
           summary: "OpenAI documents that images in a ChatGPT search answer link to their source; it doesn't document how they're chosen.",
@@ -464,6 +515,12 @@ export const LESSON_11: LessonContent = {
         },
         {
           id: "c-captions-transcripts",
+          example: {
+            kind: "before-after",
+            before: "Publish automatic captions that say “steep for fifteen minutes.”",
+            after: "Check the audio and correct both the captions and page to “steep for fifty seconds.”",
+            note: "A small transcription error can change the entire instruction.",
+          },
           quiz: {"kind": "choice", "id": "cq-captions-transcripts", "prompt": "What does YouTube say to do with automatic captions?", "options": ["Always review them and edit any parts that weren't properly transcribed", "Publish them as they are, since they're generated from the audio", "Replace them with tags", "Turn them off so they don't conflict with the title"], "answer": 0, "explanation": "YouTube warns that automatic captions might misrepresent what's said and tells you to always review and edit them. Product names are a common casualty."},
           term: "Captions and transcripts",
           summary: "Captions put the spoken words into text; review YouTube's automatic captions, and put the key points in text on your watch page too.",

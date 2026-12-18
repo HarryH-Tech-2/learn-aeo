@@ -9,7 +9,7 @@ import Navbar from "@/components/Navbar";
 import { LESSON_CATALOG } from "@/lib/lesson-catalog";
 import { fetchJson } from "@/lib/fetch-json";
 import { CERTIFICATE, fitName } from "@/lib/certificate";
-import { canExportCertificate, formatIssued, linkedInAddUrl, printedName } from "@/lib/certificate-issue";
+import { canExportCertificate, formatIssued, linkedInAddUrl, linkedInPostUrl, printedName } from "@/lib/certificate-issue";
 
 type IssuedCertificate = { code: string; name: string; issuedAt: string; url: string };
 
@@ -21,7 +21,7 @@ export default function CertificateContent() {
   const [image, setImage] = useState<{ url: string; name: string; record: IssuedCertificate | null } | null>(null);
   // The issued record (code, date, verification URL), from POST /api/certificate.
   const [cert, setCert] = useState<IssuedCertificate | null>(null);
-  const [copied, setCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState("");
 
   // The name printed is the account name. Accounts made by email link have none, so the
   // learner can type it here (saved to the account); until they do, it reads "Learner".
@@ -71,6 +71,7 @@ export default function CertificateContent() {
   // Issue (or fetch) the certificate record. The server checks every lesson is complete; the
   // name on the record follows the account, so this runs again after a name save.
   function issue() {
+    setCert(null);
     setIssueError(false);
     fetchJson<IssuedCertificate>("/api/certificate", { method: "POST" })
       .then(setCert)
@@ -89,7 +90,7 @@ export default function CertificateContent() {
   const drawnName = printedName(unsaved ? null : cert, userName);
   const imageDataUrl = image?.url;
   const exportable = canExportCertificate({
-    cert, unsaved, imageReady: image?.record === cert && image.name === drawnName,
+    cert, unsaved: unsaved || saving, imageReady: image?.record === cert && image.name === drawnName,
   });
 
   useEffect(() => {
@@ -188,20 +189,26 @@ export default function CertificateContent() {
     link.click();
   }
 
+  async function copyLink(url: string) {
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopyStatus("Link copied");
+    } catch {
+      setCopyStatus("Select the verification link above and copy it manually.");
+    }
+  }
+
   async function handleShare() {
-    if (!exportable || !imageDataUrl) return;
-    const blob = await (await fetch(imageDataUrl)).blob();
-    const file = new File([blob], "learn-aeo-certificate.png", {
-      type: "image/png",
-    });
-    if (navigator.share && navigator.canShare({ files: [file] })) {
-      navigator.share({
-        title: "My Learn AEO Certificate",
-        text: "I completed the Learn AEO course!",
-        files: [file],
-      });
-    } else {
-      handleDownload();
+    if (!exportable || !imageDataUrl || !cert) return;
+    if (!navigator.share) return copyLink(cert.url);
+    try {
+      const blob = await (await fetch(imageDataUrl)).blob();
+      const file = new File([blob], "learn-aeo-certificate.png", { type: "image/png" });
+      const data = { title: "My Learn AEO Certificate", text: "I completed the Learn AEO course!", url: cert.url };
+      const withImage = { ...data, files: [file] };
+      await navigator.share(navigator.canShare?.(withImage) ? withImage : data);
+    } catch (error) {
+      if (!(error instanceof DOMException && error.name === "AbortError")) await copyLink(cert.url);
     }
   }
 
@@ -274,7 +281,7 @@ export default function CertificateContent() {
         </form>
         {unsaved && (
           <p className="mt-3 text-center font-body text-xs text-sand-400">
-            Save the name to your account to download it: the verification page shows the saved name.
+            Save your name to download or share your certificate.
           </p>
         )}
         {saveError && (
@@ -314,32 +321,40 @@ export default function CertificateContent() {
           </button>
         </motion.div>
 
-        {cert && (
-          <div className="mt-8 text-center">
-            <p className="font-body text-xs tracking-[0.15em] uppercase text-sand-400 mb-2">Verification link</p>
+        {cert && !unsaved && !saving && (
+          <section className="mt-8 rounded-2xl border border-gold-500/30 bg-obsidian-light p-5 text-center font-body sm:p-8">
+            <h2 className="font-display text-2xl font-bold text-sand-100">Share your certificate</h2>
+            <p className="mt-2 mb-4 text-sm text-sand-300">
+              Anyone with this verification link can see your first name, last initial and issue date.
+            </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-              <a href={cert.url} className="font-body text-sm text-cyan-400 hover:text-gold-400 break-all">
+              <a href={cert.url} className="max-w-full select-all text-[0.8125rem] sm:text-sm text-cyan-400 underline underline-offset-4 [overflow-wrap:anywhere]">
                 {cert.url}
               </a>
               <button
                 type="button"
-                onClick={() => {
-                  navigator.clipboard?.writeText(cert.url).then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000); }, () => {});
-                }}
+                onClick={() => copyLink(cert.url)}
                 className="btn-secondary py-2 px-5 text-xs"
               >
-                {copied ? "Copied" : "Copy link"}
+                Copy link
               </button>
             </div>
-            <a
-              href={linkedInAddUrl(cert.code, new Date(cert.issuedAt))}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block mt-4 font-body text-sm text-sand-300 hover:text-gold-400 underline underline-offset-4"
-            >
-              Add to LinkedIn
-            </a>
-          </div>
+            <p role="status" className="mt-2 text-sm text-cyan-400">{copyStatus}</p>
+            <div className="mt-5 flex flex-col items-center justify-center gap-4 sm:flex-row">
+              <a href={linkedInPostUrl(cert.code)} target="_blank" rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#0a66c2] px-5 py-3 text-sm font-semibold text-white hover:bg-[#084e96]">
+                <span aria-hidden="true" className="rounded-sm bg-white px-1 font-bold text-[#0a66c2]">in</span>
+                Post on LinkedIn
+              </a>
+              <a href={linkedInAddUrl(cert.code, new Date(cert.issuedAt))} target="_blank" rel="noopener noreferrer"
+                className="text-sm font-semibold text-sand-200 underline underline-offset-4 hover:text-cyan-400">
+                Add to LinkedIn profile
+              </a>
+            </div>
+            <p className="mt-5 text-sm text-sand-400">
+              Answer Engine Optimization · Learn AEO · {formatIssued(new Date(cert.issuedAt))} · ID {cert.code}
+            </p>
+          </section>
         )}
       </div>
     </div>

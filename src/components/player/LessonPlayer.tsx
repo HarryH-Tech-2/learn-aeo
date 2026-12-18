@@ -339,27 +339,13 @@ export default function LessonPlayer({ lesson, onXP, onAuditComplete, upgrade, n
             )}
             <p className={`${PROSE} text-lg text-sand-200`}>{content.intro}</p>
             {content.warmup ? <AnswerExperiment example={content.warmup} /> : <LessonDiagram order={lesson.order} />}
-            <div className="space-y-3">
-              <p className={`${PROSE} text-sm text-sand-300`}>
-                Work through {content.groups.length} short parts, then put them into practice. Your account saves your place.
-              </p>
-              <ol className="max-w-[68ch] space-y-1.5 font-sans text-sm text-sand-300">
-                {content.groups.map((g, i) => (
-                  <li key={g.id} className="flex gap-3">
-                    <span className="w-14 shrink-0 font-semibold text-cyan-400">Part {i + 1}</span>
-                    <span>
-                      {g.title} <span className="text-sand-400">· {g.concepts.length} ideas and a quick check</span>
-                    </span>
-                  </li>
-                ))}
-                <li className="flex gap-3">
-                  <span className="w-14 shrink-0 font-semibold text-cyan-400">Finish</span>
-                  <span>An exercise, a real-world example and a short audit</span>
-                </li>
-              </ol>
+            <div className="flex flex-wrap items-start justify-between gap-3 border-t border-sand-500/20 pt-4 text-sm font-semibold text-cyan-400">
+              <a href="#lesson-overview" className={`hover:underline ${FOCUS}`}>
+                Lesson outline · {content.groups.length} parts ↓
+              </a>
               {content.warmup && (
-                <details>
-                  <summary className={`cursor-pointer text-sm font-semibold text-cyan-400 ${FOCUS}`}>View or download the lesson diagram</summary>
+                <details className="open:w-full">
+                  <summary className={`cursor-pointer hover:underline ${FOCUS}`}>View or download the diagram</summary>
                   <LessonDiagram order={lesson.order} />
                 </details>
               )}
@@ -458,7 +444,7 @@ export default function LessonPlayer({ lesson, onXP, onAuditComplete, upgrade, n
   const pct = Math.round(progressFraction(index, steps, within) * 100);
 
   return (
-    <div ref={topRef} className="mx-auto w-full max-w-3xl scroll-mt-24 font-sans">
+    <div ref={topRef} className="lesson-player mx-auto w-full max-w-3xl scroll-mt-24 font-sans">
       <header className="mb-5 space-y-3">
         <p className="flex flex-wrap items-baseline gap-x-2 text-sm text-sand-400">
           <span className="font-semibold text-cyan-400">Lesson {lesson.order}</span>
@@ -480,7 +466,7 @@ export default function LessonPlayer({ lesson, onXP, onAuditComplete, upgrade, n
         </div>
       </header>
 
-      <div className="rounded-2xl border border-sand-500/20 bg-obsidian-light p-5 sm:p-8 md:p-10">
+      <div className="rounded-2xl border border-sand-500/20 bg-obsidian-light p-4 sm:p-7">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={index}

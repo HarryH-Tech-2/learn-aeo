@@ -8,10 +8,17 @@ import { privateMetadata } from "@/lib/seo";
 
 // Public proof that a certificate is real: the link printed on every certificate and shared
 // on LinkedIn. It shows only first name and last initial, and is kept out of search.
-export const metadata: Metadata = privateMetadata(
-  "Certificate verification",
-  "Check a Learn AEO certificate of completion for the answer engine optimization course."
+const base = privateMetadata(
+  "Answer Engine Optimization Certificate",
+  "View the public record of course completion, including the credential ID and issue date."
 );
+
+const image = { url: "/verify/opengraph-image", width: 1200, height: 630, type: "image/png" };
+export const metadata: Metadata = {
+  ...base,
+  openGraph: { ...base.openGraph, images: [image] },
+  twitter: { ...base.twitter, images: [image.url] },
+};
 
 export default async function VerifyPage({ params }: { params: Promise<{ code: string }> }) {
   const { code } = await params;

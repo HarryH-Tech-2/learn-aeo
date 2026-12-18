@@ -170,8 +170,29 @@ const FTC_RULE_QA: Source = {
 };
 
 export const LESSON_10: LessonContent = {
-  intro:
-    "This lesson covers questions about a place: a bakery near me, a plumber open now, somewhere to eat tonight. Answers to these questions lean less on articles and more on listings: business profiles, map place cards, structured data and reviews. In this lesson you learn where each platform gets its local facts, how to make those facts consistent, and how to earn and answer reviews without breaking Google's rules or the FTC's.",
+  intro: "Someone is about to head out for breakfast. Which listing answers their question?",
+  examplesFirst: true,
+  warmup: {
+    kind: "answer",
+    activity: "Local listings",
+    question: "Is Oak Street Bakery open at 8 a.m. this Sunday?",
+    instruction: "Try each listing for the same bakery on a regular weekend.",
+    choices: [
+      {
+        label: "Chain homepage",
+        passage: "Fresh bread every day. Most stores open early.",
+        response: "The chain gives no Sunday opening time for Oak Street.",
+        feedback: "Hours can vary by branch. A chain-wide description leaves the trip uncertain.",
+      },
+      {
+        label: "Branch listing",
+        passage: "Oak Street Bakery · 14 Oak St · Sunday 7 a.m. to noon",
+        response: "Yes. The Oak Street branch opens at 7 a.m. on Sundays.",
+        citation: "oakbread.example/oak-street",
+        feedback: "The branch, day and time all match the question.",
+      },
+    ],
+  },
 
   outro:
     "You now know how Google ranks local results and where its AI features get local information, what ChatGPT documents about nearby results, how to claim and clean up your listings on Google, Apple and Bing, how to mark up each location, and how to ask for and answer reviews within the rules. Add a few local questions to your prompt set from Lesson 7, so you can see whether the fixes show up in the answers.",
@@ -183,6 +204,15 @@ export const LESSON_10: LessonContent = {
       concepts: [
         {
           id: "c-local-ranking",
+          example: {
+            kind: "walkthrough",
+            title: "Explore a search for a bike repair shop",
+            steps: [
+              { label: "Relevance", text: "A bike rental kiosk appears nearby. Its listing gives no evidence that it repairs bikes." },
+              { label: "Distance", text: "Two shops offer repairs. Moving the search location changes which shop is closer." },
+              { label: "Prominence", text: "Reviews and links can help distinguish the shops. These clues alone can’t predict their exact ranking." },
+            ],
+          },
           quiz: {"kind": "choice", "id": "cq-local-ranking", "prompt": "Which of these does Google say can't improve your local ranking?", "options": ["Requesting or paying for a better ranking", "Adding complete, detailed business information", "Earning more links and reviews", "Becoming better known (prominence)"], "answer": 0, "explanation": "Google says there's no way to request or pay for a better local ranking. Relevance, distance and prominence are what count."},
           term: "Local ranking: relevance, distance, prominence",
           summary:
@@ -197,6 +227,12 @@ export const LESSON_10: LessonContent = {
         },
         {
           id: "c-google-ai-local",
+          example: {
+            kind: "before-after",
+            before: "Put revised opening hours only in a social post.",
+            after: "Update the Business Profile and the branch’s own page with the same hours.",
+            note: "The updated information is available where customers look up the business.",
+          },
           quiz: {"kind": "choice", "id": "cq-google-ai-local", "prompt": "Which tool does Google's AI guide name for helping local businesses be visible in AI responses?", "options": ["Google Business Profiles", "A separate AI Overviews local listing", "A special local AI markup", "A paid AI Mode placement"], "answer": 0, "explanation": "Google's guide names Business Profiles (and Merchant Center for products). It doesn't describe a separate local system for AI Overviews or AI Mode."},
           term: "Local businesses in Google's AI features",
           summary:
@@ -211,6 +247,12 @@ export const LESSON_10: LessonContent = {
         },
         {
           id: "c-chatgpt-local",
+          example: {
+            kind: "before-after",
+            before: "Record “near me” results without noting where the search happened.",
+            after: "Record the city and whether the test shared a precise location.",
+            note: "A different location can change the nearby results even for identical wording.",
+          },
           quiz: {"kind": "choice", "id": "cq-chatgpt-local", "prompt": "Someone in the San Francisco area asks ChatGPT for good restaurants near me. What does OpenAI say ChatGPT may search for?", "options": ["top restaurants San Francisco", "The user's exact street address, taken from their device without asking", "Every restaurant's Google Business Profile", "restaurants near me, with no location"], "answer": 0, "explanation": "OpenAI's example: ChatGPT may estimate a general location from the IP address and rewrite the prompt as top restaurants San Francisco. Precise device location is optional and off by default."},
           term: "Local results in ChatGPT",
           summary:
@@ -225,6 +267,15 @@ export const LESSON_10: LessonContent = {
         },
         {
           id: "c-info-sources",
+          example: {
+            kind: "walkthrough",
+            title: "Investigate conflicting Sunday hours",
+            steps: [
+              { label: "Profile", text: "The owner sets Sunday closing time to 4 p.m." },
+              { label: "Website", text: "An old location page still says the shop closes at 6 p.m. Update that page too." },
+              { label: "Recheck", text: "Look at the public listing again. Other sources and visitor edits can change what customers see." },
+            ],
+          },
           quiz: {"kind": "choice", "id": "cq-info-sources", "prompt": "Which of these is NOT among the sources Google lists for building a business profile?", "options": ["How much the business spends on Google Ads", "Crawled content from the business's website", "Licensed data from third parties", "Photos and reviews contributed by users"], "answer": 0, "explanation": "Google lists public web content, licensed third-party data, user contributions and its own interactions with the business. Ad spend isn't one of them."},
           term: "Where business information comes from",
           summary:
@@ -300,6 +351,12 @@ export const LESSON_10: LessonContent = {
       concepts: [
         {
           id: "c-gbp-basics",
+          example: {
+            kind: "before-after",
+            before: "Create a new profile for each service at the same shop.",
+            after: "Verify the shop’s profile and complete its category, services and hours.",
+            note: "Accurate details on the existing profile help customers identify the business.",
+          },
           quiz: {"kind": "passage", "id": "cq-gbp-basics", "prompt": "A plumber works from home and travels to customers. Which setup follows Google's guidelines?", "passages": ["Hide the home address and set a service area instead, with one profile for the business.", "Show the home address, and add a second profile in the next town to reach more customers."], "answer": 0, "explanation": "A service-area business that travels to customers should hide a home address and set a service area, and Google allows only one profile per business."},
           term: "Google Business Profile basics",
           summary:
@@ -334,6 +391,12 @@ export const LESSON_10: LessonContent = {
         },
         {
           id: "c-apple-business",
+          example: {
+            kind: "before-after",
+            before: "Fix the address on our site and assume the Maps card changed.",
+            after: "Check the location in Apple Business and confirm its public place card.",
+            note: "Checking the card itself tells you what customers using Apple Maps see.",
+          },
           quiz: {"kind": "choice", "id": "cq-apple-business", "prompt": "Another organization already manages your location in Apple Business. What does Apple let you do?", "options": ["Request a transfer, with documents such as a business license or utility bill", "Create a second place card for the same location", "Move the map pin to your parking lot entrance", "Nothing: a managed location can't change hands"], "answer": 0, "explanation": "Apple says you can request a transfer of a location another organization manages, with documents such as a business license or utility bill."},
           term: "Apple Business (formerly Business Connect)",
           summary:
@@ -348,6 +411,12 @@ export const LESSON_10: LessonContent = {
         },
         {
           id: "c-bing-places",
+          example: {
+            kind: "before-after",
+            before: "Assume an edit on another map fixed the Bing listing.",
+            after: "Update the listing through Bing Places and check the pin on Bing Maps.",
+            note: "The public pin and address are the details a visitor will use.",
+          },
           quiz: {"kind": "choice", "id": "cq-bing-places", "prompt": "What does Microsoft's support page say Bing Places for Business is for?", "options": ["Claiming or updating your listing in Bing Maps search results", "Choosing which local businesses Copilot recommends", "Sending a product feed to Copilot", "Reporting reviews on Google Maps"], "answer": 0, "explanation": "Microsoft's page only says Bing Places is how you claim or update your listing in Bing Maps results. How Copilot picks local businesses isn't explained there."},
           term: "Bing Places",
           summary: "Microsoft says to use Bing Places for Business to claim or update the listing that appears in Bing Maps results.",
@@ -476,6 +545,12 @@ export const LESSON_10: LessonContent = {
         },
         {
           id: "c-markup-ratings",
+          example: {
+            kind: "before-after",
+            before: "Add a five-star aggregate rating to our own LocalBusiness markup from handpicked testimonials.",
+            after: "Keep genuine testimonials visible and leave the self-rating out of our LocalBusiness markup.",
+            note: "A business rating itself is different from an independent site collecting reviews.",
+          },
           quiz: {"kind": "choice", "id": "cq-markup-ratings", "prompt": "Which site does Google recommend use aggregateRating in LocalBusiness markup?", "options": ["A city guide that reviews many local bakeries", "A bakery showing its own Google rating on its site", "A bakery whose reviews widget adds the rating automatically", "Any business with a rating above 4"], "answer": 0, "explanation": "Rating properties on LocalBusiness are only recommended for sites that capture reviews about other local businesses. A business controlling reviews about itself, even through a widget, isn't eligible for stars."},
           term: "Ratings in your own markup",
           summary:
@@ -490,6 +565,12 @@ export const LESSON_10: LessonContent = {
         },
         {
           id: "c-location-pages",
+          example: {
+            kind: "before-after",
+            before: "Call our main office for the hours at any store.",
+            after: "Oak Street · 14 Oak St · Open Saturday 8 a.m. to noon · 503-555-0142.",
+            note: "The local page answers the visitor’s question for a specific branch.",
+          },
           quiz: {"kind": "passage", "id": "cq-location-pages", "prompt": "Fernhill (made up) has three bakeries. Which setup follows the card?", "passages": ["All three Business Profiles link to the home page, which lists the three addresses.", "Each bakery has its own page with its address, phone, hours and markup, and each bakery's profile links to that page."], "answer": 1, "explanation": "Google's markup url is the specific location's URL, and its profile rules ask for a website that represents the individual location. Without location pages, each branch's facts live only on platforms you don't control."},
           term: "One page per location",
           summary:
@@ -551,6 +632,12 @@ export const LESSON_10: LessonContent = {
       concepts: [
         {
           id: "c-review-rules",
+          example: {
+            kind: "before-after",
+            before: "Leave a Google review for a free coffee, whatever your rating.",
+            after: "If you’ve visited us, we’d appreciate an honest Google review.",
+            note: "The free coffee is still an incentive even if the customer can choose any rating.",
+          },
           quiz: {"kind": "choice", "id": "cq-review-rules", "prompt": "Which kind of review incentive does the FTC rule specifically target?", "options": ["Incentives conditioned on the review expressing a particular sentiment", "Any review link printed on a receipt", "Thank-you emails sent after a purchase", "Public replies to negative reviews"], "answer": 0, "explanation": "The FTC rule covers incentives conditioned on a particular sentiment, positive or negative. Google goes further and bans incentives for any review, so follow the stricter rule."},
           term: "Review rules: Google and the FTC",
           summary:
@@ -565,6 +652,12 @@ export const LESSON_10: LessonContent = {
         },
         {
           id: "c-asking-reviews",
+          example: {
+            kind: "before-after",
+            before: "Show the review QR code only after a five-star survey response.",
+            after: "Print the same review QR code on every receipt.",
+            note: "The second approach gives every customer an equal opportunity to respond.",
+          },
           quiz: {"kind": "spot", "id": "cq-asking-reviews", "prompt": "Which step in this (made-up) review plan breaks Google's policy?", "language": "text", "lines": ["Print the review QR code on receipts", "Add the review link to every thank-you email", "Send only 4- and 5-star survey responders on to Google", "Ask every customer the same way, with no reward"], "answer": 2, "explanation": "Passing only happy customers on to Google is selective solicitation, which Google's policy doesn't allow. Ask everyone the same way."},
           term: "Asking for reviews",
           summary: "Ask every customer the same way, with no reward, using Google's review link or QR code.",
@@ -600,6 +693,12 @@ export const LESSON_10: LessonContent = {
         },
         {
           id: "c-review-platforms",
+          example: {
+            kind: "before-after",
+            before: "Check only the reviews on our own website.",
+            after: "Record the review sources visible on the profile and check each one.",
+            note: "Customers may see reviews from third-party sites alongside the business listing.",
+          },
           quiz: {"kind": "blank", "id": "cq-review-platforms", "prompt": "Complete Google's bar for lists in its Top Places List documentation.", "text": "The list must be curated by the content provider, be genuine, independent, and not ___.", "answers": ["sponsored"], "distractors": ["indexed", "translated", "dated"], "explanation": "Google only counts top lists that are genuine, independent and not sponsored, so paying for a place on a best-of list doesn't qualify."},
           term: "Third-party reviews and top lists",
           summary:

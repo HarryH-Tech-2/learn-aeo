@@ -45,7 +45,7 @@ function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className={PAGE}>
       <Navbar />
-      <main className={MAIN}>{children}</main>
+      <main id="lesson-start" className={MAIN}>{children}</main>
       <Footer />
     </div>
   );

@@ -33,7 +33,7 @@
   text-align: left;
   box-shadow: 0 3px 7px #234b8610;
 }
-.choice { display: flex; flex-direction: column; gap: 8px; }
+.choice { display: flex; flex-direction: column; gap: 8px; white-space: pre-line; }
 .choice:hover { border-color: #6899f2; }
 .choice[aria-pressed="true"] {
   border-color: #2465ea;

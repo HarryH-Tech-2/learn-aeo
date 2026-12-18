@@ -189,8 +189,28 @@ const FTC_ENDORSEMENTS: Source = {
 };
 
 export const LESSON_8: LessonContent = {
-  intro:
-    "This is Lesson 8, the last lesson of the core program. Everything you have learned so far is a set of tools; here you learn to run them as a program. You will audit a site from access to measurement, write each finding so someone can act on it, decide what to fix first, report it honestly, keep the program safe and current, and leave with a 90-day plan you can start on Monday.",
+  intro: "You have one developer for one afternoon. Choose the first fix.",
+  examplesFirst: true,
+  warmup: {
+    kind: "answer",
+    activity: "Site audit",
+    question: "Why is the pricing page missing from search?",
+    instruction: "The crawler gets a 403 response. Try each change and check the next request.",
+    choices: [
+      {
+        label: "Rewrite the page",
+        passage: "Lead with a clear price and a comparison table.",
+        response: "The request still returns 403. The crawler never sees the table.",
+        feedback: "The rewrite may help readers later. First, resolve the access problem.",
+      },
+      {
+        label: "Fix access",
+        passage: "Correct the rule blocking the verified search crawler on this public page.",
+        response: "The next request returns 200 and includes the pricing table.",
+        feedback: "Verify the response, record the change and monitor the page. Access alone can’t promise a citation.",
+      },
+    ],
+  },
 
   outro:
     "You have now covered the core of AEO: how answers are built, how bots get in, how passages get lifted, how markup and other sites describe you, how each platform works, how to measure it, and now how to run it all as a program. That completes the core program. The advanced playbooks come next, starting with Lesson 9, on products and shopping; then local businesses and reviews, video and images, and what to do when AI gets your brand wrong. Complete every lesson, the advanced playbooks included, and your certificate is ready on the Certificate tab of your dashboard.",
@@ -342,6 +362,15 @@ export const LESSON_8: LessonContent = {
       concepts: [
         {
           id: "c-blockers-first",
+          example: {
+            kind: "walkthrough",
+            title: "Choose the order of work for a product launch",
+            steps: [
+              { label: "Access", text: "A public catalog returns an error to the crawler. Fix the response and verify it can read the page." },
+              { label: "Content", text: "The page loads, but its comparison table lacks prices. Add the amounts and billing periods." },
+              { label: "Measurement", text: "Record both release dates. Run the same questions under the same conditions to track subsequent changes." },
+            ],
+          },
           quiz: {
             kind: "choice",
             id: "cq-blockers-first",
@@ -368,6 +397,12 @@ export const LESSON_8: LessonContent = {
         },
         {
           id: "c-impact-effort",
+          example: {
+            kind: "before-after",
+            before: "Start a six-week rewrite of every article because it’s on the list.",
+            after: "Fix missing prices on the three most visited comparison pages this afternoon.",
+            note: "Once access works, weigh the likely benefit of a fix against its cost.",
+          },
           quiz: {
             kind: "choice",
             id: "cq-impact-effort",
@@ -532,6 +567,12 @@ export const LESSON_8: LessonContent = {
         },
         {
           id: "c-honest-claims",
+          example: {
+            kind: "before-after",
+            before: "We guarantee three AI citations next month.",
+            after: "We’ll update three guides and report citation rates across the same 40 questions next month.",
+            note: "The second commitment covers work and evidence the team can deliver.",
+          },
           quiz: {
             kind: "choice",
             id: "cq-honest-claims",
@@ -592,6 +633,15 @@ export const LESSON_8: LessonContent = {
         },
         {
           id: "c-reading-change",
+          example: {
+            kind: "walkthrough",
+            title: "Investigate a jump from 20% to 40%",
+            steps: [
+              { label: "First report", text: "The scorecard says citations doubled after the rewrite.", code: "January · 4 of 20 → February · 8 of 20" },
+              { label: "Check the sample", text: "Ten February prompts are new branded questions. They account for six of the citations." },
+              { label: "Compare like with like", text: "The ten unchanged prompts had two citations in each month. Report the new questions separately.", code: "January · 2 of 10 → February · 2 of 10" },
+            ],
+          },
           quiz: {
             kind: "choice",
             id: "cq-reading-change",
@@ -694,6 +744,12 @@ export const LESSON_8: LessonContent = {
         },
         {
           id: "c-cadence",
+          example: {
+            kind: "before-after",
+            before: "Run the questions whenever someone notices a problem.",
+            after: "Run the same prompt set on the first Monday of each month and review the site quarterly.",
+            note: "A schedule provides a consistent baseline as well as a way to notice problems.",
+          },
           quiz: {
             kind: "choice",
             id: "cq-cadence",
@@ -720,6 +776,12 @@ export const LESSON_8: LessonContent = {
         },
         {
           id: "c-governance",
+          example: {
+            kind: "before-after",
+            before: "Let any writer publish a product claim from a sales call.",
+            after: "Require evidence and a named reviewer for each product claim.",
+            note: "The team knows who checks the claim and what that person needs to see.",
+          },
           quiz: {
             kind: "choice",
             id: "cq-governance",
@@ -746,6 +808,12 @@ export const LESSON_8: LessonContent = {
         },
         {
           id: "c-agencies",
+          example: {
+            kind: "before-after",
+            before: "Give the reporting agency ownership of every property.",
+            after: "Keep ownership in-house and grant report access to the analyst.",
+            note: "Match permissions to the work the agency needs to do.",
+          },
           quiz: {
             kind: "choice",
             id: "cq-agencies",
@@ -772,6 +840,12 @@ export const LESSON_8: LessonContent = {
         },
         {
           id: "c-keep-current",
+          example: {
+            kind: "before-after",
+            before: "Keep applying last year’s platform checklist unchanged.",
+            after: "Assign an owner to recheck platform guidance and date each revision.",
+            note: "A dated checklist makes it easier to spot guidance that needs another look.",
+          },
           quiz: {
             kind: "choice",
             id: "cq-keep-current",

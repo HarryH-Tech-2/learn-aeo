@@ -226,8 +226,29 @@ const GOOGLE_ORGANIZATION: Source = {
 };
 
 export const LESSON_5: LessonContent = {
-  intro:
-    "This lesson is about what everyone else says about you. In Lesson 4 you described your brand in your own words. Here you work on what reviewers, forums, journalists, creators, list-makers and Wikipedia editors say, because AI answers draw on them too, and each of those places has rules you need to know before you take part.",
+  intro: "Your product makes a bold claim. Find independent evidence for it.",
+  examplesFirst: true,
+  warmup: {
+    kind: "answer",
+    activity: "Source check",
+    question: "Does the Vale flask keep water cold for eight hours?",
+    instruction: "Choose a source and see how far its evidence takes you.",
+    choices: [
+      {
+        label: "Brand homepage",
+        passage: "Our most refreshing flask yet. Ice cold, all day long.",
+        response: "Vale promises cold water, but gives no test results.",
+        feedback: "The maker describes its own product. A slogan gives you no measurements to check.",
+      },
+      {
+        label: "Independent test",
+        passage: "We filled the Vale flask at 4°C. Eight hours later the water measured 7°C.",
+        response: "In one eight-hour test, the water warmed from 4°C to 7°C.",
+        citation: "trailtest.example/vale",
+        feedback: "The reviewer supplies a method and two readings. Limit the claim to that test.",
+      },
+    ],
+  },
 
   outro:
     "You now know how third-party pages reach AI answers, how to earn reviews, forum trust, press coverage and appearances without breaking anyone's rules, how to disclose and label paid relationships, and how Wikipedia and Wikidata treat brands. Lesson 6 is next, where you take each AI platform in turn and learn what it documents about how it finds sources.",
@@ -271,6 +292,15 @@ export const LESSON_5: LessonContent = {
         },
         {
           id: "c-engine-sources",
+          example: {
+            kind: "walkthrough",
+            title: "Trace a recommendation to its evidence",
+            steps: [
+              { label: "Question", text: "A buyer asks which commuter bag fits under a train seat." },
+              { label: "Find sources", text: "The manufacturer gives dimensions. A traveler publishes a photo and measurements from a train." },
+              { label: "Check the claim", text: "The traveler tested one train model. An answer can cite that test without claiming the bag fits every train." },
+            ],
+          },
           quiz: {
             kind: "match",
             id: "cq-engine-sources",
@@ -378,6 +408,12 @@ export const LESSON_5: LessonContent = {
       concepts: [
         {
           id: "c-reviews",
+          example: {
+            kind: "before-after",
+            before: "Send the public review link only to customers who gave us top marks.",
+            after: "Send the same invitation for honest feedback to every customer.",
+            note: "Filtering the audience by satisfaction skews the public record.",
+          },
           quiz: {
             kind: "choice",
             id: "cq-reviews",
@@ -404,6 +440,12 @@ export const LESSON_5: LessonContent = {
         },
         {
           id: "c-review-platforms",
+          example: {
+            kind: "before-after",
+            before: "Reuse the same reward offer on every review site.",
+            after: "Check each platform’s invitation rules before asking for a review.",
+            note: "The rules for collecting reviews can differ even within one industry.",
+          },
           quiz: {
             kind: "match",
             id: "cq-review-platforms",
@@ -428,6 +470,12 @@ export const LESSON_5: LessonContent = {
         },
         {
           id: "c-forums",
+          example: {
+            kind: "before-after",
+            before: "I found a great tool for this. Here’s my referral link.",
+            after: "I work on Vale’s support team. You can export this report under Settings → Data.",
+            note: "Where the community allows vendor replies, disclose the connection and solve the problem in the thread.",
+          },
           quiz: {
             kind: "blank",
             id: "cq-forums",
@@ -660,6 +708,12 @@ export const LESSON_5: LessonContent = {
         },
         {
           id: "c-appearances",
+          example: {
+            kind: "before-after",
+            before: "Our host calls the jacket a personal favorite and leaves out the sponsorship.",
+            after: "The host says Vale paid for the segment before describing the jacket.",
+            note: "Listeners can weigh the recommendation when they know about the payment.",
+          },
           quiz: {
             kind: "choice",
             id: "cq-appearances",
@@ -733,6 +787,12 @@ export const LESSON_5: LessonContent = {
       concepts: [
         {
           id: "c-wikipedia",
+          example: {
+            kind: "before-after",
+            before: "Our marketing team will rewrite the article about our company.",
+            after: "We’ll disclose our role and suggest a sourced correction on the talk page.",
+            note: "An independent editor can assess the evidence and decide how to update the article.",
+          },
           quiz: {
             kind: "choice",
             id: "cq-wikipedia",
@@ -793,6 +853,12 @@ export const LESSON_5: LessonContent = {
         },
         {
           id: "c-wikidata",
+          example: {
+            kind: "before-after",
+            before: "Assume any item labeled Vale belongs to the tea company.",
+            after: "Check the item’s Q-number, description and references against the company.",
+            note: "Different items can share a label. The identifiers and evidence help distinguish them.",
+          },
           quiz: {
             kind: "blank",
             id: "cq-wikidata",

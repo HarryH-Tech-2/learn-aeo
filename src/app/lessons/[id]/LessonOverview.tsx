@@ -17,63 +17,90 @@ export function lessonSources(lesson: LiveLesson): Source[] {
  * (with the intro, the exercise brief and the sources), while the lesson itself stays behind /api/lessons/[id].
  */
 export default function LessonOverview({ lesson }: { lesson: LiveLesson }) {
-  let n = 0;
   const sources = lessonSources(lesson);
+  const { groups, intro, exercise, example, audit } = lesson.content;
+  const chevron = (
+    <svg aria-hidden="true" className="shrink-0 text-cyan-400 motion-safe:transition-transform group-open:rotate-180"
+      width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  );
+
   return (
-    <section aria-labelledby="lesson-overview" className="mx-auto mt-16 max-w-3xl font-sans text-sand-300">
-      <p className="font-sans text-xs uppercase tracking-[0.25em] text-cyan-400 mb-2">Lesson outline</p>
-      <h2 id="lesson-overview" className="font-display text-2xl md:text-3xl font-bold text-sand-100 mb-3">
-        What this lesson covers
-      </h2>
-      <p className="mb-4 text-lg leading-relaxed max-w-3xl">{lesson.description}</p>
-      <p className="mb-2 leading-relaxed max-w-3xl">{lesson.content.intro}</p>
-      <p className="mb-8 text-sm text-sand-400">
-        By{" "}
-        <Link href={AUTHOR.path} className="underline underline-offset-2 hover:text-cyan-400">
-          {AUTHOR.name}
-        </Link>
-      </p>
-      <div className="grid gap-4 md:grid-cols-2">
-        {lesson.content.groups.map((g, gi) => (
-          <div key={g.id} className="lesson-outline-card">
-            <p className="font-sans text-xs uppercase tracking-[0.2em] text-sand-400 mb-1">Part {gi + 1}</p>
-            <h3 className="font-display text-xl font-bold text-sand-100 mb-3">{g.title}</h3>
-            <dl className="space-y-3">
+    <section aria-labelledby="lesson-overview" className="mx-auto mt-12 max-w-3xl font-sans text-sand-300 [overflow-wrap:anywhere]">
+      <header className="mb-6">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-cyan-400">Lesson outline</p>
+          <p className="text-sm text-sand-400">
+            By <Link href={AUTHOR.path} className="underline underline-offset-4 hover:text-cyan-400">{AUTHOR.name}</Link>
+          </p>
+        </div>
+        <h2 id="lesson-overview" className="scroll-mt-36 mt-2 font-display text-3xl font-bold text-sand-100">
+          What this lesson covers
+        </h2>
+        <p className="lesson-preview-intro mt-3 font-semibold text-sand-200">{intro}</p>
+        <p className="mt-3 leading-relaxed">{lesson.description}</p>
+      </header>
+
+      <div className="space-y-3">
+        {groups.map((g, i) => (
+          <details key={g.id} open={i === 0} className="lesson-outline-card group">
+            <summary>
+              <span className="lesson-part-number"><span className="sr-only">Part </span>0{i + 1}</span>
+              <span className="flex-1">
+                <span className="block text-lg font-bold leading-snug text-sand-100">{g.title}</span>
+                <span className="text-sm text-sand-400">{g.concepts.length} ideas · {g.check.length} quick questions</span>
+              </span>
+              {chevron}
+            </summary>
+            <dl className="lesson-ideas">
               {g.concepts.map((k) => (
-                <div key={k.id} className="flex gap-3">
-                  <span aria-hidden="true" className="lesson-outline-num">{++n}</span>
-                  <div>
-                    <dt className="font-semibold text-sand-100">{k.term}</dt>
-                    <dd className="text-sm leading-relaxed">{k.summary}</dd>
-                  </div>
+                <div key={k.id}>
+                  <dt className="font-semibold text-sand-100">{k.term}</dt>
+                  <dd className="mt-1 text-[0.94rem] leading-relaxed">{k.summary}</dd>
                 </div>
               ))}
             </dl>
-          </div>
+          </details>
         ))}
       </div>
-      <p className="mt-6 text-sm text-sand-400">
-        {lesson.minutes} minutes, with a quick check after each part, a hands-on exercise ({lesson.content.exercise.title}),
-        a real example to take apart ({lesson.content.example.title}), and a final audit.
-      </p>
 
-      <div className="mt-10 lesson-outline-card">
-        <p className="font-sans text-xs uppercase tracking-[0.2em] text-sand-400 mb-1">Hands-on exercise</p>
-        <h3 className="font-display text-xl font-bold text-sand-100 mb-2">{lesson.content.exercise.title}</h3>
-        <p className="leading-relaxed">{lesson.content.exercise.brief}</p>
-      </div>
+      <section className="lesson-practice mt-6 rounded-2xl p-5 sm:p-7">
+        <div className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.12em] text-[#abd7ff]">
+          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M8 4H4v17h16V4h-4M8 3h8v4H8zM8 14l3 3 5-6" />
+          </svg>
+          Hands-on exercise · {exercise.steps.length} steps
+        </div>
+        <h3 className="mt-3 font-display text-2xl font-bold text-white">{exercise.title}</h3>
+        <p className="mt-2 leading-relaxed">{exercise.brief}</p>
+        <div className="mt-5 grid gap-4 border-t border-white/20 pt-4 text-sm sm:grid-cols-[2fr_1fr]">
+          <p><strong className="mb-1 block text-white">Worked example</strong>{example.title}</p>
+          <p><strong className="mb-1 block text-white">Final audit</strong>{audit.length} questions</p>
+        </div>
+      </section>
 
-      <h3 className="mt-10 font-display text-xl font-bold text-sand-100 mb-3">Sources this lesson draws on</h3>
-      <ul className="space-y-1 text-sm">
-        {sources.map((src) => (
-          <li key={src.url}>
-            <a href={src.url} rel="noopener" target="_blank" className="underline underline-offset-2 hover:text-cyan-400">
-              {src.title}
-            </a>{" "}
-            <span className="text-sand-400">({src.publisher})</span>
-          </li>
-        ))}
-      </ul>
+      <details className="lesson-outline-card group mt-6">
+        <summary>
+          <span className="flex-1 font-semibold text-sand-100">Sources and further reading</span>
+          <span className="text-sm text-sand-400">{sources.length} links</span>
+          {chevron}
+        </summary>
+        <ul className="divide-y divide-sand-500/20 px-5 pb-2 text-sm">
+          {sources.map((src) => (
+            <li key={src.url}>
+              <a href={src.url} rel="noopener" target="_blank"
+                className="flex items-center justify-between gap-3 py-3 text-sand-100 hover:text-cyan-400">
+                <span>{src.title}<span className="mt-1 block text-sand-400">{src.publisher}</span></span>
+                <span aria-hidden="true" className="text-lg text-cyan-400">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
+      <a href="#lesson-start" className="mt-6 inline-block text-sm font-semibold text-cyan-400 hover:underline">
+        ↑ Back to lesson
+      </a>
     </section>
   );
 }

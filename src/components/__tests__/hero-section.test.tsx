@@ -11,10 +11,10 @@ import { LESSON_CATALOG, courseParts } from "@/lib/lesson-catalog";
 describe("HeroSection server render", () => {
   const html = renderToStaticMarkup(<HeroSection />);
 
-  it("has the h1 with the keyword", () => {
-    const h1 = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
+  it.each(["globe", "path", "answer"] as const)("uses the full course headline in the %s hero", (variant) => {
+    const h1 = renderToStaticMarkup(<HeroSection variant={variant} />).match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
     expect(h1).not.toBeNull();
-    expect(h1![1].replace(/<[^>]+>/g, "")).toMatch(/answer engine optimization/i);
+    expect(h1![1].replace(/<[^>]+>/g, "")).toBe("Learn Answer Engine Optimization");
   });
 
   it("has the subline and the free-lesson CTA", () => {

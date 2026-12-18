@@ -23,21 +23,19 @@ export default function ExampleDissect({ example }: { example: DissectExample })
         </blockquote>
       )}
 
-      <section className="max-w-[68ch]">
-        <h3 className="mb-3 font-sans text-sm font-semibold text-sand-100">What to notice</h3>
-        <ol className="space-y-4">
+      <section>
+        <h3 className="mb-3 font-sans text-sm font-semibold text-sand-100">Explore the example</h3>
+        <ol className="space-y-3">
           {points.map((p, i) => (
-            <li key={`${i}:${p.label}`} className="flex gap-4">
-              <span
-                className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-cyan-500/60 font-sans text-sm font-semibold text-cyan-400"
-                aria-hidden="true"
-              >
-                {i + 1}
-              </span>
-              <div>
-                <p className="font-sans text-base font-semibold text-sand-100">{p.label}</p>
-                <p className={PROSE}>{p.text}</p>
-              </div>
+            <li key={p.label}>
+              <details open={i === 0} className="lesson-outline-card group">
+                <summary>
+                  <span aria-hidden="true" className="lesson-part-number">0{i + 1}</span>
+                  <span className="flex-1 font-semibold text-sand-100">{p.label}</span>
+                  <span aria-hidden="true" className="text-xl text-cyan-400 motion-safe:transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <p className={`${PROSE} px-5 pb-5 sm:pl-[5.1rem]`}>{p.text}</p>
+              </details>
             </li>
           ))}
         </ol>

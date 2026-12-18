@@ -190,8 +190,28 @@ const APACHE_LOGS: Source = {
 };
 
 export const LESSON_7: LessonContent = {
-  intro:
-    "This lesson is about measurement: which questions get asked, whose names come up in the answers, and who visits your site afterwards. You build the instruments: a versioned prompt set run under fixed conditions, a few honest metrics and a log to back them, the right reports in Analytics, Search Console and Bing, and a look at your own server logs.",
+  intro: "You’re reporting this month’s visibility. Decide what counts as a citation.",
+  examplesFirst: true,
+  warmup: {
+    kind: "answer",
+    activity: "Visibility report",
+    question: "How often did an answer link to our site?",
+    instruction: "In 20 runs, 8 answers named Vale and 3 of those linked to vale.example. Choose what to count.",
+    choices: [
+      {
+        label: "Answers with a link",
+        passage: "Count the 3 answers linking to vale.example.",
+        response: "3 ÷ 20 = 15% citation rate.",
+        feedback: "The denominator includes all 20 runs. Each answer with a link counts once.",
+      },
+      {
+        label: "Answers with a name",
+        passage: "Count all 8 answers that name Vale.",
+        response: "8 ÷ 20 = 40% mention rate.",
+        feedback: "Five of those answers named Vale without linking. A mention rate answers a different question.",
+      },
+    ],
+  },
 
   outro:
     "You now have a prompt set you can rerun, a method that allows for answers changing from run to run, metrics you can define in one line, AI traffic separated out in Google Analytics with its limits stated, first-party reports from Google and Bing, and a way to check which bots really visit. Lesson 8 is next, the last of the core program, where you turn everything into a program the business will back.",
@@ -235,6 +255,12 @@ export const LESSON_7: LessonContent = {
         },
         {
           id: "c-prompt-variants",
+          example: {
+            kind: "before-after",
+            before: "Test only “Is Vale the best project planner?”",
+            after: "Also test “Which planners support client approvals?” and “Can I invite clients to Vale?”",
+            note: "The broader sample covers discovery and branded follow-up questions.",
+          },
           quiz: {
             kind: "match",
             id: "cq-prompt-variants",
@@ -292,6 +318,15 @@ export const LESSON_7: LessonContent = {
         },
         {
           id: "c-variance",
+          example: {
+            kind: "walkthrough",
+            title: "Run the same prompt three times",
+            steps: [
+              { label: "Run one", text: "In a fresh session the answer cites Vale’s guide.", code: "1 of 1 · 100%" },
+              { label: "Run two", text: "Same wording and settings, different sources. No Vale link this time.", code: "1 of 2 · 50%" },
+              { label: "Run three", text: "The link returns. Report the count and the small sample size alongside the rate.", code: "2 of 3 · about 67%" },
+            ],
+          },
           quiz: {
             kind: "passage",
             id: "cq-variance",
@@ -424,6 +459,12 @@ export const LESSON_7: LessonContent = {
         },
         {
           id: "c-first-party-reports",
+          example: {
+            kind: "before-after",
+            before: "Add the AI impressions to the Web total to get all impressions.",
+            after: "Show the Web total with AI impressions as a separate breakdown.",
+            note: "Adding the overlapping figures can count an impression twice.",
+          },
           quiz: {
             kind: "choice",
             id: "cq-first-party-reports",
@@ -450,6 +491,12 @@ export const LESSON_7: LessonContent = {
         },
         {
           id: "c-bing-ai-performance",
+          example: {
+            kind: "before-after",
+            before: "Bing recorded 30 citations, so 30 people visited our page.",
+            after: "Bing recorded 30 citations. Check referral traffic separately for visits.",
+            note: "A displayed source can receive zero clicks or multiple clicks.",
+          },
           quiz: {
             kind: "match",
             id: "cq-bing-ai-performance",
@@ -518,6 +565,12 @@ export const LESSON_7: LessonContent = {
       concepts: [
         {
           id: "c-ai-assistant-channel",
+          example: {
+            kind: "before-after",
+            before: "Group every Google Search visit with ChatGPT referrals.",
+            after: "Keep Google Search traffic in Organic Search when reviewing the default AI Assistant channel.",
+            note: "The AI Assistant channel and Google’s own search experiences measure different traffic.",
+          },
           quiz: {
             kind: "blank",
             id: "cq-ai-assistant-channel",
@@ -540,6 +593,12 @@ export const LESSON_7: LessonContent = {
         },
         {
           id: "c-custom-channel",
+          example: {
+            kind: "before-after",
+            before: "Accept any source containing the letters “ai”.",
+            after: "Test the rule against known assistant domains and unrelated lookalikes.",
+            note: "Positive and negative test cases expose both missed visits and false matches.",
+          },
           quiz: {
             kind: "choice",
             id: "cq-custom-channel",
@@ -561,6 +620,15 @@ export const LESSON_7: LessonContent = {
         },
         {
           id: "c-missing-referrer",
+          example: {
+            kind: "walkthrough",
+            title: "Follow a visit from an assistant to analytics",
+            steps: [
+              { label: "Click", text: "A reader opens a link from an answer in an app." },
+              { label: "Arrival", text: "The app sends no referrer and the URL has no campaign tag.", code: "Landing page · /guides/brewing" },
+              { label: "Report", text: "For this new visitor, there’s no evidence of the source in the session. Leave it unattributed.", code: "Direct · source unknown" },
+            ],
+          },
           quiz: {
             kind: "choice",
             id: "cq-missing-referrer",
@@ -674,6 +742,12 @@ export const LESSON_7: LessonContent = {
         },
         {
           id: "c-bot-verify",
+          example: {
+            kind: "before-after",
+            before: "Report all 500 requests carrying the crawler name as verified.",
+            after: "Report the 320 requests matching the published IP ranges and separate the other 180.",
+            note: "A name alone gives no proof of who made the request.",
+          },
           quiz: {
             kind: "choice",
             id: "cq-bot-verify",
@@ -700,6 +774,12 @@ export const LESSON_7: LessonContent = {
         },
         {
           id: "c-annotations",
+          example: {
+            kind: "before-after",
+            before: "Citations rose in April. The redesign worked.",
+            after: "April 4 · New page template. April 8 · Added 20 branded prompts.",
+            note: "A dated record reveals the measurement change that complicates the comparison.",
+          },
           quiz: {
             kind: "choice",
             id: "cq-annotations",

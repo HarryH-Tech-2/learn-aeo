@@ -23,6 +23,7 @@ describe("/verify/[code]", () => {
 
   it("is not indexed", () => {
     expect((metadata.robots as { index: boolean }).index).toBe(false);
+    expect(metadata.openGraph?.images).toEqual([expect.objectContaining({ url: "/verify/opengraph-image" })]);
   });
 
   it("404s on a malformed code without touching the database", async () => {

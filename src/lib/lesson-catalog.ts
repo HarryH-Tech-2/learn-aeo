@@ -19,6 +19,7 @@ export const LESSON_CATALOG: readonly LessonMeta[] = [
   },
   {
     id: "make-your-site-reachable-by-ai",
+    updatedAt: "2026-12-18",
     order: 2,
     title: "Make your site reachable by AI",
     summary: "Let the right AI bots in, and stop your own setup turning them away.",
@@ -31,6 +32,7 @@ export const LESSON_CATALOG: readonly LessonMeta[] = [
   },
   {
     id: "writing-citable-content",
+    updatedAt: "2026-12-18",
     order: 3,
     title: "Writing citable content",
     summary: "Write pages with passages ChatGPT and other AI search tools can lift and trust.",
@@ -43,6 +45,7 @@ export const LESSON_CATALOG: readonly LessonMeta[] = [
   },
   {
     id: "structured-data-and-entities",
+    updatedAt: "2026-12-18",
     order: 4,
     title: "Structured data and entities",
     summary: "Mark up your pages and make your brand an unambiguous entity.",
@@ -55,6 +58,7 @@ export const LESSON_CATALOG: readonly LessonMeta[] = [
   },
   {
     id: "authority-beyond-your-site",
+    updatedAt: "2026-12-18",
     order: 5,
     title: "Authority beyond your site",
     summary: "Earn the mentions, reviews and lists that engines lean on.",
@@ -67,6 +71,7 @@ export const LESSON_CATALOG: readonly LessonMeta[] = [
   },
   {
     id: "platform-playbooks",
+    updatedAt: "2026-12-18",
     order: 6,
     title: "Platform playbooks",
     summary: "Where each AI platform gets its answers, which bot or setting controls you, and how to test it.",
@@ -79,6 +84,7 @@ export const LESSON_CATALOG: readonly LessonMeta[] = [
   },
   {
     id: "measuring-ai-visibility",
+    updatedAt: "2026-12-18",
     order: 7,
     title: "Measuring AI visibility",
     summary: "Track whether you appear in AI answers, and what it sends you.",
@@ -91,6 +97,7 @@ export const LESSON_CATALOG: readonly LessonMeta[] = [
   },
   {
     id: "running-an-aeo-program",
+    updatedAt: "2026-12-18",
     order: 8,
     title: "Running an AEO program",
     summary: "Turn everything you have learned into a plan the business will back.",
@@ -103,6 +110,7 @@ export const LESSON_CATALOG: readonly LessonMeta[] = [
   },
   {
     id: "products-and-shopping-in-ai-answers",
+    updatedAt: "2026-12-18",
     order: 9,
     title: "Products and shopping in AI answers",
     summary: "Get your products into the shopping answers AI assistants give.",
@@ -115,6 +123,7 @@ export const LESSON_CATALOG: readonly LessonMeta[] = [
   },
   {
     id: "local-businesses-and-reviews",
+    updatedAt: "2026-12-18",
     order: 10,
     title: "Local businesses and reviews in AI answers",
     summary: "Get your local business into AI answers with accurate listings, markup and reviews.",
@@ -127,6 +136,7 @@ export const LESSON_CATALOG: readonly LessonMeta[] = [
   },
   {
     id: "video-images-and-youtube",
+    updatedAt: "2026-12-18",
     order: 11,
     title: "Video, images and YouTube in AI answers",
     summary: "How AI answers use video and images, and the Google and YouTube basics that get yours shown and credited.",
@@ -139,6 +149,7 @@ export const LESSON_CATALOG: readonly LessonMeta[] = [
   },
   {
     id: "when-ai-gets-your-brand-wrong",
+    updatedAt: "2026-12-18",
     order: 12,
     title: "When AI gets your brand wrong",
     summary: "Trace a wrong AI answer about your brand to its source, fix it, and report it the right way.",

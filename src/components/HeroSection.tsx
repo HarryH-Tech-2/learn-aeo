@@ -52,9 +52,7 @@ export default function HeroSection({ variant = "globe" }: { variant?: HeroVaria
       <div className="home-hero-grid home-width relative">
         <div className="home-hero-copy">
           <h1 className="hero-title">
-            {variant === "answer" ? <>How AI chooses <span>what to cite</span></>
-              : variant === "path" ? <>From SEO to <span>AI search</span></>
-              : <>Answer engine <span>optimization</span></>}
+            Learn <br />Answer Engine <span>Optimization</span>
           </h1>
           <p className="hero-subtitle">
             {variant === "globe"

@@ -8,6 +8,7 @@ import {
   formatIssued,
   isCertificateCode,
   linkedInAddUrl,
+  linkedInPostUrl,
   canExportCertificate,
   printedName,
   newCertificateCode,
@@ -72,8 +73,14 @@ describe("display helpers", () => {
   });
 });
 
-describe("linkedInAddUrl", () => {
-  it("prefills the LinkedIn add-certification form", () => {
+describe("LinkedIn links", () => {
+  it("shares only the public verification URL in a post", () => {
+    const u = new URL(linkedInPostUrl("ABCDEFGH23"));
+    expect(u.origin + u.pathname).toBe("https://www.linkedin.com/sharing/share-offsite/");
+    expect([...u.searchParams]).toEqual([["url", verifyUrl("ABCDEFGH23")]]);
+  });
+
+  it("supplies the credential fields for the profile form", () => {
     const u = new URL(linkedInAddUrl("ABCDEFGH23", new Date("2026-10-28T12:00:00Z")));
     expect(u.origin + u.pathname).toBe("https://www.linkedin.com/profile/add");
     expect(u.searchParams.get("startTask")).toBe("CERTIFICATION_NAME");

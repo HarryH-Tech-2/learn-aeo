@@ -25,7 +25,7 @@ export default function BeforeAfterPredict({ example, conceptId }: { example: Be
   return (
     <figure className="space-y-3">
       <figcaption className="font-sans text-sm font-semibold text-sand-100">
-        {revealed ? "The two versions" : "Which version would an AI answer be more likely to use? Tap one."}
+        {revealed ? "The two versions" : "Which version works better here? Pick one to see why."}
       </figcaption>
       <div className="grid gap-3 md:grid-cols-2">
         {order.map((side, i) => {
@@ -55,13 +55,13 @@ export default function BeforeAfterPredict({ example, conceptId }: { example: Be
         })}
       </div>
       {revealed ? (
-        <div className="max-w-[68ch] space-y-1" aria-live="polite">
+        <div className="beat-in space-y-1 rounded-xl border border-gold-500/30 bg-gold-500/10 p-4" aria-live="polite">
           {picked !== "skip" && (
             <p className={`font-sans text-sm font-semibold ${picked === "after" ? "text-cyan-400" : "text-gold-400"}`}>
-              {picked === "after" ? "Right: that's the improved version." : "Not quite: the other one is the improved version."}
+              {picked === "after" ? "You picked the stronger version." : "The other version works better."}
             </p>
           )}
-          <p className="font-sans text-sm leading-relaxed text-sand-400">{example.note}</p>
+          <p className="font-sans text-[0.95rem] leading-relaxed text-sand-200">{example.note}</p>
         </div>
       ) : (
         <button type="button" onClick={() => setPicked("skip")} className={`font-sans text-sm text-sand-400 underline underline-offset-4 hover:text-sand-200 ${FOCUS}`}>

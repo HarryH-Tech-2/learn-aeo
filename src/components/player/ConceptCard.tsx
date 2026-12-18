@@ -116,7 +116,12 @@ export default function ConceptCard({ concept, examplesFirst, eyebrow, confidenc
           markdown(beat.markdown)
         );
       case "quiz":
-        return quiz ? <ConceptQuiz key={quiz.id} question={quiz} conceptId={id} /> : null;
+        return quiz ? (
+          <div className="space-y-4">
+            {beat.withCode && example?.kind === "code" && <CodeBlock {...example} />}
+            <ConceptQuiz key={quiz.id} question={quiz} conceptId={id} />
+          </div>
+        ) : null;
       case "example":
         if (example?.kind === "answer") return <AnswerExperiment example={example} />;
         if (example?.kind === "walkthrough" && examplesFirst) return <SearchSequence example={example} conceptId={id} />;

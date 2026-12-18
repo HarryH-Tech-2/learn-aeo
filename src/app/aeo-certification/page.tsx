@@ -40,7 +40,7 @@ const STEPS = [
   },
   {
     title: "Share it",
-    body: "Add it to your LinkedIn profile in one click, or send the verification link to a client or employer.",
+    body: "Post your verification link on LinkedIn, add the certificate to your profile or send the link to a client or employer.",
   },
 ];
 
@@ -57,7 +57,7 @@ const FAQS = [
   {
     question: "Can someone check that my certificate is real?",
     answer:
-      "Yes. Each certificate carries its own verification link on learnaeo.com. Anyone who opens it sees the name on the certificate and the date it was issued.",
+      "Yes. Each certificate has a public verification link on learnaeo.com. It shows your first name, last initial, credential ID and issue date.",
   },
   {
     question: "Is the certificate accredited?",

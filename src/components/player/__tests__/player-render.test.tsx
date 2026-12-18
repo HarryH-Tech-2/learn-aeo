@@ -272,20 +272,26 @@ describe("ConceptCard hands-on examples", () => {
   });
 });
 
-describe("Lesson 1 content", () => {
-  it("puts an interactive example on the first screen of every lesson 1 concept", async () => {
-    const { LESSON_1 } = await import("@/lib/content/lesson-1");
+describe("Interactive lessons", () => {
+  it("opens each lesson with a unique simulation and every concept with an activity", async () => {
+    const { LESSONS, isLive } = await import("@/lib/lessons");
     const { AnswerExperiment } = await import("@/components/player/AnswerExperiment");
-    const intro = renderToStaticMarkup(<AnswerExperiment example={LESSON_1.warmup!} />);
-    expect(intro.match(/aria-pressed="false"/g)).toHaveLength(2);
-    expect(intro).toContain('role="status"');
-    for (const concept of LESSON_1.groups.flatMap(group => group.concepts)) {
-      const html = renderToStaticMarkup(
-        <ConceptCard concept={concept} examplesFirst={LESSON_1.examplesFirst} shown={1} />
-      );
-      expect(html, concept.id).toContain("Key idea");
-      expect(html, concept.id).toContain("<button");
-      expect(html, concept.id).not.toContain("Why it matters");
+    const live = LESSONS.filter(isLive);
+    expect(new Set(live.map(l => l.content.warmup?.question)).size).toBe(live.length);
+    for (const { id, content } of live) {
+      expect(content.warmup, id).toBeDefined();
+      const intro = renderToStaticMarkup(<AnswerExperiment example={content.warmup!} />);
+      expect(intro.match(/aria-pressed="false"/g)).toHaveLength(2);
+      expect(intro).toContain('role="status"');
+      for (const concept of content.groups.flatMap(group => group.concepts)) {
+        const html = renderToStaticMarkup(
+          <ConceptCard concept={concept} examplesFirst={content.examplesFirst} shown={1} />
+        );
+        expect(html, concept.id).toContain("Key idea");
+        expect(html, concept.id).toContain("<button");
+        expect(html, concept.id).not.toContain("Why it matters");
+        if (concept.example?.kind === "code") expect(html, concept.id).toContain("<pre");
+      }
     }
   });
 

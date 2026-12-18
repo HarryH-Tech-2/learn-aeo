@@ -63,6 +63,7 @@ type AnswerChoice = {
 };
 export type AnswerExample = {
   kind: "answer";
+  activity?: string;
   question: string;
   instruction: string;
   choices: [AnswerChoice, AnswerChoice];

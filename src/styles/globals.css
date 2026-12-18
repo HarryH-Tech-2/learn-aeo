@@ -1524,7 +1524,7 @@ nav .nav-wordmark {
 }
 .home-hero-copy { z-index: 1; }
 .hero-title {
-  font-size: clamp(3.4rem, 5.95vw, 5.2rem);
+  font-size: clamp(2.7rem, 5.65vw, 5.2rem);
   line-height: 1.015;
   letter-spacing: -.04em;
   font-weight: 700;
@@ -2442,15 +2442,13 @@ html:not(.light) .dash-tab-indicator {
   position: relative;
   overflow: hidden;
   border-radius: 1.75rem;
-  padding: 1.6rem;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
   border: 1px solid color-mix(in srgb, var(--rt-cyan-400) 22%, transparent);
   background:
     radial-gradient(ellipse 60% 90% at 0% 0%, color-mix(in srgb, var(--rt-cyan-400) 14%, transparent), transparent 70%),
     radial-gradient(ellipse 50% 80% at 100% 100%, color-mix(in srgb, var(--rt-gold-400) 12%, transparent), transparent 70%),
     var(--rt-obsidian-light);
-}
-@media (min-width: 768px) {
-  .lesson-hero { padding: 2rem 2.25rem; }
 }
 .lesson-hero-glow {
   position: absolute;
@@ -2462,12 +2460,11 @@ html:not(.light) .dash-tab-indicator {
   background: radial-gradient(circle, color-mix(in srgb, var(--rt-cyan-400) 22%, transparent), transparent 65%);
   pointer-events: none;
 }
-.lesson-hero[data-compact="true"] { padding: 1.25rem; margin-bottom: 1rem; }
-.lesson-hero[data-compact="true"] h1 { font-size: clamp(1.5rem, 4vw, 2.15rem); }
+.lesson-hero h1 { font-size: clamp(1.5rem, 4vw, 2.15rem); }
 @media (max-width: 639px) {
-  .lesson-hero[data-compact="true"] .lesson-hero-badge { position: absolute; top: 0; right: 0; width: 36px; height: 36px; }
-  .lesson-hero[data-compact="true"] nav { margin-right: 42px; margin-bottom: 16px; }
-  .lesson-hero[data-compact="true"] p { font-size: .95rem; }
+  .lesson-hero .lesson-hero-badge { position: absolute; top: 0; right: 0; width: 36px; height: 36px; }
+  .lesson-hero nav { margin-right: 42px; margin-bottom: 16px; }
+  .lesson-hero p { font-size: .95rem; }
 }
 .lesson-hero-badge {
   width: 5.5rem;
@@ -2507,25 +2504,69 @@ html:not(.light) .dash-tab-indicator {
   border: 1px solid color-mix(in srgb, var(--rt-gold-500) 16%, transparent);
   background: color-mix(in srgb, var(--rt-obsidian) 55%, transparent);
 }
+.lesson-player + section .lesson-preview-intro { display: none; }
 .lesson-outline-card {
-  padding: 1.25rem 1.4rem;
-  border-radius: 1.25rem;
-  border: 1px solid color-mix(in srgb, var(--rt-gold-500) 18%, transparent);
+  border-radius: 1rem;
+  border: 1px solid color-mix(in srgb, var(--rt-gold-500) 24%, transparent);
   background: var(--rt-obsidian-light);
 }
-.lesson-outline-num {
-  flex: none;
+.lesson-outline-card[open] {
+  background: linear-gradient(135deg, #478cff0e, transparent 60%), var(--rt-obsidian-light);
+}
+.lesson-outline-card summary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.15rem 1.35rem;
+  border-radius: inherit;
+  cursor: pointer;
+  list-style: none;
+}
+.lesson-outline-card summary::-webkit-details-marker { display: none; }
+.lesson-outline-card summary:hover { background: #458bff0d; }
+.lesson-part-number {
   display: grid;
   place-items: center;
-  width: 1.6rem;
-  height: 1.6rem;
-  margin-top: 0.1rem;
-  border-radius: 999px;
-  font-family: var(--font-display);
-  font-size: 0.8rem;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: .85rem;
+  background: #448aff1c;
   font-weight: 700;
-  color: #04122a;
-  background: linear-gradient(135deg, var(--rt-cyan-400), var(--rt-gold-400));
+  color: var(--rt-gold-400);
+}
+.lesson-outline-card[open] .lesson-part-number {
+  color: white;
+  background: linear-gradient(135deg, #3075fc, #184ebf);
+  box-shadow: 0 4px 14px #205eda33;
+}
+.lesson-ideas { padding: 0 1.35rem 1.4rem 2.7rem; }
+.lesson-ideas > div {
+  position: relative;
+  padding: 0 0 1rem 2.4rem;
+  border-left: 1px solid color-mix(in srgb, var(--rt-gold-500) 38%, transparent);
+}
+.lesson-ideas > div:last-child { padding-bottom: 0; border-color: transparent; }
+.lesson-ideas > div::before {
+  content: "";
+  position: absolute;
+  top: .4rem;
+  left: -.34rem;
+  width: .625rem;
+  height: .625rem;
+  border-radius: 50%;
+  background: var(--rt-gold-500);
+  box-shadow: 0 0 0 4px var(--rt-obsidian-light);
+}
+.lesson-practice {
+  color: #d6e6ff;
+  background: radial-gradient(ellipse at 100% 0%, #2154a8, transparent 65%), linear-gradient(125deg, #132f5b, #091c3b);
+}
+@media (max-width: 540px) {
+  .lesson-outline-card summary { gap: .7rem; padding: 1rem; }
+  .lesson-part-number { width: 2.25rem; height: 2.25rem; }
+  .lesson-ideas { padding: 0 1rem 1rem 2.1rem; }
+  .lesson-ideas > div { padding-left: 1.85rem; }
 }
 
 /* a concept's own quick question (src/components/player/ConceptQuiz.tsx) */

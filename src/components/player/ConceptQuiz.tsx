@@ -5,7 +5,7 @@ import type { Question } from "@/lib/lesson-types";
 import { trackEvent } from "@/lib/analytics";
 import QuestionCard from "./QuestionCard";
 
-/** A concept's own quick question, asked on the card as soon as the idea is explained (practice, no XP). */
+/** The concept's practice question can also be used as an opening prediction. */
 export default function ConceptQuiz({ question, conceptId }: { question: Question; conceptId: string }) {
   const [result, setResult] = useState<boolean | null>(null);
   return (
@@ -24,7 +24,7 @@ export default function ConceptQuiz({ question, conceptId }: { question: Questio
         />
       ) : (
         <p className="font-sans text-base text-sand-200" aria-live="polite">
-          {result ? "Got it first time. Read on." : "Done. The explanation above covers why."}
+          {result ? "Got it first time. " : "Practice complete. "}{question.explanation}
         </p>
       )}
     </section>

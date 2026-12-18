@@ -10,7 +10,7 @@ export type Beat =
   /** `why`: this is the last piece of explanation, so "Why it matters" closes it. */
   | { kind: "idea"; markdown: string; why: boolean }
   | { kind: "explain"; markdown: string; why: boolean }
-  | { kind: "quiz" }
+  | { kind: "quiz"; withCode?: boolean }
   | { kind: "example" }
   | { kind: "wrap" };
 
@@ -61,10 +61,16 @@ export function conceptBeats(concept: Concept, examplesFirst = false): Beat[] {
     { kind: "idea", markdown: first, why: last === 0 },
     ...rest.map((markdown, i): Beat => ({ kind: "explain", markdown, why: i === last - 1 })),
   ];
-  if (concept.quiz) beats.push({ kind: "quiz" });
-  if (concept.example) {
-    if (examplesFirst) beats.unshift({ kind: "example" });
-    else beats.push({ kind: "example" });
+  // Some questions refer directly to their snippet. Put the two together so
+  // the learner can inspect the reference while working out the answer.
+  if (examplesFirst && concept.quiz && concept.example?.kind === "code") {
+    beats.unshift({ kind: "quiz", withCode: true });
+  } else {
+    if (concept.quiz) beats.push({ kind: "quiz" });
+    if (concept.example) {
+      if (examplesFirst) beats.unshift({ kind: "example" });
+      else beats.push({ kind: "example" });
+    }
   }
   beats.push({ kind: "wrap" });
   return beats;

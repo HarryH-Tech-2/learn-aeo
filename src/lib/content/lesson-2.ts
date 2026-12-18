@@ -244,8 +244,28 @@ const GUARDIAN_ROBOTS: Source = {
 };
 
 export const LESSON_2: LessonContent = {
-  intro:
-    "Bots visit your site all day to collect pages for AI indexes and answers, and the well-behaved ones read your robots.txt before they take anything. Your job in this lesson is to make sure the right ones get in, and that nothing on your side turns them away by accident.",
+  intro: "You’re setting the crawl rules for a new site. Which bot gets through?",
+  examplesFirst: true,
+  warmup: {
+    kind: "answer",
+    activity: "Crawl test",
+    question: "Can a search crawler read the pricing page?",
+    instruction: "Try each robots.txt rule. This site allows all other crawlers by default.",
+    choices: [
+      {
+        label: "Block GPTBot",
+        passage: "User-agent: GPTBot\nDisallow: /",
+        response: "OAI-SearchBot can still fetch /pricing.",
+        feedback: "The rule names the training crawler. The search crawler has its own token.",
+      },
+      {
+        label: "Block OAI-SearchBot",
+        passage: "User-agent: OAI-SearchBot\nDisallow: /",
+        response: "OAI-SearchBot skips /pricing.",
+        feedback: "The slash covers every path, including the public pricing page. This rule leaves GPTBot alone.",
+      },
+    ],
+  },
 
   outro:
     "You now know who is knocking, what your robots.txt actually says to each of them, how to tell a real bot from an impostor, and where a CDN setting can overrule all of it. Lesson 3 is next, where you work on the passages those bots carry away.",
@@ -276,6 +296,12 @@ export const LESSON_2: LessonContent = {
         },
         {
           id: "c-user-fetchers",
+          example: {
+            kind: "before-after",
+            before: "I’ll apply one rule to every user-triggered visit.",
+            after: "I’ll check how each provider handles requests made on a user’s behalf.",
+            note: "Two fetchers can serve the same purpose and follow different crawl rules.",
+          },
           quiz: {"kind": "choice", "id": "cq-user-fetchers", "prompt": "Which of these does its vendor say honors robots.txt directives?", "options": ["Claude-User", "ChatGPT-User", "Perplexity-User", "Google's user-triggered fetchers"], "answer": 0, "explanation": "Anthropic says all of its bots, Claude-User included, honor robots.txt. OpenAI says robots.txt rules may not apply to ChatGPT-User, and Perplexity and Google say their user-triggered fetchers generally ignore them."},
           term: "User-triggered fetchers and agents play by different rules",
           summary: "Vendors do not all say the same thing about whether visits a user started obey robots.txt.",
@@ -435,6 +461,12 @@ export const LESSON_2: LessonContent = {
         },
         {
           id: "c-crawl-not-index",
+          example: {
+            kind: "before-after",
+            before: "We hid the members’ files by disallowing /members/ in robots.txt.",
+            after: "We require a member login before the server returns a private file.",
+            note: "A crawl directive leaves the URL accessible to anyone who opens it directly.",
+          },
           quiz: {"kind": "choice", "id": "cq-crawl-not-index", "prompt": "You want a page kept out of Google entirely. Which approach does Google recommend?", "options": ["noindex on a page Google can crawl, or password protection", "A Disallow line for the page in robots.txt", "Removing the page from your XML sitemap", "Adding the path to llms.txt"], "answer": 0, "explanation": "Google says robots.txt is not a mechanism for keeping a page out of Google, and a disallowed URL can still be indexed if it is linked elsewhere. noindex or a password keeps it out."},
           term: "robots.txt controls crawling, not indexing",
           summary: "A Disallow stops the fetch. It does not keep the URL out of an index, and it does not lock anything.",
@@ -448,6 +480,12 @@ export const LESSON_2: LessonContent = {
         },
         {
           id: "c-token-scope",
+          example: {
+            kind: "before-after",
+            before: "The name contains “bot,” so blocking it must stop training.",
+            after: "The vendor describes this token as a search crawler. I’ll check the separate training control.",
+            note: "A token’s documented purpose tells you what changing its rule affects.",
+          },
           quiz: {"kind": "match", "id": "cq-token-scope", "prompt": "Match each Disallow to what its vendor says it does.", "pairs": [{"term": "GPTBot", "definition": "Content should not be used to train generative AI foundation models"}, {"term": "OAI-SearchBot", "definition": "Not shown in ChatGPT search answers, though navigational links may still appear"}, {"term": "ClaudeBot", "definition": "Future materials excluded from AI model training datasets"}, {"term": "Claude-SearchBot", "definition": "Content not indexed for search optimization"}], "explanation": "Two of these are training opt-outs and two are search opt-outs. Read the vendor's definition of each token, not just its name."},
           term: "What each token does and does not control",
           summary: "Each vendor defines what a Disallow for its token means. Read the definition, not the name.",
@@ -653,6 +691,15 @@ export const LESSON_2: LessonContent = {
       concepts: [
         {
           id: "c-cdn-blocking",
+          example: {
+            kind: "walkthrough",
+            title: "Follow a request for /pricing",
+            steps: [
+              { label: "Crawl rule", text: "The public page is open to the search crawler.", code: "Allow: /pricing" },
+              { label: "Edge response", text: "The CDN challenges the crawler before the request reaches the site.", code: "403 Forbidden" },
+              { label: "Retest", text: "The team corrects the CDN rule for verified requests to this page. A new fetch returns the price.", code: "200 OK · Team plan · $24 per month" },
+            ],
+          },
           quiz: {"kind": "choice", "id": "cq-cdn-blocking", "prompt": "In Cloudflare's current docs, which AI policy covers chat fetch bots and browser-use agents?", "options": ["Agent", "Search", "Training", "None: Cloudflare cannot see them"], "answer": 0, "explanation": "Cloudflare's Agent behavior is automated activity acting in real time on a person's behalf, such as chat fetch bots and browser-use agents. Search and Training are separate policies."},
           term: "CDN and firewall bot rules",
           summary: "Your CDN can turn a bot away before robots.txt ever matters.",

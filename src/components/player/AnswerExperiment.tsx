@@ -13,7 +13,7 @@ export function AnswerExperiment({ example }: { example: AnswerExample }) {
   return (
     <figure className={styles.lab}>
       <figcaption>
-        <span className={styles.label}>Try it · Simulated search</span>
+        <span className={styles.label}>Try it · {example.activity ?? "Simulated search"}</span>
         <p className={styles.title}>{example.question}</p>
         <p className={styles.hint}>{example.instruction}</p>
       </figcaption>
@@ -38,7 +38,7 @@ export function AnswerExperiment({ example }: { example: AnswerExample }) {
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M10 2Q11 11 20 12Q11 13 10 22Q9 13 0 12Q9 11 10 2M20 0Q20 4 24 4Q20 4 20 8Q20 4 16 4Q20 4 20 0" />
             </svg>
-            {result ? "Example answer" : "Choose a card to see the answer"}
+            {result ? (example.activity ? "Result" : "Example answer") : "Choose a card to see the result"}
           </strong>
           {result && (
             <>

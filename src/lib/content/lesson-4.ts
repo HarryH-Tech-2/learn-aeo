@@ -213,8 +213,28 @@ const MAILCHIMP_HOME: Source = {
 };
 
 export const LESSON_4: LessonContent = {
-  intro:
-    "In Lesson 3 you wrote passages that people and engines can lift. Here you describe those pages, the people who write them and the organization behind them, in a form machines can read without guessing: structured data. You will also find out what markup no longer does, because some of the most repeated advice about it is out of date.",
+  intro: "The store changed its price this morning. Check what a machine will read.",
+  examplesFirst: true,
+  warmup: {
+    kind: "answer",
+    activity: "Price check",
+    question: "The product page says $48. Does its markup agree?",
+    instruction: "Try both versions of the offer for the same item.",
+    choices: [
+      {
+        label: "Current offer",
+        passage: "\"price\": \"48.00\", \"priceCurrency\": \"USD\"",
+        response: "The page and the offer both show $48.",
+        feedback: "The visible price and structured data agree. You still need to check the rest of the markup.",
+      },
+      {
+        label: "Cached offer",
+        passage: "\"price\": \"54.00\", \"priceCurrency\": \"USD\"",
+        response: "A shopper sees $48, but the offer says $54.",
+        feedback: "A price can be valid JSON and still be wrong. Update both from the same product record.",
+      },
+    ],
+  },
 
   outro:
     "You can now write JSON-LD that matches the page, test it with the right tool, pick the types Google still uses, tell a client honestly what markup does today, and describe your brand, your site and your authors as unambiguous entities joined by one @id. Lesson 5 is next, where you work on what the rest of the web says about that entity.",
@@ -502,6 +522,15 @@ export const LESSON_4: LessonContent = {
         },
         {
           id: "c-article",
+          example: {
+            kind: "walkthrough",
+            title: "Connect an article to the facts on its page",
+            steps: [
+              { label: "Headline", text: "Start with the title readers see above the story.", code: "\"headline\": \"Inside the Vale workshop\"" },
+              { label: "Byline", text: "The byline credits a person. Give that person a name in the author field.", code: "\"author\": { \"@type\": \"Person\", \"name\": \"Jo Park\" }" },
+              { label: "Date", text: "The story first appeared on October 8. Preserve that publication date when editing it.", code: "\"datePublished\": \"2026-10-08\"" },
+            ],
+          },
           quiz: {
             kind: "choice",
             id: "cq-article",
@@ -770,6 +799,12 @@ export const LESSON_4: LessonContent = {
         },
         {
           id: "c-markup-and-ai",
+          example: {
+            kind: "before-after",
+            before: "Add schema to guarantee a citation.",
+            after: "Describe the visible content accurately, then check which answers cite the page.",
+            note: "Markup can clarify the page. Selection happens separately.",
+          },
           quiz: {
             kind: "passage",
             id: "cq-markup-and-ai",
@@ -842,6 +877,15 @@ export const LESSON_4: LessonContent = {
       concepts: [
         {
           id: "c-entity",
+          example: {
+            kind: "walkthrough",
+            title: "Separate two businesses with the same name",
+            steps: [
+              { label: "Name", text: "A directory search returns two records named Vale.", code: "Vale · Vale" },
+              { label: "Context", text: "Look at the service and location before connecting records.", code: "Vale Bikes, Portland · Vale Tea, Austin" },
+              { label: "Identity", text: "Only the Portland profile points back to the bike shop’s official domain. Keep the tea shop separate.", code: "Vale Bikes → vale-bikes.example" },
+            ],
+          },
           quiz: {
             kind: "choice",
             id: "cq-entity",
@@ -868,6 +912,12 @@ export const LESSON_4: LessonContent = {
         },
         {
           id: "c-same-as",
+          example: {
+            kind: "before-after",
+            before: "Link the bike shop’s sameAs to a directory of all Portland stores.",
+            after: "Link sameAs to the bike shop’s official social profile.",
+            note: "A category page describes many stores. An identity link needs to identify this one.",
+          },
           quiz: {
             kind: "choice",
             id: "cq-same-as",

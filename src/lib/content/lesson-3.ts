@@ -208,8 +208,29 @@ const GOVUK_HOLIDAY: Source = {
 };
 
 export const LESSON_3: LessonContent = {
-  intro:
-    "The bots you let in during Lesson 2 collect your pages, and AI answers are written from the passages they find there. In this lesson you learn to write passages that are easy to lift, easy to check and safe to quote, and to tell the advice the engines actually give from the advice they don't.",
+  intro: "An editor has room for one sentence. Which one can stand on its own?",
+  examplesFirst: true,
+  warmup: {
+    kind: "answer",
+    activity: "Passage comparison",
+    question: "How long does a Northwind trial last?",
+    instruction: "Give the engine one passage at a time, without the surrounding page.",
+    choices: [
+      {
+        label: "Under a heading",
+        passage: "It lasts 14 days and includes the full set of features.",
+        response: "Something lasts 14 days. I can’t identify the product or offer.",
+        feedback: "Both nouns were in the heading. A reader who sees this sentence alone loses them.",
+      },
+      {
+        label: "Self-contained",
+        passage: "Northwind’s free trial lasts 14 days and includes every feature.",
+        response: "Northwind offers a 14-day free trial with every feature.",
+        citation: "northwind.example/trial",
+        feedback: "The product, offer and duration travel together when someone quotes the passage.",
+      },
+    ],
+  },
 
   outro:
     "You can now lead with the answer, write passages and numbers that stand on their own, lay them out in headings, lists and tables that keep their meaning, and back them with honest dates, named authors and real sources. Lesson 4 is next, where you describe those pages to machines with structured data.",
@@ -369,6 +390,15 @@ export const LESSON_3: LessonContent = {
       concepts: [
         {
           id: "c-passage-ranking",
+          example: {
+            kind: "walkthrough",
+            title: "Find the answer in a long handbook",
+            steps: [
+              { label: "Question", text: "A buyer asks how to return an opened box.", code: "Can I return an opened kit?" },
+              { label: "Page", text: "The handbook covers orders, delivery and returns. The title alone doesn’t answer the question.", code: "Customer handbook" },
+              { label: "Passage", text: "One paragraph answers both the question and its time limit.", code: "You can return an opened Vale kit within 30 days of delivery." },
+            ],
+          },
           quiz: {
             kind: "choice",
             id: "cq-passage-ranking",
@@ -395,6 +425,12 @@ export const LESSON_3: LessonContent = {
         },
         {
           id: "c-engines-on-passages",
+          example: {
+            kind: "before-after",
+            before: "Split the return policy into six pages of exactly 100 words each.",
+            after: "Keep the policy together and use headings for deadlines, refunds and exceptions.",
+            note: "A reader can find the right passage without losing the conditions that go with it.",
+          },
           quiz: {
             kind: "match",
             id: "cq-engines-on-passages",
@@ -832,6 +868,12 @@ export const LESSON_3: LessonContent = {
         },
         {
           id: "c-people-first",
+          example: {
+            kind: "before-after",
+            before: "We read five reviews and agree this is an excellent grinder.",
+            after: "We ground 20 g of beans on each setting. On fine, 2 g remained in the hopper.",
+            note: "The second reviewer gives the reader a first-hand observation and a way to repeat the test.",
+          },
           quiz: {
             kind: "choice",
             id: "cq-people-first",

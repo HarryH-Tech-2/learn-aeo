@@ -214,8 +214,28 @@ const APPLEBOT: Source = {
 };
 
 export const LESSON_6: LessonContent = {
-  intro:
-    "Each AI search platform publishes its own rules: where its answers get their web results, which bot to let in, what it shows and how it credits sources. In this lesson you take them one at a time (Google, Gemini, ChatGPT, Claude, Perplexity, Microsoft Copilot and Apple), plus the AI agents that now browse for users. You use only what each platform documents about itself, note where it documents nothing, and finish with a fair way to test your pages on all of them.",
+  intro: "One page, two platforms. Try changing who can fetch it.",
+  examplesFirst: true,
+  warmup: {
+    kind: "answer",
+    activity: "Crawler comparison",
+    question: "Which search crawler can read the guide?",
+    instruction: "Each rule applies only to the named bot. All other requests succeed.",
+    choices: [
+      {
+        label: "Rule A",
+        passage: "Disallow /guide for Googlebot.",
+        response: "OAI-SearchBot can fetch the guide. Googlebot skips it.",
+        feedback: "A Googlebot rule affects Google’s crawl. Check the other platform separately.",
+      },
+      {
+        label: "Rule B",
+        passage: "Disallow /guide for OAI-SearchBot.",
+        response: "Googlebot can fetch the guide. OAI-SearchBot skips it.",
+        feedback: "This time the rule targets ChatGPT search. A successful fetch still leaves the citation decision open.",
+      },
+    ],
+  },
 
   outro:
     "You now know, for each platform, where its answers come from, which bot or setting controls your place in them, what it says about showing sources, and how to test it by hand. You also know where the vendors stay silent: none of them publishes a list of AI ranking factors. Lesson 7 is next, where you turn these one-off tests into ongoing measurement.",
@@ -227,6 +247,17 @@ export const LESSON_6: LessonContent = {
       concepts: [
         {
           id: "c-google-eligibility",
+          example: {
+            kind: "gates",
+            title: "Can Google use this guide as a supporting link?",
+            intro: "Change the settings on this sample guide to make it eligible.",
+            gates: [
+              { label: "Google has indexed the guide", on: true, offReason: "The guide needs to be in the index first." },
+              { label: "The guide can appear with a snippet", on: false, offReason: "The current snippet restriction prevents this page from qualifying." },
+              { label: "The site allows inclusion in AI features", on: false, offReason: "The site has opted out. Check the site setting as well as the page." },
+            ],
+            pass: "The guide meets these eligibility checks. Which sources appear still depends on the question.",
+          },
           quiz: {
             kind: "choice",
             id: "cq-google-eligibility",
@@ -317,6 +348,12 @@ export const LESSON_6: LessonContent = {
         },
         {
           id: "c-google-measure",
+          example: {
+            kind: "before-after",
+            before: "Count every Web impression as an AI Overview impression.",
+            after: "Use the AI feature report for AI impressions and label the broader Web total separately.",
+            note: "The broader total also includes other search experiences.",
+          },
           quiz: {
             kind: "choice",
             id: "cq-google-measure",
@@ -452,6 +489,15 @@ export const LESSON_6: LessonContent = {
         },
         {
           id: "c-chatgpt-shopping",
+          example: {
+            kind: "walkthrough",
+            title: "Inspect a shopping recommendation",
+            steps: [
+              { label: "Request", text: "The shopper needs a pack under $60 with a padded laptop pocket." },
+              { label: "Product data", text: "The product record lists a padded pocket and a 15-inch limit.", code: "Vale Daypack · 15 in · $55" },
+              { label: "Offer", text: "Check the merchant link for this size and price. A similar-looking model may have a different offer.", code: "Vale Daypack · $55 · In stock" },
+            ],
+          },
           quiz: {
             kind: "choice",
             id: "cq-chatgpt-shopping",

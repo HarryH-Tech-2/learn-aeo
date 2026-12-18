@@ -53,7 +53,12 @@ export function canExportCertificate(s: { cert: { name: string } | null; unsaved
   return !!s.cert && !s.unsaved && s.imageReady;
 }
 
-/** LinkedIn's "add license or certification" form, prefilled with this certificate. */
+/** Open the post composer with the public credential, never the signed-in certificate page. */
+export function linkedInPostUrl(code: string): string {
+  return `https://www.linkedin.com/sharing/share-offsite/?${new URLSearchParams({ url: verifyUrl(code) })}`;
+}
+
+/** LinkedIn may require manual entry even when we supply the credential fields. */
 export function linkedInAddUrl(code: string, issuedAt: Date): string {
   const q = new URLSearchParams({
     startTask: "CERTIFICATION_NAME",
