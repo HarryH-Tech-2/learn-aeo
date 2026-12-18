@@ -23,6 +23,7 @@ describe("author on the page", () => {
   it("the About page has the author section with the LinkedIn profile", () => {
     const html = renderToStaticMarkup(<AboutContent />);
     expect(html).toContain('id="author"');
+    expect(html).toContain('src="/about/harry-320.webp"');
     expect(html).toContain("Harry Harrison");
     expect(html).toContain(`href="${LINKEDIN}"`);
   });

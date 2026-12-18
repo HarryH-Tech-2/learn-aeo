@@ -66,7 +66,7 @@ export const PLANS: Record<PlanId, Plan> = {
       "Hands-on exercises, quick checks and an audit in every lesson",
       "Sources on every concept, with the date they were checked",
       "Certificate with a verify link, to share on LinkedIn",
-      "XP, levels, badges and the leaderboard",
+      "XP, levels and badges",
       "14-day money-back guarantee",
     ],
     envKey: "STRIPE_PRICE_ID",

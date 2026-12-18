@@ -9,7 +9,7 @@ export default function FaqList({ items, openFirst = false }: { items: readonly 
           <summary>
             <h3>{question}</h3>
           </summary>
-          <p>{answer}</p>
+          <div className="faq-answer"><p>{answer}</p></div>
         </details>
       ))}
     </div>

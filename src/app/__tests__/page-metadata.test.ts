@@ -31,7 +31,6 @@ const PUBLIC: [string, string, () => Promise<PageModule>][] = [
   ["/contact", "contact", () => import("@/app/contact/page")],
   ["/pricing", "pricing", () => import("@/app/pricing/page")],
   ["/get-started", "get-started", () => import("@/app/get-started/page")],
-  ["/leaderboard", "leaderboard", () => import("@/app/leaderboard/page")],
   ["/privacy", "privacy", () => import("@/app/privacy/page")],
   ["/terms", "terms", () => import("@/app/terms/page")],
   ["/blog", "blog", () => import("@/app/blog/page")],

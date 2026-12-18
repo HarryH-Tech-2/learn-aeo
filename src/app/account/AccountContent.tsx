@@ -213,7 +213,7 @@ export default function AccountContent() {
           {/* Profile */}
           <section className="card-ancient acct-card p-6 mb-6">
             <h2 className="font-display text-xl font-bold text-sand-100 mb-1">Profile</h2>
-            <p className="font-body text-sm text-sand-400 mb-5">This name goes on your certificate and the leaderboard.</p>
+            <p className="font-body text-sm text-sand-400 mb-5">This name goes on your certificate.</p>
             <div className="flex flex-col sm:flex-row gap-3 sm:items-end">
               <label className="block flex-1">
                 <span className="font-body text-xs text-sand-400 uppercase tracking-wider">Display name</span>

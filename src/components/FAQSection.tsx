@@ -101,7 +101,7 @@ export default function FAQSection() {
         <h2 id="faq-title" className="home-heading">Frequently asked questions</h2>
         <nav aria-label="Question topics">
           {topics.map(topic => (
-            <a key={topic.id} href={`#faq-${topic.id}`}>{topic.label}<span aria-hidden="true">↓</span></a>
+            <a key={topic.id} href={`#faq-${topic.id}`}>{topic.label}</a>
           ))}
         </nav>
         <p>Still have a question? <a href="#contact">Write to us</a></p>

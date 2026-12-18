@@ -17,7 +17,6 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import DashboardHero from "@/components/DashboardHero";
 import BadgeShelf from "@/components/BadgeShelf";
-import Leaderboard from "@/components/Leaderboard";
 import { planById, PLANS } from "@/lib/plans";
 import { fetchJson } from "@/lib/fetch-json";
 import { CERTIFICATE } from "@/lib/certificate";
@@ -44,7 +43,6 @@ type Me = {
 const TABS = [
   { id: "journey", label: "Lessons", short: "Lessons" },
   { id: "badges", label: "Badges", short: "Badges" },
-  { id: "ranks", label: "Leaderboard", short: "Ranks" },
   { id: "certificate", label: "Certificate", short: "Certificate" },
 ] as const;
 type TabId = (typeof TABS)[number]["id"];
@@ -262,16 +260,6 @@ function DashboardInner() {
         {/* Badge Shelf */}
         <div>
           <BadgeShelf badges={badges} />
-        </div>
-
-          </>
-        )}
-
-        {tab === "ranks" && (
-          <>
-        {/* Leaderboard */}
-        <div>
-          <Leaderboard limit={10} showFullLink />
         </div>
 
           </>

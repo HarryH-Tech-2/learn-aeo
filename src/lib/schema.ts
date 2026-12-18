@@ -33,6 +33,7 @@ export function personSchema() {
     name: AUTHOR.name,
     url: AUTHOR.pageUrl,
     jobTitle: AUTHOR.jobTitle,
+    image: absoluteUrl(AUTHOR.image),
     description: AUTHOR.bio,
     sameAs: [AUTHOR.linkedIn],
   };

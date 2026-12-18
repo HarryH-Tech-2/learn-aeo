@@ -73,7 +73,6 @@ export default function AboutContent() {
   const live = LESSON_CATALOG.filter((l) => l.status === "live");
   const stats = courseStats();
   const parts = courseParts();
-  const initials = AUTHOR.name.split(" ").map((w) => w[0]).join("");
   return (
     <main className="grain-overlay">
       <Navbar />
@@ -222,7 +221,7 @@ export default function AboutContent() {
             Who writes {SITE.name}
           </h2>
           <div className="about-author">
-            <span aria-hidden="true" className="about-author-avatar">{initials}</span>
+            <img className="about-author-avatar" src={AUTHOR.image} alt={AUTHOR.name} width="88" height="88" loading="lazy" />
             <div className="space-y-3">
               <div>
                 <p className="font-display text-xl font-semibold text-sand-100">{AUTHOR.name}</p>

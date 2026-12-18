@@ -18,7 +18,6 @@ const GROUPS = [
       { href: "/aeo-certification", label: "Certification" },
       { href: "/pricing", label: "Pricing" },
       { href: "/get-started", label: "Get started" },
-      { href: "/leaderboard", label: "Leaderboard" },
     ],
   },
   {

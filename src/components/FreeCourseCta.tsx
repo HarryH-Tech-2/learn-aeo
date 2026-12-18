@@ -12,7 +12,7 @@ import { trackEvent } from "@/lib/analytics";
 
 export const FREE_COURSE_LINES = [
   "Every live lesson, and each new one as it is released",
-  "Your XP, levels, badges and the leaderboard",
+  "Your XP, levels and badges",
   "Your certificate when you finish",
 ];
 

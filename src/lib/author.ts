@@ -6,6 +6,7 @@ import { absoluteUrl } from "./site";
 
 export const AUTHOR = {
   name: "Harry Harrison",
+  image: "/about/harry-320.webp",
   /** The on-site author section that bylines link to. */
   path: "/about#author",
   pageUrl: absoluteUrl("/about#author"),

@@ -673,15 +673,11 @@ a.about-lesson-chip:hover {
   }
 }
 .about-author-avatar {
-  display: grid;
-  place-items: center;
-  width: 4.5rem;
-  height: 4.5rem;
+  width: 5.5rem;
+  height: 5.5rem;
+  object-fit: cover;
+  object-position: center 35%;
   border-radius: 9999px;
-  background: linear-gradient(135deg, var(--rt-cyan-600), var(--rt-cyan-700));
-  color: #fff;
-  font-size: 1.5rem;
-  font-weight: 700;
 }
 @media (prefers-reduced-motion: reduce) {
   .about-part > div {
@@ -1065,7 +1061,7 @@ html.light footer.site-footer {
   z-index: 1;
   background: linear-gradient(90deg, transparent, #76ceff, transparent);
 }
-.site-footer a:focus-visible, .footer-motion:focus-visible {
+.site-footer a:focus-visible {
   outline: 2px solid #82dfff;
   outline-offset: 4px;
 }
@@ -1084,7 +1080,7 @@ html.light footer.site-footer {
   width: 100%;
   bottom: 0;
 }
-.footer-motion, .footer-signal { display: none; }
+.footer-signal { display: none; }
 @keyframes footer-transmit {
   0% { offset-distance: 0%; opacity: 0; }
   8%, 92% { opacity: 1; }
@@ -1100,18 +1096,6 @@ html.light footer.site-footer {
     html.anim-ready .footer-horizon[data-moving="true"] .footer-signal {
       animation-play-state: running;
     }
-    html.js .footer-motion {
-      display: grid;
-      place-items: center;
-      border: 1px solid #91bcff52;
-      background: #081b3c;
-      color: #bfe4ff;
-      border-radius: 50%;
-      width: 2.25rem;
-      height: 2.25rem;
-      flex-shrink: 0;
-    }
-    .footer-motion:hover { color: white; border-color: currentColor; }
   }
 }
 /* ── Cookie notice (CookieScroll.tsx): an answer engine's reply ── */
@@ -1373,20 +1357,35 @@ html.light footer.site-footer {
 .faq-intro { position: sticky; top: 7rem; }
 .faq-intro nav { display: grid; margin-block: 1.65rem; }
 .faq-intro nav a {
-  display: flex;
-  justify-content: space-between;
   padding: .8rem 0;
   border-bottom: 1px solid #dce4f2;
   color: var(--color-sand-300);
   font-weight: 600;
 }
-.faq-intro nav span, .faq-intro a:hover, .faq-intro p a { color: #1958d5; }
+.faq-intro a:hover, .faq-intro p a { color: #1958d5; }
 .faq-intro p a { text-decoration: underline; text-underline-offset: .18em; }
 .faq-groups { gap: 1.4rem; }
 .faq-list { padding-inline: clamp(1rem, 2vw, 1.6rem); }
 .faq-item + .faq-item { border-top: 1px solid #e3e9f4; }
 .faq-item summary { list-style: none; cursor: pointer; }
 .faq-item summary::-webkit-details-marker { display: none; }
+/* Animate the native disclosure to the answer's natural height in both directions. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports selector(details::details-content) and (transition-behavior: allow-discrete) {
+    .faq-item::details-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows .32s cubic-bezier(.22, 1, .36, 1),
+        opacity .2s ease, content-visibility .32s allow-discrete;
+    }
+    .faq-item[open]::details-content {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .faq-answer { min-height: 0; overflow: hidden; }
+  }
+}
 .faq-item summary h3 {
   display: flex;
   margin: 0;
@@ -1416,7 +1415,7 @@ html.light footer.site-footer {
   font-size: 1rem;
   line-height: 1.7;
   color: #405575;
-  margin: -.35rem 2.8rem 1.4rem 0;
+  margin: 0 2.8rem 1.4rem 0;
 }
 .preview-lesson h4 button:focus-visible, .faq-item summary:focus-visible {
   outline: 3px solid #2868e4;
@@ -1428,7 +1427,7 @@ html.light footer.site-footer {
   .course-part:not(:last-of-type)::before { display: none; }
   .faq-intro { position: static; }
   .faq-intro nav { display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; margin: 1rem 0; }
-  .faq-intro nav a { gap: .5rem; padding-block: .5rem; }
+  .faq-intro nav a { padding-block: .5rem; }
 }
 @media (max-width: 42rem) {
   .curriculum > h2 { margin-bottom: 1.4rem; }
