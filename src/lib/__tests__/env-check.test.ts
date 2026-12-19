@@ -43,6 +43,10 @@ describe("checkProductionEnv", () => {
     ]);
   });
 
+  it("accepts Stripe's newer live secret keys (rk_live_…)", () => {
+    expect(check({ STRIPE_SECRET_KEY: "rk_live_abc" }).problems).toEqual([]);
+  });
+
   it("lists missing and blank variables", () => {
     expect(check({ STRIPE_WEBHOOK_SECRET: undefined }).missing).toEqual(["STRIPE_WEBHOOK_SECRET"]);
     expect(check({ CRON_SECRET: "   " }).missing).toEqual(["CRON_SECRET"]);
@@ -50,6 +54,7 @@ describe("checkProductionEnv", () => {
 
   it.each([
     ["STRIPE_SECRET_KEY", { STRIPE_SECRET_KEY: "sk_test_abc" }],
+    ["STRIPE_SECRET_KEY", { STRIPE_SECRET_KEY: "rk_test_abc" }],
     ["STRIPE_WEBHOOK_SECRET", { STRIPE_WEBHOOK_SECRET: "abc" }],
     ["STRIPE_PRICE_ID", { STRIPE_PRICE_ID: "prod_1" }],
     ["STRIPE_PRICE_MONTHLY", { STRIPE_PRICE_MONTHLY: "1000" }],

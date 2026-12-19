@@ -41,7 +41,7 @@ export function checkProductionEnv(env, siteUrl) {
     if (has(k) && cond(val(k))) problems.push(`${k}: ${why}`);
   };
 
-  flag("STRIPE_SECRET_KEY", (v) => !v.startsWith("sk_live_"), "must be a live key (sk_live_…) in production");
+  flag("STRIPE_SECRET_KEY", (v) => !/^(sk|rk)_live_/.test(v), "must be a live key (sk_live_… or rk_live_…) in production");
   flag("STRIPE_WEBHOOK_SECRET", (v) => !v.startsWith("whsec_"), "must be the endpoint's signing secret (whsec_…)");
   flag("STRIPE_PRICE_ID", (v) => !v.startsWith("price_"), "must be a Stripe Price id (price_…)");
   flag("STRIPE_PRICE_MONTHLY", (v) => !v.startsWith("price_"), "must be a Stripe Price id (price_…)");
