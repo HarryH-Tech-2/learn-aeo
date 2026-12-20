@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import type { LessonMeta, Question } from "@/lib/lesson-types";
 import type { LiveLesson } from "@/lib/lessons";
 import { lessonPath } from "@/lib/lesson-catalog";
+import { practiceTools } from "@/lib/tools";
 import {
   auditEventParams,
   beatEventParams,
@@ -412,6 +413,11 @@ export default function LessonPlayer({ lesson, onXP, onAuditComplete, upgrade, n
                 <div className="max-w-[68ch] rounded-xl border-l-2 border-cyan-500 bg-cyan-500/5 py-3 pl-4 pr-4">
                   <h3 className="mb-1.5 font-sans text-sm font-semibold text-cyan-400">Debrief</h3>
                   <p className={PROSE}>{x.debrief}</p>
+                  {practiceTools(lesson.id).length > 0 && (
+                    <a href="#site-practice" className={`mt-3 inline-block font-semibold text-blue-700 hover:underline ${FOCUS}`}>
+                      Try it on your own site <span aria-hidden="true">↓</span>
+                    </a>
+                  )}
                 </div>
               }
             />

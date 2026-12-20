@@ -47,14 +47,20 @@ function CheckoutError({ message }: { message: string }) {
   );
 }
 
+function GuaranteeIcon({ className }: { className: string }) {
+  return (
+    <svg aria-hidden="true" className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 2.5c2.5 1.8 5.2 2.8 8 3.2v5.4c0 4.9-3.2 8.4-8 10.4-4.8-2-8-5.5-8-10.4V5.7c2.8-.4 5.5-1.4 8-3.2Z" />
+      <path d="m8.5 11.8 2.4 2.4 4.8-5" />
+    </svg>
+  );
+}
+
 /** The guarantee, repeated under every buy button. */
 function GuaranteeLine() {
   return (
     <p className="font-body text-xs text-gold-400/90 text-center mt-3 flex items-center justify-center gap-1.5">
-      <svg className="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z" />
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4" />
-      </svg>
+      <GuaranteeIcon className="size-3.5 shrink-0" />
       14-day money-back guarantee
     </p>
   );
@@ -166,7 +172,7 @@ export default function PricingSection({ headingAs: Heading = "h2" }: { headingA
           <CheckoutNotice />
         </Suspense>
 
-        <div className="text-center mb-14">
+        <div className={`text-center ${freeCourse ? "mb-14" : "mb-7"}`}>
           {Heading === "h1" && (
             <div className="reveal inline-flex items-center gap-3 mb-6">
               <span className="h-px w-12 bg-gold-700" />
@@ -185,18 +191,17 @@ export default function PricingSection({ headingAs: Heading = "h2" }: { headingA
         </div>
 
         {/* The guarantee up front: people who left checkout never had a card declined, they hesitated (src/lib/checkout-copy.ts) */}
-        <div className={`reveal flex justify-center mb-10 ${freeCourse ? "hidden" : ""}`} style={reveal(0.25)}>
-          <div className="guarantee-seal inline-flex items-center gap-4 border border-gold-500/40 bg-obsidian-light/70 pl-2 pr-6 py-2 rounded-full">
-            <span className="guarantee-seal-disc" aria-hidden="true">
-              <span className="font-display text-lg font-semibold leading-none">14</span>
-              <span className="font-body text-[8px] tracking-[0.2em] uppercase leading-none mt-0.5">days</span>
+        {!freeCourse && (
+          <div className="reveal mx-auto mb-12 flex w-fit max-w-full items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm shadow-slate-900/5 max-[360px]:flex-col max-[360px]:text-center sm:gap-4 sm:pr-6" style={reveal(0.25)}>
+            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-blue-50 text-blue-700 sm:size-12">
+              <GuaranteeIcon className="size-6 sm:size-7" />
             </span>
-            <span className="text-left">
-              <span className="block font-body text-sm md:text-base text-sand-100 font-medium">14-day money-back guarantee</span>
-              <span className="block font-body text-xs md:text-sm text-sand-400">Not for you? Email us within 14 days for a full refund.</span>
-            </span>
+            <div>
+              <p className="text-balance text-[0.9375rem] font-bold leading-snug tracking-tight text-slate-900 sm:text-base">14-day money-back guarantee</p>
+              <p className="mt-1 text-pretty text-sm leading-5 text-slate-600">Email us within 14 days of purchase for a full refund.</p>
+            </div>
           </div>
-        </div>
+        )}
 
         {!freeCourse && <PppBanner />}
 

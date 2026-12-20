@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { LiveLesson } from "@/lib/lessons";
 import type { Source } from "@/lib/lesson-types";
 import { AUTHOR } from "@/lib/author";
+import { practiceTools, toolPath } from "@/lib/tools";
 
 /** Every source the lesson cites (concept cards and the worked example), each URL once, in order of first use. */
 export function lessonSources(lesson: LiveLesson): Source[] {
@@ -18,6 +19,7 @@ export function lessonSources(lesson: LiveLesson): Source[] {
  */
 export default function LessonOverview({ lesson }: { lesson: LiveLesson }) {
   const sources = lessonSources(lesson);
+  const tools = practiceTools(lesson.id);
   const { groups, intro, exercise, example, audit } = lesson.content;
   const chevron = (
     <svg aria-hidden="true" className="shrink-0 text-cyan-400 motion-safe:transition-transform group-open:rotate-180"
@@ -79,6 +81,23 @@ export default function LessonOverview({ lesson }: { lesson: LiveLesson }) {
           <p><strong className="mb-1 block text-white">Final audit</strong>{audit.length} questions</p>
         </div>
       </section>
+
+      {tools.length > 0 && (
+        <section id="site-practice" aria-labelledby="practice-heading" className="mt-6 scroll-mt-28 rounded-2xl border border-blue-200 bg-blue-50 p-5 sm:p-7">
+          <p className="text-xs font-bold uppercase tracking-widest text-blue-700">Optional practice</p>
+          <h3 id="practice-heading" className="mt-1 text-2xl font-bold tracking-tight text-sand-100">Try it on your own site</h3>
+          {tools.map(tool => (
+            <div key={tool.slug} className="mt-3 [&+div]:border-t [&+div]:border-blue-200 [&+div]:pt-4">
+              {tool.advanced && <h4 className="mb-1 font-semibold text-sand-100">Advanced practice</h4>}
+              <p className="leading-relaxed">{tool.practice}</p>
+              <a className="mt-1 inline-flex min-h-11 items-center gap-1.5 font-semibold text-blue-700 hover:underline"
+                href={toolPath(tool.slug)} target="_blank" rel="noopener">
+                Open {tool.name} <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </div>
+          ))}
+        </section>
+      )}
 
       <details className="lesson-outline-card group mt-6">
         <summary>

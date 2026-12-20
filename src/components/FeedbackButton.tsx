@@ -1,15 +1,57 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useRef, useState } from "react";
 
-type FeedbackButtonProps = {
-  /** Optional label identifying which page or surface the feedback is about. */
-  page?: string;
-};
-
-export default function FeedbackButton({ page }: FeedbackButtonProps) {
+export default function FeedbackButton() {
+  const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
+
+  return (
+    <>
+      <button
+        type="button"
+        aria-label="Give feedback"
+        title="Give feedback"
+        aria-haspopup="dialog"
+        className="feedback-trigger btn-primary fixed z-40 size-12 no-print"
+        onClick={() => {
+          setOpen(true);
+          dialog.current?.showModal();
+        }}
+      >
+        <svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round">
+          <path d="M7 4h10a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5h-6l-5 3v-3.1A5 5 0 0 1 2 14V9a5 5 0 0 1 5-5Z" />
+          <path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01" strokeLinecap="round" strokeWidth="2.5" />
+        </svg>
+      </button>
+      <dialog
+        ref={dialog}
+        aria-label="Give feedback"
+        className="feedback-dialog no-print m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-md rounded-2xl bg-white text-sand-100 shadow-xl backdrop:bg-slate-950/50"
+        onClose={() => setOpen(false)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+      >
+        <div className="relative p-5 sm:p-7">
+          <button
+            type="button"
+            onClick={() => dialog.current?.close()}
+            aria-label="Close feedback"
+            className="absolute top-2 right-2 grid size-11 place-items-center rounded-full text-sand-400 hover:bg-obsidian-light"
+          >
+            <svg aria-hidden="true" className="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+          {open && <FeedbackForm close={() => dialog.current?.close()} />}
+        </div>
+      </dialog>
+    </>
+  );
+}
+
+function FeedbackForm({ close }: { close: () => void }) {
   const [rating, setRating] = useState<number | null>(null);
   const [message, setMessage] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">(
@@ -17,22 +59,9 @@ export default function FeedbackButton({ page }: FeedbackButtonProps) {
   );
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  function resetForm() {
-    setRating(null);
-    setMessage("");
-    setState("idle");
-    setErrorMsg(null);
-  }
-
-  function close() {
-    setOpen(false);
-    // Delay reset so exit animation doesn't show empty form
-    setTimeout(resetForm, 300);
-  }
-
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!message.trim()) return;
+    if (!message.trim() || state === "sending") return;
 
     setState("sending");
     setErrorMsg(null);
@@ -44,7 +73,7 @@ export default function FeedbackButton({ page }: FeedbackButtonProps) {
         body: JSON.stringify({
           message: message.trim(),
           rating,
-          page: page ?? (typeof window !== "undefined" ? window.location.pathname : undefined),
+          page: window.location.pathname,
         }),
       });
 
@@ -60,181 +89,55 @@ export default function FeedbackButton({ page }: FeedbackButtonProps) {
     }
   }
 
+  if (state === "sent") {
+    return (
+      <div className="py-4 text-center" role="status">
+        <h2 className="mb-2 text-xl font-bold">Thank you</h2>
+        <p className="mb-6 text-sand-400">We received your feedback.</p>
+        <button onClick={close} className="btn-primary">Close</button>
+      </div>
+    );
+  }
+
   return (
-    <>
-      {/* Floating button */}
-      <button
-        onClick={() => setOpen(true)}
-        className="fixed bottom-6 right-6 z-40 flex items-center gap-2 px-4 py-3 bg-obsidian-light border border-gold-700/40 hover:border-gold-500/60 text-gold-400 hover:text-gold-300 shadow-lg shadow-black/20 transition-all hover:-translate-y-0.5"
-        aria-label="Give feedback"
-      >
-        <svg
-          className="w-4 h-4"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={1.75}
-            d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
-          />
-        </svg>
-        <span className="font-body text-xs tracking-wider uppercase">
-          Feedback
-        </span>
-      </button>
-
-      {/* Modal */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-obsidian/80 backdrop-blur-sm"
-            onClick={close}
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 10 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 10 }}
-              transition={{ duration: 0.2 }}
-              className="relative w-full max-w-md bg-obsidian-light border border-gold-700/30 p-8"
-              onClick={(e) => e.stopPropagation()}
+    <form onSubmit={handleSubmit}>
+      <h2 className="pr-8 text-xl font-bold">Share feedback</h2>
+      <p className="mt-2 mb-5 text-sm text-sand-400">Tell us what worked or what we could improve.</p>
+      <fieldset className="mb-5">
+        <legend className="mb-2 text-sm font-semibold">Rating (optional)</legend>
+        <div className="flex gap-2">
+          {[1, 2, 3, 4, 5].map((n) => (
+            <button
+              key={n}
+              type="button"
+              onClick={() => setRating(rating === n ? null : n)}
+              className="min-h-11 flex-1 rounded-lg border border-gold-700/60 font-semibold hover:border-gold-500 aria-pressed:bg-gold-500 aria-pressed:text-white"
+              aria-label={`Rate ${n} out of 5`}
+              aria-pressed={rating === n}
             >
-              {/* Corner accents */}
-              <div className="absolute top-0 left-0 w-5 h-5 border-t-2 border-l-2 border-gold-500/40" />
-              <div className="absolute top-0 right-0 w-5 h-5 border-t-2 border-r-2 border-gold-500/40" />
-              <div className="absolute bottom-0 left-0 w-5 h-5 border-b-2 border-l-2 border-gold-500/40" />
-              <div className="absolute bottom-0 right-0 w-5 h-5 border-b-2 border-r-2 border-gold-500/40" />
-
-              {/* Close */}
-              <button
-                onClick={close}
-                aria-label="Close feedback"
-                className="absolute top-3 right-3 text-sand-500 hover:text-sand-200 p-2 transition-colors"
-              >
-                <svg
-                  className="w-4 h-4"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeWidth={2}
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                </svg>
-              </button>
-
-              {state === "sent" ? (
-                <div className="text-center py-4">
-                  <span className="mx-auto mb-4 grid h-12 w-12 place-items-center rounded-full bg-cyan-500/15 text-2xl text-cyan-500" aria-hidden="true">&#10003;</span>
-                  <h2 className="font-display text-xl text-sand-100 font-light mb-2">
-                    Thank you
-                  </h2>
-                  <p className="font-body text-sm text-sand-400 mb-6">
-                    Your feedback has been received. It helps improve Learn
-                    AEO for everyone.
-                  </p>
-                  <button
-                    onClick={close}
-                    className="btn-primary py-3 px-8 text-sm"
-                  >
-                    Close
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit}>
-                  <div className="mb-6">
-                    <p className="font-body text-[10px] tracking-[0.2em] uppercase text-gold-500 mb-2">
-                      Share feedback
-                    </p>
-                    <h2 className="font-display text-xl text-sand-100 font-light">
-                      How are the lessons?
-                    </h2>
-                    <p className="font-body text-sm text-sand-500 mt-1">
-                      Ideas, bugs, or anything else. It all helps.
-                    </p>
-                  </div>
-
-                  {/* Rating */}
-                  <div className="mb-5">
-                    <label className="block font-body text-[10px] tracking-[0.2em] uppercase text-sand-500 mb-2">
-                      Rating (optional)
-                    </label>
-                    <div className="flex gap-2">
-                      {[1, 2, 3, 4, 5].map((n) => (
-                        <button
-                          key={n}
-                          type="button"
-                          onClick={() => setRating(rating === n ? null : n)}
-                          className={`flex-1 py-2 border text-sm font-body transition-all ${
-                            rating === n
-                              ? "border-gold-500 bg-gold-500/10 text-gold-400"
-                              : "border-gold-700/20 text-sand-500 hover:border-gold-700/40 hover:text-sand-300"
-                          }`}
-                          aria-label={`Rate ${n} out of 5`}
-                        >
-                          {n}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Message */}
-                  <div className="mb-5">
-                    <label
-                      htmlFor="feedback-message"
-                      className="block font-body text-[10px] tracking-[0.2em] uppercase text-sand-500 mb-2"
-                    >
-                      Your feedback
-                    </label>
-                    <textarea
-                      id="feedback-message"
-                      value={message}
-                      onChange={(e) => setMessage(e.target.value)}
-                      required
-                      rows={4}
-                      maxLength={2000}
-                      placeholder="What's on your mind?"
-                      className="w-full py-3 px-4 bg-obsidian border border-gold-700/20 text-sand-100 font-body text-sm placeholder:text-sand-600 focus:outline-none focus:border-gold-500/40 transition-colors resize-none"
-                    />
-                  </div>
-
-                  {errorMsg && (
-                    <div className="mb-4 p-3 bg-terracotta/10 border border-terracotta/30">
-                      <p className="font-body text-sm text-terracotta">
-                        {errorMsg}
-                      </p>
-                    </div>
-                  )}
-
-                  <div className="flex items-center gap-3">
-                    <button
-                      type="button"
-                      onClick={close}
-                      className="btn-secondary flex-1 justify-center py-3 text-sm"
-                    >
-                      Cancel
-                    </button>
-                    <button
-                      type="submit"
-                      disabled={state === "sending" || !message.trim()}
-                      className="btn-primary flex-1 justify-center py-3 text-sm disabled:opacity-50"
-                    >
-                      {state === "sending" ? "Sending..." : "Send"}
-                    </button>
-                  </div>
-                </form>
-              )}
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+              {n}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+      <label htmlFor="feedback-message" className="mb-2 block text-sm font-semibold">Your feedback</label>
+      <textarea
+        id="feedback-message"
+        value={message}
+        onChange={(e) => setMessage(e.target.value)}
+        required
+        rows={4}
+        maxLength={2000}
+        placeholder="What's on your mind?"
+        className="mb-4 block w-full rounded-lg border border-gold-700/60 p-3 text-base focus:outline-gold-500"
+      />
+      {errorMsg && <p role="alert" className="mb-4 text-sm text-red-700">{errorMsg}</p>}
+      <div className="flex gap-3">
+        <button type="button" onClick={close} className="btn-secondary flex-1">Cancel</button>
+        <button type="submit" disabled={state === "sending" || !message.trim()} className="btn-primary flex-1">
+          {state === "sending" ? "Sending..." : "Send"}
+        </button>
+      </div>
+    </form>
   );
 }

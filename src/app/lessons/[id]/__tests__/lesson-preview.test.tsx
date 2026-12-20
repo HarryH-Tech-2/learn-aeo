@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import LessonOverview, { lessonSources } from "../LessonOverview";
 import { LESSONS, isLive } from "@/lib/lessons";
+import { practiceTools, toolPath } from "@/lib/tools";
 
 // Paid lessons' public preview pages (signed-out visitors and crawlers get this server-rendered text).
 const paid = LESSONS.filter(isLive).filter((l) => !l.isFree);
@@ -37,6 +38,17 @@ describe("paid lesson preview", () => {
     for (const lesson of paid) {
       const urls = lessonSources(lesson).map((s) => s.url);
       expect(new Set(urls).size).toBe(urls.length);
+    }
+  });
+
+  it("opens relevant practice tools separately so the learner keeps their place", () => {
+    for (const lesson of LESSONS.filter(isLive)) {
+      const html = renderToStaticMarkup(<LessonOverview lesson={lesson} />);
+      const tools = practiceTools(lesson.id);
+      expect(html.includes('id="site-practice"')).toBe(tools.length > 0);
+      for (const tool of tools) {
+        expect(html).toContain(`href="${toolPath(tool.slug)}" target="_blank"`);
+      }
     }
   });
 });

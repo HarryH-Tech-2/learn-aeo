@@ -49,7 +49,7 @@ export default function CookieScroll() {
 
   if (!open || HIDDEN_ON.some((p) => pathname?.startsWith(p))) return null;
 
-  if (pathname === "/") {
+  if (pathname === "/" || pathname === "/course") {
     return (
       <aside aria-label="Cookie notice" className="home-consent">
         <p>We use essential cookies for sign-in and optional analytics to improve lessons.</p>

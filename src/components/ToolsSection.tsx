@@ -1,12 +1,15 @@
 import Link from "next/link";
-import InView from "@/components/InView";
-import { reveal } from "@/components/reveal";
+import { lessonMeta } from "@/lib/lesson-catalog";
 import { TOOLS, toolPath, type ToolMeta } from "@/lib/tools";
 
-export function ToolCard({ tool }: { tool: ToolMeta }) {
+function ToolCard({ tool }: { tool: ToolMeta }) {
   const live = tool.status === "live";
+  const lesson = lessonMeta(tool.lessonId);
   const inner = (
     <>
+      <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-blue-700">
+        {tool.advanced ? "Advanced · " : !tool.practice ? "Optional · " : ""}Lesson {lesson?.order}
+      </p>
       <div className="flex items-start justify-between gap-3 mb-3">
         <h3 className="font-display text-2xl text-sand-100">{tool.name}</h3>
         {!live && (
@@ -20,7 +23,7 @@ export function ToolCard({ tool }: { tool: ToolMeta }) {
     </>
   );
   return live ? (
-    <Link href={toolPath(tool.slug)} className={`card-ancient block p-6 hover:border-gold-500/40 ${tool.slug === "aeo-website-audit" ? "sm:col-span-2 border-blue-400/50" : ""}`}>
+    <Link href={toolPath(tool.slug)} className={`card-ancient block rounded-2xl p-5 sm:p-6 hover:border-gold-500/40 ${tool.slug === "aeo-website-audit" ? "sm:col-span-2 border-blue-400/50" : ""}`}>
       {inner}
     </Link>
   ) : (
@@ -28,30 +31,26 @@ export function ToolCard({ tool }: { tool: ToolMeta }) {
   );
 }
 
-/** The homepage's free tools: a card per tool in the TOOLS catalog; live tools link to their page. */
+/** Show the main activities in lesson order, then the optional tools. */
 export default function ToolsSection() {
+  const core = TOOLS.filter(t => t.practice && !t.advanced);
+  const extra = TOOLS.filter(t => !t.practice || t.advanced);
   return (
-    <section id="tools" className="relative py-20">
-      <InView className="max-w-5xl mx-auto px-6 lg:px-8" margin="-100px">
-        <div className="text-center mb-12">
-          <h2
-            className="reveal home-heading mb-4"
-            style={reveal(0.1, { y: 30 })}
-          >
-            Free AEO Tools
-          </h2>
-          <p className="reveal font-body text-sand-400 max-w-2xl mx-auto" style={reveal(0.15)}>
-            Small tools for the jobs the course teaches. No sign-in needed.
-          </p>
-        </div>
+    <>
+      <section aria-labelledby="practice-tools">
+        <h2 id="practice-tools" className="mb-5 text-2xl font-bold">Practice by lesson</h2>
         <div className="grid gap-4 sm:grid-cols-2">
-          {TOOLS.map((tool, i) => (
-            <div key={tool.slug} className={`reveal ${tool.slug === "aeo-website-audit" ? "sm:col-span-2" : ""}`} style={reveal(0.2 + i * 0.05, { dur: 0.5 })}>
-              <ToolCard tool={tool} />
-            </div>
-          ))}
+          {core.map(tool => <ToolCard key={tool.slug} tool={tool} />)}
         </div>
-      </InView>
-    </section>
+      </section>
+      {extra.length > 0 && (
+        <section aria-labelledby="extra-tools" className="mt-12">
+          <h2 id="extra-tools" className="mb-5 text-2xl font-bold">Further exploration</h2>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {extra.map(tool => <ToolCard key={tool.slug} tool={tool} />)}
+          </div>
+        </section>
+      )}
+    </>
   );
 }

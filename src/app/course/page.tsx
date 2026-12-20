@@ -112,23 +112,23 @@ export default function CoursePage() {
       <Navbar />
 
       {/* Hero */}
-      <section className="relative overflow-hidden pt-32 pb-16 md:pt-40 md:pb-20">
+      <section className="relative overflow-hidden pt-5 pb-9 md:pt-10 md:pb-16 lg:pt-40 lg:pb-20">
         <div aria-hidden="true" className="course-hero-glow" />
         <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <nav aria-label="Breadcrumb" className="flex justify-center items-center gap-2 mb-8 font-body text-sm text-sand-500">
+          <nav aria-label="Breadcrumb" className="flex justify-center items-center gap-2 mb-6 md:mb-8 font-body text-sm text-sand-500">
             <Link href="/" className="hover:text-gold-400 transition-colors">Home</Link>
             <span aria-hidden="true">/</span>
             <span className="text-sand-400">Course</span>
           </nav>
-          <p className="font-body text-xs sm:text-sm uppercase tracking-[0.25em] text-cyan-400 mb-5">Online, self-paced, with a certificate</p>
-          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-sand-100 leading-[1.05] mb-6">
-            The AEO course: get your brand into <span className="text-gradient-gold">AI answers</span>
+          <p className="font-body text-xs sm:text-sm font-semibold uppercase tracking-[0.1em] sm:tracking-[0.18em] text-cyan-400 mb-3 md:mb-5">Self-paced · Certificate included</p>
+          <h1 className="font-display text-[clamp(1.875rem,9vw,2.5rem)] sm:text-5xl md:text-6xl font-bold text-sand-100 leading-[1.08] tracking-tight text-balance mb-4 md:mb-6">
+            The AEO course: get your brand into <span className="text-gradient-gold whitespace-nowrap">AI answers</span>
           </h1>
-          <p className="font-body text-lg md:text-xl text-sand-300 leading-relaxed max-w-3xl mx-auto mb-10">
-            {LESSON_CATALOG.length} interactive lessons on answer engine optimization (AEO, also called GEO) for marketers who already
-            know SEO: how ChatGPT, Perplexity and Google AI Overviews choose their sources, and the work that makes one of them yours.
+          <p className="font-body text-base sm:text-lg md:text-xl text-sand-300 leading-relaxed max-w-3xl mx-auto mb-6 md:mb-10 text-pretty">
+            Learn how ChatGPT, Perplexity and Google AI Overviews choose sources. Practice answer engine optimization
+            (AEO, also called GEO) in {LESSON_CATALOG.length} interactive lessons for marketers who know SEO.
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
             <Link href={FIRST_LESSON_PATH} className="btn-primary px-8 py-3.5">
               Start lesson 1 free
             </Link>
@@ -136,16 +136,21 @@ export default function CoursePage() {
               See pricing
             </Link>
           </div>
+          <a href="#syllabus" className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-gold-500 hover:underline">
+            View syllabus
+            <svg aria-hidden="true" className="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M8 2v12m-5-5 5 5 5-5" />
+            </svg>
+          </a>
         </div>
-
       </section>
 
       {/* Who it's for */}
-      <section aria-labelledby="who" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <h2 id="who" className="font-display text-3xl md:text-4xl font-bold text-sand-100 mb-10 text-center">Who it&rsquo;s for</h2>
-        <div className="grid gap-5 md:grid-cols-3">
+      <section aria-labelledby="who" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-16">
+        <h2 id="who" className="font-display text-[1.65rem] leading-tight sm:text-3xl md:text-4xl font-bold text-sand-100 mb-5 md:mb-10 text-center">Who it&rsquo;s for</h2>
+        <div className="grid gap-3 md:gap-5 md:grid-cols-3">
           {WHO.map((w) => (
-            <div key={w.title} className="card-ancient p-6">
+            <div key={w.title} className="card-ancient rounded-2xl p-5 md:p-6">
               <h3 className="font-display text-xl font-bold text-gold-400 mb-3">{w.title}</h3>
               <p className="font-body text-base text-sand-300 leading-relaxed">{w.body}</p>
             </div>
@@ -154,19 +159,19 @@ export default function CoursePage() {
       </section>
 
       {/* Syllabus */}
-      <section aria-labelledby="syllabus" className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <section aria-labelledby="syllabus" className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-16">
         <p className="font-body text-xs uppercase tracking-[0.25em] text-cyan-500 mb-3 text-center">Syllabus</p>
-        <h2 id="syllabus" className="font-display text-3xl md:text-4xl font-bold text-sand-100 mb-4 text-center">
+        <h2 id="syllabus" className="scroll-mt-12 lg:scroll-mt-36 font-display text-[1.65rem] leading-tight sm:text-3xl md:text-4xl font-bold text-sand-100 mb-4 text-center">
           {parts.length} parts, {LESSON_CATALOG.length} lessons
         </h2>
-        <p className="font-body text-lg text-sand-400 text-center max-w-2xl mx-auto mb-12">
+        <p className="font-body text-base sm:text-lg text-sand-400 text-center text-balance max-w-2xl mx-auto mb-8 md:mb-12">
           Work through the lessons in order, or jump to the one you need.
         </p>
         <ol className="space-y-10">
           {parts.map(({ part, number, lessons }) => (
             <li key={part.title}>
-              <div className="flex items-baseline gap-3 mb-4">
-                <span className="font-display text-sm font-bold text-cyan-400 uppercase tracking-[0.2em]">Part {number}</span>
+              <div className="flex flex-col gap-1 mb-2 sm:flex-row sm:items-baseline sm:gap-3 sm:mb-4">
+                <span className="font-display text-xs sm:text-sm font-bold text-cyan-400 uppercase tracking-[0.16em]">Part {number}</span>
                 <h3 className="font-display text-2xl font-bold text-sand-100">{part.title}</h3>
               </div>
               <p className="font-body text-sand-400 mb-5">{part.summary}</p>
@@ -175,23 +180,23 @@ export default function CoursePage() {
                   <li key={l.id} className="course-lesson">
                     <span aria-hidden="true" className="course-lesson-num">{l.order}</span>
                     <div className="min-w-0">
-                      <p className="font-body text-xs uppercase tracking-[0.2em] text-sand-500 mb-1">
-                        Lesson {l.order}
-                      </p>
-                      <h4 className="font-display text-xl font-bold text-sand-100 mb-2">
+                      <div className="flex flex-wrap items-center gap-2 mb-2">
+                        <span className="text-xs font-bold uppercase tracking-wider text-cyan-500">Lesson {l.order}</span>
+                        {l.status === "live" && <span className="course-free-tag">{l.isFree ? "Free lesson" : "Preview available"}</span>}
+                      </div>
+                      <h4 className="font-display text-xl leading-snug font-bold text-sand-100 mb-2">
                         {l.status === "live" ? (
                           <Link href={lessonPath(l.id)} className="text-gold-500 underline underline-offset-4 decoration-gold-500/30 hover:decoration-current">{l.title}</Link>
                         ) : (
                           l.title
                         )}
                       </h4>
-                      <p className="font-body text-base text-sand-300 leading-relaxed mb-3">{l.description}</p>
                       <p className="flex flex-wrap items-center gap-2 font-body text-sm text-sand-400">
                         <span>{LEVEL_LABEL[l.level] ?? l.level}</span>
                         <span aria-hidden="true">·</span>
                         <span>{l.minutes} min</span>
-                        {l.status === "live" && <span className="course-free-tag">{l.isFree ? "Free lesson" : "Preview available"}</span>}
                       </p>
+                      <p className="font-body text-base text-sand-300 leading-relaxed mt-3">{l.description}</p>
                     </div>
                     <LessonDiagram order={l.order} compact />
                   </li>
@@ -203,11 +208,11 @@ export default function CoursePage() {
       </section>
 
       {/* How a lesson works */}
-      <section aria-labelledby="how" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <h2 id="how" className="font-display text-3xl md:text-4xl font-bold text-sand-100 mb-10 text-center">How a lesson works</h2>
-        <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <section aria-labelledby="how" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-16">
+        <h2 id="how" className="font-display text-[1.65rem] leading-tight sm:text-3xl md:text-4xl font-bold text-sand-100 mb-5 md:mb-10 text-center">How a lesson works</h2>
+        <ol className="grid gap-3 md:gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {HOW.map((h, i) => (
-            <li key={h.step} className="card-ancient p-6">
+            <li key={h.step} className="card-ancient rounded-2xl p-5 md:p-6">
               <span className="font-display text-sm font-bold text-cyan-400">0{i + 1}</span>
               <h3 className="font-display text-xl font-bold text-sand-100 mt-2 mb-3">{h.step}</h3>
               <p className="font-body text-base text-sand-300 leading-relaxed">{h.body}</p>
@@ -221,14 +226,14 @@ export default function CoursePage() {
       </section>
 
       {/* Pricing summary */}
-      <section aria-labelledby="price" className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <h2 id="price" className="font-display text-3xl md:text-4xl font-bold text-sand-100 mb-3 text-center">What it costs</h2>
-        <p className="font-body text-lg text-sand-400 text-center mb-10">Lesson 1 is free. Every plan unlocks the whole course.</p>
-        <div className={`grid gap-5 ${PLAN_IDS.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
+      <section aria-labelledby="price" className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-16">
+        <h2 id="price" className="font-display text-[1.65rem] leading-tight sm:text-3xl md:text-4xl font-bold text-sand-100 mb-3 text-center">What it costs</h2>
+        <p className="font-body text-base sm:text-lg text-sand-400 text-center mb-5 md:mb-10">Lesson 1 is free. Every plan unlocks the whole course.</p>
+        <div className={`grid gap-3 md:gap-5 ${PLAN_IDS.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
           {PLAN_IDS.map((id) => {
             const p = PLANS[id];
             return (
-              <div key={id} className={`card-ancient p-6 text-center ${p.featured ? "course-plan-featured" : ""}`}>
+              <div key={id} className={`card-ancient rounded-2xl p-5 md:p-6 text-center ${p.featured ? "course-plan-featured" : ""}`}>
                 {p.featured && <p className="font-body text-xs uppercase tracking-[0.2em] text-cyan-400 mb-2">Best value</p>}
                 <h3 className="font-display text-xl font-bold text-sand-100">{p.name}</h3>
                 <p className="font-display text-4xl font-bold text-sand-100 mt-3">{formatPlanPrice(p, "USD")}</p>
@@ -255,7 +260,7 @@ export default function CoursePage() {
       </section>
 
       {/* FAQ */}
-      <section aria-labelledby="faq" className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <section aria-labelledby="faq" className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-16">
         <h2 id="faq" className="faq-heading">Frequently asked questions</h2>
         <FaqList items={FAQS} />
       </section>
@@ -263,7 +268,7 @@ export default function CoursePage() {
       {/* Closing CTA */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-24 text-center">
         <div className="course-cta">
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-sand-100 mb-4">Start with the free lesson</h2>
+          <h2 className="font-display text-[1.65rem] leading-tight sm:text-3xl md:text-4xl font-bold text-sand-100 mb-4">Start with the free lesson</h2>
           <p className="font-body text-lg text-sand-300 mb-8">See how an AI answer gets built, in about {LESSON_CATALOG[0].minutes} minutes.</p>
           <Link href={FIRST_LESSON_PATH} className="btn-primary px-8 py-3.5">
             Start lesson 1 free

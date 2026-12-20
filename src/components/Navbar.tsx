@@ -1,7 +1,7 @@
 "use client";
 
 import { useSession, signOut } from "next-auth/react";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { SITE } from "@/lib/site";
@@ -54,9 +54,8 @@ export default function Navbar({ lightHero = false }: { lightHero?: boolean } = 
           <div className="hidden lg:flex flex-1 min-w-0 items-center justify-center gap-6 2xl:gap-8 px-3 whitespace-nowrap">
             <NavLink href="/course">Course</NavLink>
             <NavLink href="/pricing">Pricing</NavLink>
-            <NavLink href="/tools">Tools</NavLink>
             <NavLink href="/blog/what-is-aeo">What is AEO?</NavLink>
-            <NavLink href="/blog">Blog</NavLink>
+            <Resources />
             <NavLink href="/about">About</NavLink>
           </div>
 
@@ -147,43 +146,22 @@ export default function Navbar({ lightHero = false }: { lightHero?: boolean } = 
                 </div>
               )}
 
+              {session && (
+                <>
+                  <Link href="/dashboard" className="btn-primary w-full mb-3" onClick={() => setMenuOpen(false)}>
+                    Dashboard
+                  </Link>
+                  <MobileLink href="/account" onClick={() => setMenuOpen(false)}>Account</MobileLink>
+                </>
+              )}
+              <MobileLink href="/course" onClick={() => setMenuOpen(false)}>Course</MobileLink>
+              <MobileLink href="/pricing" onClick={() => setMenuOpen(false)}>Pricing</MobileLink>
+              <MobileLink href="/blog/what-is-aeo" onClick={() => setMenuOpen(false)}>What is AEO?</MobileLink>
+              <Resources key={String(menuOpen)} onNavigate={() => setMenuOpen(false)} />
+              <MobileLink href="/about" onClick={() => setMenuOpen(false)}>About</MobileLink>
+
               {session ? (
                 <>
-                  {/* Primary: Dashboard + Account */}
-                  <div className="flex flex-col">
-                    <Link
-                      href="/dashboard"
-                      className="btn-primary w-full justify-center text-sm py-3 mb-3"
-                      onClick={() => setMenuOpen(false)}
-                    >
-                      Dashboard
-                    </Link>
-                    <MobileLink
-                      href="/account"
-                      onClick={() => setMenuOpen(false)}
-                    >
-                      Account
-                    </MobileLink>
-                    <MobileLink href="/course" onClick={() => setMenuOpen(false)}>
-                      Course
-                    </MobileLink>
-                    <MobileLink href="/pricing" onClick={() => setMenuOpen(false)}>
-                      Pricing
-                    </MobileLink>
-                    <MobileLink href="/tools" onClick={() => setMenuOpen(false)}>
-                      Tools
-                    </MobileLink>
-                    <MobileLink href="/blog/what-is-aeo" onClick={() => setMenuOpen(false)}>
-                      What is AEO?
-                    </MobileLink>
-                    <MobileLink href="/blog" onClick={() => setMenuOpen(false)}>
-                      Blog
-                    </MobileLink>
-                    <MobileLink href="/about" onClick={() => setMenuOpen(false)}>
-                      About
-                    </MobileLink>
-                  </div>
-
                   {/* Sign Out at the bottom */}
                   <div className="pt-5 mt-3 border-t border-gold-700/15">
                     <button
@@ -199,28 +177,6 @@ export default function Navbar({ lightHero = false }: { lightHero?: boolean } = 
                 </>
               ) : (
                 <>
-                  {/* Primary CTA first, then nav */}
-                  <div className="flex flex-col">
-                    <MobileLink href="/course" onClick={() => setMenuOpen(false)}>
-                      Course
-                    </MobileLink>
-                    <MobileLink href="/pricing" onClick={() => setMenuOpen(false)}>
-                      Pricing
-                    </MobileLink>
-                    <MobileLink href="/tools" onClick={() => setMenuOpen(false)}>
-                      Tools
-                    </MobileLink>
-                    <MobileLink href="/blog/what-is-aeo" onClick={() => setMenuOpen(false)}>
-                      What is AEO?
-                    </MobileLink>
-                    <MobileLink href="/blog" onClick={() => setMenuOpen(false)}>
-                      Blog
-                    </MobileLink>
-                    <MobileLink href="/about" onClick={() => setMenuOpen(false)}>
-                      About
-                    </MobileLink>
-                  </div>
-
                   {/* Account section */}
                   <div className="pt-5 mt-3 border-t border-gold-700/15">
                     <button
@@ -252,6 +208,61 @@ export default function Navbar({ lightHero = false }: { lightHero?: boolean } = 
         </div>
       </div>
     </nav>
+  );
+}
+
+const resources = [
+  { href: "/blog", label: "Blog" },
+  { href: "/course#industry-guides", label: "Industry guides" },
+  { href: "/glossary", label: "AEO glossary" },
+  { href: "/tools", label: "Free tools" },
+];
+
+function Resources({ onNavigate }: { onNavigate?: () => void }) {
+  const panel = useRef<HTMLDetailsElement>(null);
+
+  useEffect(() => {
+    const menu = panel.current!;
+    function dismiss(event: Event) {
+      if (menu.open && !menu.contains(event.target as Node)) menu.open = false;
+    }
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
+    };
+  }, []);
+
+  return (
+    <details
+      ref={panel}
+      className="group relative border-b border-gold-700/10 lg:border-none"
+      onKeyDown={event => {
+        if (event.key === "Escape" && event.currentTarget.open) {
+          event.currentTarget.open = false;
+          event.currentTarget.querySelector("summary")?.focus();
+        }
+      }}
+    >
+      <summary className="nav-link flex cursor-pointer list-none items-center justify-between gap-1.5 py-3 text-base text-sand-200 transition-colors hover:text-gold-400 lg:py-0 lg:tracking-wide 2xl:text-lg [&::-webkit-details-marker]:hidden">
+        Resources
+        <svg aria-hidden="true" className="size-4 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </summary>
+      <div className="mb-3 rounded-xl bg-white p-1.5 text-slate-800 lg:absolute lg:left-1/2 lg:top-full lg:z-10 lg:mt-4 lg:w-52 lg:-translate-x-1/2 lg:border lg:border-slate-200 lg:shadow-xl">
+        {resources.map(item => (
+          <Link key={item.href} href={item.href} className="block rounded-lg px-3 py-3 hover:bg-blue-50 hover:text-blue-700 focus-visible:bg-blue-50"
+            onClick={() => {
+              if (panel.current) panel.current.open = false;
+              onNavigate?.();
+            }}>
+            {item.label}
+          </Link>
+        ))}
+      </div>
+    </details>
   );
 }
 

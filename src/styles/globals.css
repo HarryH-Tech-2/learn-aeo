@@ -940,19 +940,9 @@ a.card-ancient:focus-visible, .resource-card:focus-visible {
   padding: .5rem 1.2rem .5rem 0;
   line-height: 1.5;
 }
-.course-lesson .lesson-diagram {
-  width: 36%;
-  align-self: center;
-  flex: none;
-  border-radius: .7rem;
-  padding: .2rem;
-}
 @media (max-width: 760px) {
   .lesson-diagram:not(.compact-diagram) { grid-template-columns: 1fr; gap: 0; }
   .lesson-diagram figcaption:not(.sr-only) { padding: .6rem; }
-  #syllabus .course-lesson { flex-direction: column; padding: 1rem; gap: .8rem; }
-  .course-lesson .course-lesson-num { display: none; }
-  .course-lesson .lesson-diagram { width: 100%; }
 }
 
 /* ── Light mode: misc element overrides ── */
@@ -1231,21 +1221,6 @@ html.light footer.site-footer {
   outline-offset: 2px;
 }
 
-/* ── Pricing: the 14-day guarantee seal (src/components/PricingSection.tsx) ── */
-.guarantee-seal-disc {
-  display: grid;
-  place-items: center;
-  align-content: center;
-  width: 3.25rem;
-  height: 3.25rem;
-  flex-shrink: 0;
-  border-radius: 999px;
-  color: #04122a;
-  /* a gold seal with a pressed inner ring */
-  background: radial-gradient(circle at 35% 30%, #d6ecff, #4f9be8 70%, #1d5fa6);
-  box-shadow: inset 0 0 0 3px rgba(210, 232, 255, 0.35), inset 0 0 0 5px rgba(15, 55, 110, 0.35), 0 4px 12px -4px rgba(0, 0, 0, 0.6);
-}
-
 /* Course outline and questions */
 .home-heading, .faq-heading {
   color: var(--color-sand-100);
@@ -1478,7 +1453,7 @@ html.light footer.site-footer {
   position: fixed;
   z-index: 50;
   bottom: 1rem;
-  right: 1rem;
+  left: 1rem;
   width: min(23rem, 100% - 2rem);
   background: white;
   color: #233759;
@@ -1490,6 +1465,19 @@ html.light footer.site-footer {
 }
 .home-consent div { display: flex; gap: .5rem; margin-top: .8rem; }
 .home-consent button { flex: auto; padding: .5rem; border: 1px solid #b5c4d9; border-radius: .5rem; font-weight: 600; }
+
+.feedback-trigger {
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  border-radius: 50%;
+  padding: 0;
+  box-shadow: 0 4px 14px #09295740, 0 0 0 2px #ffffffdb;
+}
+body:has(.prompt-card) .feedback-trigger { display: none; }
+@media (width < 40rem) {
+  body:has(.home-consent, .cookie-card) .feedback-trigger { display: none; }
+}
+html:has(.feedback-dialog[open]) { overflow: hidden; }
 .home-consent button:last-child { background: #215dda; color: white; border-color: #215dda; }
 .home-consent button:hover { box-shadow: 0 0 0 2px #a4c7ff; }
 @media (max-width:1023px) {
@@ -1928,6 +1916,13 @@ html.light .home-hero-scrim {
   background: color-mix(in srgb, var(--rt-obsidian-light) 80%, transparent);
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
+.course-lesson .lesson-diagram {
+  width: 36%;
+  align-self: center;
+  flex: none;
+  border-radius: .7rem;
+  padding: .2rem;
+}
 .course-lesson:hover {
   border-color: color-mix(in srgb, var(--rt-cyan-400) 50%, transparent);
   transform: translateY(-2px);
@@ -1965,6 +1960,19 @@ html.light .home-hero-scrim {
   background:
     radial-gradient(ellipse 70% 90% at 50% 0%, color-mix(in srgb, var(--rt-cyan-400) 16%, transparent), transparent 70%),
     var(--rt-obsidian-light);
+}
+@media (width < 48rem) {
+  .course-lesson {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+    background: white;
+    overflow-wrap: anywhere;
+  }
+  .course-lesson-num { display: none; }
+  .course-lesson .lesson-diagram { width: 100%; }
+  .course-free-tag { font-size: .6875rem; letter-spacing: .025em; }
+  .course-cta { padding: 2rem 1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .course-lesson { transition: none; }

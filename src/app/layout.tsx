@@ -6,6 +6,7 @@ import Script from "next/script";
 import Providers from "@/components/Providers";
 import CampaignTracker from "@/components/CampaignTracker";
 import CookieScroll from "@/components/CookieScroll";
+import FeedbackButton from "@/components/FeedbackButton";
 import LastPathTracker from "@/components/LastPathTracker";
 import { analyticsAllowedScript } from "@/lib/consent";
 import AuthModalProvider from "@/components/AuthModal";
@@ -149,6 +150,7 @@ export default function RootLayout({
           <AuthModalProvider>{children}</AuthModalProvider>
           <CampaignTracker />
           <CookieScroll />
+          <FeedbackButton />
           <LastPathTracker />
         </Providers>
       </body>
