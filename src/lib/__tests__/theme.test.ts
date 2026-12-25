@@ -42,7 +42,9 @@ describe("decorative animations wait for load (SEO audit 2026-10-30)", () => {
 
   it("waits for load and visibility before animating the globe and footer", () => {
     const css = readFileSync(join(process.cwd(), "src/styles/globals.css"), "utf8");
-    expect(css).toContain('html.anim-ready [data-orbiting="true"] .engine-logo');
+    expect(css).toContain('html.anim-ready [data-orbiting="true"] .globe-spark');
+    const globe = readFileSync(join(process.cwd(), "src/components/home/SearchGlobe.tsx"), "utf8");
+    expect(globe).toContain('root.contains("anim-ready") ? drift : 0');
     expect(css).toContain('html.anim-ready .footer-horizon[data-moving="true"] .footer-signal');
   });
 

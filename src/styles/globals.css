@@ -1571,50 +1571,47 @@ nav .nav-wordmark {
   padding: 2.2%;
   border-radius: 26%;
 }
-.engine-chat { top: 22%; left: 22%; padding: 1.75%; --phase: -60s; }
-.engine-muse { top: 11%; left: 50%; --phase: -72s; background: #f7fbff; padding: 1.5%; }
-.engine-google { top: 22%; left: 78%; --phase: -84s; }
-.engine-gemini { top: 50%; left: 89%; --phase: 0s; padding: 1.7%; }
-.engine-claude { top: 78%; left: 78%; --phase: -12s; }
-.engine-dots { top: 89%; left: 50%; --phase: -24s; padding: 1.25%; }
-.engine-perplexity { top: 78%; left: 22%; padding: 2.5%; --phase: -36s; }
-.engine-microsoft { top: 50%; left: 11%; --phase: -48s; padding: 2.65%; }
-.globe-control { display: none; }
-
-/* Counter-rotate the tiles to keep them upright. The two scales turn the
-   circle into an ellipse without stretching the logos on the 4:3 artwork. */
-@keyframes engine-orbit {
-  from {
-    transform: translate(-50%, -50%) scaleY(.75) rotate(0turn) translateX(39cqw) rotate(0turn) scaleY(calc(4 / 3));
-  }
-  to {
-    transform: translate(-50%, -50%) scaleY(.75) rotate(1turn) translateX(39cqw) rotate(-1turn) scaleY(calc(4 / 3));
-  }
+.engine-chat { top: 22%; left: 22%; padding: 1.75%; --a: 225deg; }
+.engine-muse { top: 11%; left: 50%; --a: 270deg; background: #f7fbff; padding: 1.5%; }
+.engine-google { top: 22%; left: 78%; --a: 315deg; }
+.engine-gemini { top: 50%; left: 89%; --a: 0deg; padding: 1.7%; }
+.engine-claude { top: 78%; left: 78%; --a: 45deg; }
+.engine-dots { top: 89%; left: 50%; --a: 90deg; padding: 1.25%; }
+.engine-perplexity { top: 78%; left: 22%; padding: 2.5%; --a: 135deg; }
+.engine-microsoft { top: 50%; left: 11%; --a: 180deg; padding: 2.65%; }
+.globe-spark {
+  position: absolute;
+  width: 5.5cqw;
+  aspect-ratio: 1;
+  margin: -2.75cqw;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 7%, #8fd6ffd9 16%, #3aa0ff59 38%, transparent 68%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  opacity: 0;
 }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (width: 1cqw) {
-    html.js .engine-logo {
-      top: 50%;
-      left: 50%;
-      backdrop-filter: none;
-      animation: engine-orbit 96s linear var(--phase) infinite paused;
-    }
-    html.anim-ready [data-orbiting="true"] .engine-logo { animation-play-state: running; }
-    html.js .globe-control {
-      display: grid;
-      place-items: center;
-      position: absolute;
-      bottom: 1%;
-      right: 8%;
-      width: 2.25rem;
-      height: 2.25rem;
-      color: #bcd5fa;
-      border: 1px solid #89b8ff61;
-      border-radius: 50%;
-      background: #0b2045;
-    }
-    .globe-control:hover { color: white; border-color: currentColor; }
-    .globe-control:focus-visible { outline: 2px solid #8cc2ff; outline-offset: 3px; }
+@keyframes globe-twinkle {
+  0%, 100% { opacity: .05; transform: scale(.45); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+
+/* The ring: each tile sits at its own angle (--a) plus the ring's turn (--spin, set by SearchGlobe), and is
+   counter-rotated to stay upright. The two scales turn the circle into an ellipse without stretching the
+   logos on the 4:3 artwork. */
+@supports (width: 1cqw) {
+  html.js .search-globe { cursor: grab; }
+  html.js .search-globe[data-dragging] { cursor: grabbing; }
+  html.js .engine-logo {
+    top: 50%;
+    left: 50%;
+    backdrop-filter: none;
+    touch-action: none;
+    transform: translate(-50%, -50%) scaleY(.75) rotate(calc(var(--a) + var(--spin, 0deg))) translateX(39cqw)
+      rotate(calc(-1 * (var(--a) + var(--spin, 0deg)))) scaleY(calc(4 / 3));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html.js .globe-spark { animation: globe-twinkle 3s ease-in-out infinite paused; }
+    html.anim-ready [data-orbiting="true"] .globe-spark { animation-play-state: running; }
   }
 }
 .globe-citation, .globe-citation span {
@@ -1695,7 +1692,6 @@ nav .nav-wordmark {
   .hero-title span, .hero-subtitle { margin-inline: auto; }
   .home-hero-actions, .home-hero-facts { justify-content: center; }
   .search-globe { width: 108%; margin: -2% -4%; }
-  html.js .globe-control { right: 4%; bottom: -.85rem; }
 }
 @media (max-width: 560px) {
   .home-hero { padding-top: 2.5rem; }

@@ -3,26 +3,109 @@
 import { useEffect, useRef, useState } from "react";
 import GoogleLogo from "@/components/GoogleLogo";
 
+/** The baked-in glows of globe.webp (x, y in its 1440x1080 pixels); a twinkle is laid over each one. */
+const SPARKS = [
+  [912, 88], [304, 180], [221, 249], [1327, 288], [1310, 375], [1182, 456], [257, 623], [128, 705], [112, 792],
+  [416, 821], [527, 992], [1135, 899], [1217, 830], [659, 272], [489, 469], [604, 434], [590, 560], [953, 634],
+  [746, 834], [938, 839],
+];
+
+/** Degrees per second of the ring's own slow turn: one lap in 96s. */
+const DRIFT = 360 / 96;
+
+/**
+ * The globe with the engine icons on a ring around it. The ring turns slowly by itself and can be dragged
+ * around the globe (mouse: from anywhere on the artwork; touch: from an icon, so the page still scrolls).
+ * A flick keeps its speed for a moment, then the ring settles back to its drift. With reduced motion the
+ * ring only moves while dragged.
+ */
 export default function SearchGlobe() {
   const globe = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
-  const [paused, setPaused] = useState(false);
-  const label = paused ? "Resume icon movement" : "Pause icon movement";
 
   useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting));
-    observer.observe(globe.current!);
-    return () => observer.disconnect();
+    const el = globe.current!;
+    const drift = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : DRIFT;
+    const root = document.documentElement.classList;
+    let spin = 0, speed = 0, visible = false, frame = 0, last = 0;
+    let dragging = false, grabAngle = 0, moved = 0;
+
+    const tick = (now: number) => {
+      const dt = Math.min((now - last) / 1000, 0.1);
+      last = now;
+      if (!dragging) {
+        // like the other decorative animations, the drift waits for theme.ts to mark the page anim-ready
+        const target = root.contains("anim-ready") ? drift : 0;
+        speed += (target - speed) * Math.min(1, dt * 3);
+        spin += speed * dt;
+      }
+      el.style.setProperty("--spin", `${spin.toFixed(2)}deg`);
+      frame = requestAnimationFrame(tick);
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      setInView(visible);
+      cancelAnimationFrame(frame);
+      if (visible) {
+        last = performance.now();
+        frame = requestAnimationFrame(tick);
+      }
+    });
+    observer.observe(el);
+
+    // The orbit is an ellipse (the circle squashed to 3/4 height), so undo the squash to get the ring's angle
+    const angleAt = (e: PointerEvent) => {
+      const box = el.getBoundingClientRect();
+      const x = e.clientX - (box.left + box.width / 2);
+      const y = e.clientY - (box.top + box.height / 2);
+      return Math.atan2(y / 0.75, x) * 180 / Math.PI;
+    };
+    const down = (e: PointerEvent) => {
+      if (e.button !== 0) return;
+      if (e.pointerType !== "mouse" && !(e.target as Element).closest(".engine-logo")) return;
+      dragging = true;
+      speed = 0;
+      grabAngle = angleAt(e);
+      moved = performance.now();
+      el.setPointerCapture(e.pointerId);
+      el.setAttribute("data-dragging", "");
+      e.preventDefault();
+    };
+    const move = (e: PointerEvent) => {
+      if (!dragging) return;
+      const angle = angleAt(e);
+      const delta = ((angle - grabAngle + 540) % 360) - 180;
+      const now = performance.now();
+      const dt = Math.max((now - moved) / 1000, 0.001);
+      speed = speed * 0.6 + (delta / dt) * 0.4;
+      spin += delta;
+      grabAngle = angle;
+      moved = now;
+    };
+    const up = () => {
+      if (!dragging) return;
+      dragging = false;
+      el.removeAttribute("data-dragging");
+      // held still before letting go: no flick
+      speed = performance.now() - moved > 100 ? 0 : Math.max(-360, Math.min(360, speed));
+    };
+    el.addEventListener("pointerdown", down);
+    el.addEventListener("pointermove", move);
+    el.addEventListener("pointerup", up);
+    el.addEventListener("pointercancel", up);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      el.removeEventListener("pointerdown", down);
+      el.removeEventListener("pointermove", move);
+      el.removeEventListener("pointerup", up);
+      el.removeEventListener("pointercancel", up);
+    };
   }, []);
 
   return (
-    <div ref={globe} className="search-globe" data-orbiting={inView && !paused}>
+    <div ref={globe} className="search-globe" data-orbiting={inView}>
       <GlobeArtwork />
-      <button type="button" className="globe-control" aria-label={label} title={label} onClick={() => setPaused(p => !p)}>
-        <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
-          <path d={paused ? "M5 3v14l12-7Z" : "M5 3h3.5v14H5zM11.5 3H15v14h-3.5z"} />
-        </svg>
-      </button>
     </div>
   );
 }
@@ -30,7 +113,15 @@ export default function SearchGlobe() {
 function GlobeArtwork() {
   return (
     <div role="img" aria-label="ChatGPT, Meta Muse, Google, Gemini, Claude, ChatGPT Dots, Perplexity and Microsoft around a globe, with an example citation for your site">
-      <img alt="" src="/hero/globe.webp" width={1440} height={1080} fetchPriority="high" />
+      <img alt="" src="/hero/globe.webp" width={1440} height={1080} fetchPriority="high" draggable={false} />
+      {SPARKS.map(([x, y], i) => (
+        <i
+          key={i}
+          className="globe-spark"
+          aria-hidden="true"
+          style={{ left: `${(x / 14.4).toFixed(2)}%`, top: `${(y / 10.8).toFixed(2)}%`, animationDuration: `${2.6 + (i * 7 % 5) * 0.55}s`, animationDelay: `${-(i * 13 % 9) * 0.47}s` }}
+        />
+      ))}
       <span className="engine-logo engine-chat" aria-hidden="true">
         <svg viewBox="-25 -25 50 50" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinejoin="round">
           {Array.from({ length: 6 }, (_, i) => (

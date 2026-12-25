@@ -28,13 +28,14 @@ describe("HeroSection server render", () => {
     expect(html).not.toMatch(/home-hero-copy[^"]*\bhidden\b/);
   });
 
-  it("keeps the globe still and offers a pause button for all eight orbiting icons", () => {
+  it("keeps the globe still, with eight icons on the ring, twinkles and no pause button", () => {
     expect(html).toContain("/hero/globe.webp");
     expect(html).toContain("example citation");
     expect(html.match(/class="engine-logo /g)).toHaveLength(8);
     expect(html).toContain("Meta Muse");
     expect(html).toContain("ChatGPT Dots");
-    expect(html).toContain('aria-label="Pause icon movement"');
+    expect(html).toContain('class="globe-spark"');
+    expect(html).not.toContain("globe-control");
     expect(html).not.toMatch(/<canvas|<video/);
   });
 
